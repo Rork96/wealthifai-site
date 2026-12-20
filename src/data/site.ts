@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     status: 'Live demo on this site', demo: 'voice',
     problem: 'Clinics, salons and trades miss calls while they work. A missed call is often a lost booking, and a receptionist for evenings and weekends costs more than most small businesses can carry.',
     solution: ['A voice agent picks up every call, says it is an AI assistant, and talks in the caller’s language.', 'It checks free slots, offers two options, confirms name and phone, and books through a webhook into the calendar.', 'The owner gets a Telegram alert for each booking or cancellation, and callers who ask for a person are transferred.'],
-    result: 'The demo below is a full call in your browser: speak or type, and watch the tool calls and booking payload on the right. A rule-based dialog stands in for the LLM so it runs with zero API keys.',
+    result: 'The demo below is a full call in your browser: speak or type, and watch the tool calls and booking payload on the right. A rule-based dialog stands in for the LLM so it runs with zero API keys. The “Book a call” button on this site runs the real ElevenLabs agent.',
   },
   {
     slug: 'weekly-task-automator', cat: 'auto', title: 'Weekly Task Automator',
