@@ -26,8 +26,8 @@ if (box) {
     const msg = document.querySelector('[data-contact] textarea[name="message"]');
     if (msg && last && !msg.value.trim()) {
       msg.value = uk
-        ? `${last.people} осіб витрачають по ${last.hours} год на тиждень на ручну роботу. При $${last.rate}/год і ${last.share}% автоматизації це приблизно ${num(last.saved)} год і $${num(last.money)} на рік. Задача: `
-        : `${last.people} people spend ${last.hours} h/week each on manual work. At $${last.rate}/h and ${last.share}% automated, that is about ${num(last.saved)} h and $${num(last.money)} a year. The task: `;
+        ? `Людей на цій роботі: ${last.people}, кожен по ${last.hours} год на тиждень. При $${last.rate}/год і ${last.share}% автоматизації це приблизно ${num(last.saved)} год і $${num(last.money)} на рік. Задача: `
+        : `People on this work: ${last.people}, ${last.hours} h/week each. At $${last.rate}/h and ${last.share}% automated, that is about ${num(last.saved)} h and $${num(last.money)} a year. The task: `;
     }
     setTimeout(() => msg?.focus({ preventScroll: true }), 400);
   });
