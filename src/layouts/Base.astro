@@ -1,14 +1,22 @@
 ---
 import '../styles/global.css';
 import onestLatin from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
-import { NAV, LINKS } from '../data/site';
-interface Props { title?: string; description?: string; extraJsonLd?: object; noindex?: boolean; }
+import { NAV, NAV_UK, LINKS } from '../data/site';
+interface Props { title?: string; description?: string; extraJsonLd?: object; noindex?: boolean; lang?: 'en' | 'uk'; hreflang?: boolean; }
 const {
   title = 'Paul Rork · AI automation for small service businesses',
   description = 'Paul Rork builds AI automations for small service businesses: lead qualification, documents to data, answer bots on your own docs, chat to tasks. Try the live demos.',
   extraJsonLd,
   noindex = false,
+  lang = 'en',
+  hreflang = false,
 } = Astro.props;
+const uk = lang === 'uk';
+const nav = uk ? NAV_UK : NAV;
+const L = uk
+  ? { skip: 'Перейти до змісту', home: 'Paul Rork, головна', menu: 'Відкрити меню', notes: 'Нотатки', eyebrow: 'AI-автоматизація · Вінніпег, Канада', blurb: 'Автоматизації для малого сервісного бізнесу в Канаді та США. Спочатку на тестових даних, потім на ваших акаунтах.', footer: 'Футер', top: 'Нагору ↑', made: 'Astro · Tailwind CSS · аналітика без cookies', call: 'Дзвінок ↗', sw: ['/', 'EN', 'English version'] }
+  : { skip: 'Skip to content', home: 'Paul Rork, home', menu: 'Open menu', notes: 'Notes', eyebrow: 'AI automation · Winnipeg, Canada', blurb: 'Automations for small service businesses in the US and Canada. Built on sample data first, then switched on with your accounts.', footer: 'Footer', top: 'Back to top ↑', made: 'Astro · Tailwind CSS · cookieless analytics', call: 'Book a call ↗', sw: ['/uk', 'UA', 'Українська версія'] };
+const site = 'https://wealthifai.xyz';
 const ogImage = new URL('/og.png', Astro.site);
 // Vercel serves pages without a trailing slash (vercel.json trailingSlash: false), so point canonical there.
 const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', Astro.site);
@@ -29,7 +37,7 @@ import BookCall from '../components/BookCall.astro';
 import CallDialog from '../components/CallDialog.astro';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -37,6 +45,11 @@ import CallDialog from '../components/CallDialog.astro';
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {hreflang && <>
+      <link rel="alternate" hreflang="en" href={`${site}/`} />
+      <link rel="alternate" hreflang="uk" href={`${site}/uk`} />
+      <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    </>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Paul Rork notes" href="/rss.xml" />
@@ -44,6 +57,7 @@ import CallDialog from '../components/CallDialog.astro';
     <script defer src="/_vercel/insights/script.js"></script>
     <meta name="theme-color" content="#1b1c3f" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={uk ? 'uk_UA' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -57,25 +71,26 @@ import CallDialog from '../components/CallDialog.astro';
     <script is:inline type="module" src="/js/site.js"></script>
   </head>
   <body class="min-h-dvh font-sans antialiased">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">{L.skip}</a>
     <header id="top" class="sticky top-0 z-40 border-b border-line bg-navy/85 backdrop-blur-xl">
       <nav class="wrap flex items-center justify-between py-4">
-        <a href="/" class="flex items-center gap-3 text-paper" aria-label="Paul Rork, home">
+        <a href={uk ? '/uk' : '/'} class="flex items-center gap-3 text-paper" aria-label={L.home}>
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#303BFF"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#E0FD90" stroke-width="4"/><rect x="13" y="13" width="6" height="6" fill="#E0FD90"/></svg>
           <span class="text-[20px] font-extrabold uppercase leading-none tracking-[-0.06em]">Paul Rork</span>
         </a>
         <div class="hidden items-center gap-8 text-[13px] font-semibold uppercase tracking-[.08em] text-mute lg:flex">
-          {NAV.map(([href, label]) => <a href={href} class="transition hover:text-lime">{label}</a>)}
+          {nav.map(([href, label]) => <a href={href} class="transition hover:text-lime">{label}</a>)}
         </div>
         <div class="flex items-center gap-2">
-          <BookCall class="btn btn-lime !px-4 !py-2.5 !text-[12px]" />
+          <a href={L.sw[0]} lang={uk ? 'en' : 'uk'} class="px-2 py-2 font-mono text-xs font-bold text-mute hover:text-lime" aria-label={L.sw[2]}>{L.sw[1]}</a>
+          <BookCall class="btn btn-lime !px-4 !py-2.5 !text-[12px]" label={L.call} />
           <details class="menu relative lg:hidden">
-            <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center border border-line text-paper [&::-webkit-details-marker]:hidden" aria-label="Open menu">
+            <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center border border-line text-paper [&::-webkit-details-marker]:hidden" aria-label={L.menu}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
             </summary>
             <div class="absolute right-0 mt-2 flex w-56 flex-col border border-line bg-surface p-2 text-sm uppercase tracking-[.06em] shadow-2xl">
-              {NAV.map(([href, label]) => <a href={href} class="px-3 py-3 text-fog hover:bg-navy hover:text-lime">{label}</a>)}
-              <a href="/notes" class="px-3 py-3 text-fog hover:bg-navy hover:text-lime">Notes</a>
+              {nav.map(([href, label]) => <a href={href} class="px-3 py-3 text-fog hover:bg-navy hover:text-lime">{label}</a>)}
+              <a href="/notes" class="px-3 py-3 text-fog hover:bg-navy hover:text-lime">{L.notes}</a>
             </div>
           </details>
         </div>
@@ -85,12 +100,13 @@ import CallDialog from '../components/CallDialog.astro';
     <footer class="border-t border-line bg-navy">
       <div class="wrap grid gap-10 py-14 md:grid-cols-3">
         <div>
-          <p class="eyebrow text-mute">AI automation · Winnipeg, Canada</p>
-          <p class="mt-4 max-w-xs text-mute">Automations for small service businesses in the US and Canada. Built on sample data first, then switched on with your accounts.</p>
+          <p class="eyebrow text-mute">{L.eyebrow}</p>
+          <p class="mt-4 max-w-xs text-mute">{L.blurb}</p>
         </div>
-        <nav class="grid content-start gap-3 text-sm font-semibold uppercase tracking-[.08em]" aria-label="Footer">
-          {NAV.map(([href, label]) => <a href={href} class="text-fog hover:text-lime">{label}</a>)}
-          <a href="/notes" class="text-fog hover:text-lime">Notes</a>
+        <nav class="grid content-start gap-3 text-sm font-semibold uppercase tracking-[.08em]" aria-label={L.footer}>
+          {nav.map(([href, label]) => <a href={href} class="text-fog hover:text-lime">{label}</a>)}
+          <a href="/notes" class="text-fog hover:text-lime">{L.notes}</a>
+          <a href={L.sw[0]} class="text-fog hover:text-lime">{L.sw[2]}</a>
         </nav>
         <div class="grid content-start gap-3 text-sm font-semibold uppercase tracking-[.08em]">
           <a href={LINKS.telegram} target="_blank" rel="noopener" class="text-fog hover:text-lime">Telegram ↗</a>
@@ -104,10 +120,10 @@ import CallDialog from '../components/CallDialog.astro';
       </div>
       <div class="wrap flex flex-col gap-2 border-t border-line py-6 font-mono text-xs text-mute md:flex-row md:justify-between">
         <span>© {new Date().getFullYear()} Paul Rork</span>
-        <span>Astro · Tailwind CSS · cookieless analytics</span>
-        <a href="#top" class="hover:text-lime">Back to top ↑</a>
+        <span>{L.made}</span>
+        <a href="#top" class="hover:text-lime">{L.top}</a>
       </div>
     </footer>
-    <CallDialog />
+    <CallDialog lang={lang} />
   </body>
 </html>

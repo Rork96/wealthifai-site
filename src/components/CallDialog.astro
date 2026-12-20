@@ -2,24 +2,44 @@
 // Voice dialog for "Book a call": the visitor talks to Paul's AI assistant (ElevenLabs Agents).
 // Render once, in Base.astro. Renders nothing without PUBLIC_ELEVENLABS_AGENT_ID.
 const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
+interface Props { lang?: 'en' | 'uk'; }
+const { lang = 'en' } = Astro.props;
+const T = {
+  en: {
+    intro: 'Talk to my AI assistant. Tell it what eats your week and it books an intro call with me. It speaks English, Ukrainian, Polish and Russian.',
+    start: 'Start talking', end: 'End call', note: 'Uses your microphone. Audio goes to ElevenLabs to run the assistant. Prefer text?', tg: 'Write on Telegram', close: 'Close',
+    rt: { ready: 'ready', connecting: 'connecting…', live: 'live', ended: 'call ended', speaking: 'AI speaking', listening: 'listening', error: 'error', again: 'Start again', you: 'You',
+      micState: 'mic blocked', mic: 'Your browser blocked the microphone. Allow it for this site and try again, or write to Paul on Telegram.',
+      limitState: 'busy today', limit: 'I have reached today’s call limit. Please write to Paul on Telegram, or try again tomorrow.',
+      failState: 'could not connect', fail: 'I could not start the call. Please try again in a moment, or write to Paul on Telegram.' },
+  },
+  uk: {
+    intro: 'Поговоріть з моїм AI-асистентом. Розкажіть, що забирає ваш тиждень, і він запише вас на дзвінок зі мною. Почніть говорити українською, і він перейде на українську.',
+    start: 'Почати розмову', end: 'Завершити', note: 'Потрібен мікрофон. Звук обробляє ElevenLabs, щоб працював асистент. Зручніше текстом?', tg: 'Напишіть у Telegram', close: 'Закрити',
+    rt: { ready: 'готово', connecting: 'з’єднання…', live: 'на зв’язку', ended: 'дзвінок завершено', speaking: 'говорить AI', listening: 'слухає', error: 'помилка', again: 'Почати знову', you: 'Ви',
+      micState: 'мікрофон заблоковано', mic: 'Браузер заблокував мікрофон. Дозвольте його для цього сайту і спробуйте ще раз або напишіть Павлу в Telegram.',
+      limitState: 'зайнято сьогодні', limit: 'На сьогодні ліміт дзвінків вичерпано. Напишіть Павлу в Telegram або спробуйте завтра.',
+      failState: 'не вдалося з’єднатися', fail: 'Не вдалося почати дзвінок. Спробуйте ще раз за хвилину або напишіть Павлу в Telegram.' },
+  },
+}[lang];
 ---
 {agentId && (
-  <dialog class="call-dlg" data-call-dlg data-agent={agentId} aria-labelledby="call-title">
+  <dialog class="call-dlg" data-call-dlg data-agent={agentId} data-rt={JSON.stringify(T.rt)} aria-labelledby="call-title">
       <div class="panel-head">
         <b class="text-paper" id="call-title">intro-call.voice · AI assistant</b>
-        <span class="flex items-center gap-2"><span class="dot" data-call-dot hidden></span><span data-call-state>ready</span></span>
+        <span class="flex items-center gap-2"><span class="dot" data-call-dot hidden></span><span data-call-state>{T.rt.ready}</span></span>
       </div>
       <div class="grid gap-5 p-5">
-        <p class="text-fog">Talk to my AI assistant. Tell it what eats your week and it books an intro call with me. It speaks English, Ukrainian, Polish and Russian.</p>
+        <p class="text-fog">{T.intro}</p>
         <div class="flex flex-wrap items-center gap-3">
-          <button type="button" class="btn btn-lime" data-call-start>Start talking</button>
-          <button type="button" class="btn btn-ghost" data-call-end hidden>End call</button>
+          <button type="button" class="btn btn-lime" data-call-start>{T.start}</button>
+          <button type="button" class="btn btn-ghost" data-call-end hidden>{T.end}</button>
           <span class="call-level" aria-hidden="true"><span data-call-level></span></span>
         </div>
         <ol class="call-log" data-call-log aria-live="polite"></ol>
-        <p class="font-mono text-[11px] text-mute">Uses your microphone. Audio goes to ElevenLabs to run the assistant. Prefer text? <a class="underline" href="https://t.me/R_O_R_K" target="_blank" rel="noopener">Write on Telegram</a>.</p>
+        <p class="font-mono text-[11px] text-mute">{T.note} <a class="underline" href="https://t.me/R_O_R_K" target="_blank" rel="noopener">{T.tg}</a>.</p>
       </div>
-      <form method="dialog" class="absolute right-3 top-2"><button class="font-mono text-mute" aria-label="Close">✕</button></form>
+      <form method="dialog" class="absolute right-3 top-2"><button class="font-mono text-mute" aria-label={T.close}>✕</button></form>
     </dialog>
 )}
 
@@ -43,6 +63,7 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     const startBtn = $<HTMLButtonElement>('[data-call-start]');
     const endBtn = $<HTMLButtonElement>('[data-call-end]');
     const stateEl = $<HTMLElement>('[data-call-state]');
+    const R: Record<string, string> = JSON.parse(dlg.dataset.rt || '{}');
     const dot = $<HTMLElement>('[data-call-dot]');
     const log = $<HTMLOListElement>('[data-call-log]');
     const level = $<HTMLElement>('[data-call-level]');
@@ -53,7 +74,7 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     const add = (who: 'you' | 'ai', text: string) => {
       const li = document.createElement('li');
       li.className = who;
-      const w = document.createElement('span'); w.className = 'who'; w.textContent = who === 'ai' ? 'AI' : 'You';
+      const w = document.createElement('span'); w.className = 'who'; w.textContent = who === 'ai' ? 'AI' : R.you;
       const t = document.createElement('span'); t.textContent = text;
       li.append(w, t); log.append(li); log.scrollTop = log.scrollHeight;
     };
@@ -65,7 +86,7 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     };
     const reset = () => {
       convo = null; cancelAnimationFrame(raf); level.style.width = '0';
-      startBtn.hidden = false; startBtn.disabled = false; startBtn.textContent = 'Start again';
+      startBtn.hidden = false; startBtn.disabled = false; startBtn.textContent = R.again;
       endBtn.hidden = true; dot.hidden = true;
     };
 
@@ -77,7 +98,7 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 
     startBtn.addEventListener('click', async () => {
       startBtn.disabled = true;
-      setState('connecting…');
+      setState(R.connecting);
       try {
         await navigator.mediaDevices.getUserMedia({ audio: true });
         const { Conversation } = await loadSdk();
@@ -90,25 +111,25 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
             audioConcatProcessor: '/vendor/elevenlabs/audioConcatProcessor.js',
           },
           libsampleratePath: '/vendor/elevenlabs/libsamplerate.worklet.js',
-          onConnect: () => { setState('live'); dot.hidden = false; startBtn.hidden = true; endBtn.hidden = false; meter(); },
-          onDisconnect: () => { setState('call ended'); reset(); },
-          onModeChange: ({ mode }: { mode: string }) => setState(mode === 'speaking' ? 'AI speaking' : 'listening'),
+          onConnect: () => { setState(R.live); dot.hidden = false; startBtn.hidden = true; endBtn.hidden = false; meter(); },
+          onDisconnect: () => { setState(R.ended); reset(); },
+          onModeChange: ({ mode }: { mode: string }) => setState(mode === 'speaking' ? R.speaking : R.listening),
           onMessage: ({ message, role }: { message: string; role: string }) => add(role === 'agent' ? 'ai' : 'you', message),
-          onError: (m: unknown) => { console.error(m); setState('error'); },
+          onError: (m: unknown) => { console.error(m); setState(R.error); },
         });
       } catch (e) {
         console.error(e);
         const name = (e as Error)?.name;
         const text = String((e as Error)?.message || e);
         if (name === 'NotAllowedError') {
-          setState('mic blocked');
-          add('ai', 'Your browser blocked the microphone. Allow it for this site and try again, or write to Paul on Telegram.');
+          setState(R.micState);
+          add('ai', R.mic);
         } else if (/limit/i.test(text)) {
-          setState('busy today');
-          add('ai', 'I have reached today’s call limit. Please write to Paul on Telegram, or try again tomorrow.');
+          setState(R.limitState);
+          add('ai', R.limit);
         } else {
-          setState('could not connect');
-          add('ai', 'I could not start the call. Please try again in a moment, or write to Paul on Telegram.');
+          setState(R.failState);
+          add('ai', R.fail);
         }
         reset();
       }

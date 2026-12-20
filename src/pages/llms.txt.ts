@@ -15,6 +15,10 @@ ${SERVICES.map((s) => `- ${s.title}: ${s.text}`).join('\n')}
 ## Work
 ${PROJECTS.map((p) => `- [${p.title}](${base}/work/${p.slug}): ${p.summary} Status: ${p.status}.`).join('\n')}
 
+## Pages
+- [Home (English)](${base}/): services, four live demos, savings calculator, contact form.
+- [Українська версія](${base}/uk): the same offer in Ukrainian.
+
 ## Notes
 ${notes.map((n) => `- [${n.data.title}](${base}/notes/${n.id}): ${n.data.description}`).join('\n')}
 `;

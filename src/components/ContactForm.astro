@@ -1,18 +1,24 @@
 ---
 // Short contact form. Posts to /api/contact, which forwards the message to Paul on Telegram.
+interface Props { lang?: 'en' | 'uk'; }
+const { lang = 'en' } = Astro.props;
+const T = {
+  en: { name: 'Name', contact: 'Email, Telegram or phone', msg: 'What do you do by hand today?', ph: 'We copy website leads into a sheet and reply too late…', send: 'Send to Paul →', note: 'Goes straight to Paul on Telegram. Used only to reply to you.' },
+  uk: { name: 'Ім’я', contact: 'Email, Telegram або телефон', msg: 'Що ви сьогодні робите вручну?', ph: 'Переносимо заявки з сайту в таблицю і відповідаємо надто пізно…', send: 'Надіслати Павлу →', note: 'Йде одразу Павлу в Telegram. Тільки для відповіді вам.' },
+}[lang];
 ---
-<form class="contact-form grid gap-3" data-contact method="post" action="/api/contact" novalidate>
+<form class="contact-form grid gap-3" data-contact data-lang={lang} method="post" action="/api/contact" novalidate>
   <div class="grid gap-3 sm:grid-cols-2">
-    <label class="grid gap-1.5"><span class="cf-label">Name</span><input name="name" autocomplete="name" maxlength="100" required /></label>
-    <label class="grid gap-1.5"><span class="cf-label">Email, Telegram or phone</span><input name="contact" autocomplete="email" maxlength="200" required /></label>
+    <label class="grid gap-1.5"><span class="cf-label">{T.name}</span><input name="name" autocomplete="name" maxlength="100" required /></label>
+    <label class="grid gap-1.5"><span class="cf-label">{T.contact}</span><input name="contact" autocomplete="email" maxlength="200" required /></label>
   </div>
-  <label class="grid gap-1.5"><span class="cf-label">What do you do by hand today?</span><textarea name="message" rows="4" maxlength="2000" required placeholder="We copy website leads into a sheet and reply too late…"></textarea></label>
+  <label class="grid gap-1.5"><span class="cf-label">{T.msg}</span><textarea name="message" rows="4" maxlength="2000" required placeholder={T.ph}></textarea></label>
   <label class="cf-trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off" /></label>
   <div class="flex flex-wrap items-center gap-4">
-    <button type="submit" class="btn btn-lime" data-contact-send>Send to Paul →</button>
+    <button type="submit" class="btn btn-lime" data-contact-send>{T.send}</button>
     <p class="text-sm" role="status" aria-live="polite" data-contact-status></p>
   </div>
-  <p class="font-mono text-[11px] opacity-75">Goes straight to Paul on Telegram. Used only to reply to you.</p>
+  <p class="font-mono text-[11px] opacity-75">{T.note}</p>
 </form>
 
 <style is:global>

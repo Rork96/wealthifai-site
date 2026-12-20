@@ -15,6 +15,14 @@ export const NAV: [string, string][] = [
   ['/#about', 'About'],
 ];
 
+export const NAV_UK: [string, string][] = [
+  ['/uk#services', 'Послуги'],
+  ['/uk#savings', 'Калькулятор'],
+  ['/uk#process', 'Як працюю'],
+  ['/uk#about', 'Про мене'],
+  ['/uk#contact', 'Контакт'],
+];
+
 export const STACK_MARQUEE = [
   'n8n', 'Claude API', 'Gemini', 'FastAPI', 'Supabase', 'Telegram Bot API', 'Notion', 'Google Sheets',
   'Apps Script', 'Stripe', 'Docker', 'Cloudflare', 'Vercel', 'Next.js', 'Astro', 'React', 'TypeScript', 'Python', 'Tailscale', 'Grafana',

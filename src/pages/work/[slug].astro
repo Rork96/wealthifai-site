@@ -1,8 +1,9 @@
 ---
+import BookCall from '../../components/BookCall.astro';
 import Base from '../../layouts/Base.astro';
 import Flow from '../../components/Flow.astro';
 import Demos from '../../components/Demos.astro';
-import { PROJECTS, CATEGORIES, LINKS } from '../../data/site';
+import { PROJECTS, CATEGORIES } from '../../data/site';
 import type { Project } from '../../data/site';
 
 export function getStaticPaths() {
@@ -74,7 +75,10 @@ const jsonLd = {
         <p class="eyebrow">Next case</p>
         <a href={`/work/${next.slug}`} class="display mt-3 block text-[clamp(32px,5vw,64px)] hover:underline">{next.title} →</a>
       </div>
-      <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-lime">Want this for your business? ↗</a>
+      <div class="flex flex-wrap gap-3">
+        <BookCall label="Want this for your business? Book a call ↗" />
+        <a href="/#contact" class="btn btn-ghost">Write to me</a>
+      </div>
     </div>
   </section>
 </Base>

@@ -1,0 +1,200 @@
+---
+// Ukrainian version of the home page. Same facts as the English page, written for Ukrainian-speaking owners.
+import Base from '../layouts/Base.astro';
+import Flow from '../components/Flow.astro';
+import BookCall from '../components/BookCall.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Calculator from '../components/Calculator.astro';
+import { LINKS, PROJECTS } from '../data/site';
+
+const SERVICES = [
+  { n: '01', title: 'Заявки та їх кваліфікація', text: 'Кожна форма, лист чи повідомлення стає оціненою заявкою у вашій таблиці чи CRM. Гарячі приходять вам на телефон за секунди, спам до вас не доходить.', flow: ['Форма', 'Оцінка', 'Таблиця', 'Telegram'], note: 'Разова розробка. Підтримка за бажанням.' },
+  { n: '02', title: 'Документи в дані', text: 'Рахунки, чеки й PDF читає мовна модель, перевіряє простими правилами і записує чистими рядками. Усе дивне позначається для людини.', flow: ['PDF', 'LLM', 'Перевірка', 'Таблиця'], note: 'На n8n з моделлю на ваш вибір.' },
+  { n: '03', title: 'Бот, що відповідає з ваших документів', text: 'Асистент на сайті чи в Telegram відповідає з вашого прайсу, правил і FAQ, показує джерело і передає питання вам, коли не впевнений.', flow: ['Питання', 'Пошук', 'Відповідь', 'Людина'], note: 'Відповідає тільки з вашого контенту.' },
+  { n: '04', title: 'Чати в задачі та власні AI-застосунки', text: 'Робочі чати перетворюються на задачі з відповідальними на дошці. Або повноцінний застосунок, коли простого сценарію мало: API, інтерфейс, модель, розгортання і моніторинг.', flow: ['Telegram', 'n8n', 'Supabase', 'Notion'], note: 'Bot API, Python, TypeScript, Docker.' },
+];
+const PROCESS: [string, string, string][] = [
+  ['01', 'Розбираємо', 'Проходимо процес, від якого ви хочете позбутися. Якщо AI тут не потрібен, я так і скажу.'],
+  ['02', 'Будую на копії', 'Спочатку все працює на тестових даних. Ваші справжні акаунти не чіпаю, поки сценарій не працює.'],
+  ['03', 'Запускаємо', 'Підключаємо ваші акаунти і разом дивимось на перші справжні запуски.'],
+  ['04', 'Підтримка', 'Щомісячна підтримка за бажанням: виправлення, зміни і нові кроки, коли бізнес змінюється.'],
+];
+const PRINCIPLES: [string, string][] = [
+  ['Без AI заради AI.', 'Інколи вистачає формули в таблиці. Ви отримуєте найпростіше рішення, яке працює.'],
+  ['Спочатку тестовий режим.', 'Кожен зовнішній виклик має тестового двійника, тож сценарій повністю перевіряється без ключів. Демо на сайті працюють так само.'],
+  ['Тільки реальні цифри.', 'Якщо щось не виміряно, цього немає на сайті. Жодної вигаданої статистики і чужих логотипів.'],
+];
+const FAQ: [string, string][] = [
+  ['Що можна автоматизувати?', 'Усе повторюване, що йде за правилами: перенесення даних між програмами, сортування заявок, задачі з чатів і листів, звіти, нагадування. Якщо людина щодня робить це однаково, це гарний кандидат.'],
+  ['Скільки це коштує?', 'Залежить від обсягу. Після короткої розмови ви отримуєте фіксовану ціну першої робочої версії, тож знаєте суму до початку роботи.'],
+  ['Скільки часу займає перша версія?', 'Невеликі автоматизації швидко отримують робочу першу версію, щоб ви перевірили її на справжніх даних. Великі системи ділимо на малі кроки, і кожен корисний сам по собі.'],
+  ['Кому належить код і акаунти?', 'Вам. Автоматизації працюють у ваших акаунтах (n8n, Supabase, Notion, Telegram тощо), і ви отримуєте код та документацію.'],
+  ['Якими мовами ви працюєте?', 'Українською, англійською, польською та російською.'],
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'uk',
+  mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base
+  lang="uk"
+  hreflang
+  title="Paul Rork · AI-автоматизація для малого бізнесу"
+  description="Paul Rork будує AI-автоматизації для малого сервісного бізнесу: заявки, документи в дані, боти на ваших документах, задачі з чатів. Вінніпег, Канада."
+  extraJsonLd={faqJsonLd}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="grid-bg pointer-events-none absolute inset-0"></div>
+    <div class="wrap relative pt-20 pb-20 md:pt-28">
+      <p class="eyebrow text-mute"><span class="dot"></span>AI-автоматизація · Вінніпег, Канада</p>
+      <h1 class="display h-giant mt-7 max-w-6xl text-paper">Автоматизації, що роблять <span class="mark">нудну роботу.</span></h1>
+      <p class="mt-8 max-w-2xl text-lg leading-relaxed text-fog">Будую AI-сценарії для малого сервісного бізнесу: кваліфікація заявок, розбір рахунків, боти, що відповідають з ваших документів, задачі з чатів. n8n, мовні моделі і справжній код. Спочатку перевіряю на тестових даних, потім підключаю ваші.</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <BookCall label="Записатися на дзвінок ↗" />
+        <a href="#contact" class="btn btn-ghost">Написати</a>
+      </div>
+      <dl class="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Кейсів</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.length}</dd></div>
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Живих демо</dt><dd class="mt-1 text-3xl font-extrabold text-paper">4</dd></div>
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Мови</dt><dd class="mt-1 text-3xl font-extrabold text-paper">4</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="band-blue scroll-mt-16">
+    <div class="wrap py-24">
+      <p class="eyebrow">Послуги</p>
+      <h2 class="display h-sec mt-4">Що я <span class="mark">будую</span></h2>
+      <div class="mt-16 border-t border-paper/30">
+        {SERVICES.map((s) => (
+          <article class="grid gap-6 border-b border-paper/30 py-9 lg:grid-cols-[80px_1.1fr_1.4fr_1fr] lg:items-start" data-reveal>
+            <span class="font-mono text-sm opacity-70">{s.n}</span>
+            <h3 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl">{s.title}</h3>
+            <div>
+              <p class="leading-relaxed">{s.text}</p>
+              <p class="mt-3 font-mono text-xs uppercase tracking-widest opacity-70">{s.note}</p>
+            </div>
+            <Flow nodes={s.flow} class="lg:justify-end" />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Demos pointer -->
+  <section class="border-b border-line">
+    <div class="wrap grid gap-8 py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+      <div>
+        <p class="eyebrow text-mute"><span class="dot"></span>Живі демо</p>
+        <h2 class="display h-sec mt-4 text-paper">Не вірте на слово. <span class="mark">Спробуйте.</span></h2>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-fog">Чотири демо працюють просто в браузері: кваліфікація заявки, бот на документах, рахунок у таблицю і AI-адміністратор, з яким можна поговорити українською. Інтерфейс демо англійською.</p>
+      </div>
+      <a href="/#demos" lang="en" class="btn btn-lime justify-between !py-5 text-base">Відкрити демо <span>→</span></a>
+    </div>
+  </section>
+
+  <!-- Savings calculator -->
+  <section id="savings" class="scroll-mt-16">
+    <div class="wrap py-24">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p class="eyebrow text-mute">Калькулятор</p>
+          <h2 class="display h-sec mt-4 text-paper">Скільки коштує <span class="mark">ручна робота</span></h2>
+        </div>
+        <p class="max-w-md text-lg leading-relaxed text-fog lg:justify-self-end">Поставте повзунки під свій тиждень. Розрахунок навмисно простий: люди × години × 52 тижні × частка, яку візьме автоматизація.</p>
+      </div>
+      <div class="mt-14" data-reveal><Calculator lang="uk" /></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="band-paper scroll-mt-16">
+    <div class="wrap py-24">
+      <p class="eyebrow">Як я працюю</p>
+      <h2 class="display h-sec mt-4">Від вашого процесу до <span class="mark">робочого сценарію</span></h2>
+      <ol class="mt-14 grid gap-px border border-ink/20 bg-ink/20 md:grid-cols-4">
+        {PROCESS.map(([n, t, d]) => (
+          <li class="bg-paper p-7" data-reveal>
+            <span class="display text-5xl text-blue">{n}</span>
+            <h3 class="mt-6 text-xl font-extrabold uppercase">{t}</h3>
+            <p class="mt-3 leading-relaxed text-ink/80">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="band-lime">
+    <div class="wrap py-24">
+      <p class="eyebrow">Принципи</p>
+      <h2 class="display h-sec mt-4">Три правила, які я не порушую</h2>
+      <div class="mt-14 grid gap-px border border-ink/20 bg-ink/20 md:grid-cols-3">
+        {PRINCIPLES.map(([t, d], i) => (
+          <article class="bg-lime p-8" data-reveal>
+            <span class="font-mono text-sm">0{i + 1}</span>
+            <h3 class="mt-8 text-2xl font-extrabold uppercase leading-tight">{t}</h3>
+            <p class="mt-4 leading-relaxed text-ink/80">{d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="band-paper scroll-mt-16">
+    <div class="wrap grid gap-14 py-24 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p class="eyebrow">Про мене · Paul Rork</p>
+        <h2 class="display h-sec mt-4">Інженер з України, <span class="mark">спершу практик.</span></h2>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-ink/80">До автоматизацій я керував змінами у сервісі з великим потоком клієнтів і стежив за NPS та швидкістю обслуговування. Там я побачив, скільки часу команда витрачає на перенесення даних з екрана на екран. Тепер я будую сценарії, які роблять цю частину роботи.</p>
+      </div>
+      <dl class="grid content-start border-t border-ink/20">
+        {[
+          ['Де', 'Вінніпег, Канада'],
+          ['Звідки', 'Україна'],
+          ['Мови', 'українська, англійська, польська, російська'],
+          ['Освіта', 'Диплом з комп’ютерних систем і мереж'],
+          ['До коду', '2+ роки керування командою сервісу з великим потоком клієнтів, NPS і швидкість обслуговування'],
+          ['Для кого', 'Малий сервісний бізнес від 1 до 10 людей у Канаді та США'],
+        ].map(([k, v]) => (
+          <div class="grid grid-cols-[110px_1fr] gap-4 border-b border-ink/20 py-4">
+            <dt class="font-mono text-xs uppercase tracking-widest text-ink/60">{k}</dt>
+            <dd class="font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band-paper scroll-mt-16 border-t border-ink/10">
+    <div class="wrap grid gap-10 pb-24 pt-4 lg:grid-cols-[1fr_1.6fr]">
+      <h2 class="display h-sec">Питання</h2>
+      <div class="faq">
+        {FAQ.map(([q, a]) => <details><summary>{q}</summary><p class="pb-6 leading-relaxed text-ink/75">{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="band-blue scroll-mt-16">
+    <div class="wrap grid gap-12 py-24 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+      <div>
+        <p class="eyebrow">Контакт</p>
+        <h2 class="display h-giant mt-4">Є процес, що <span class="mark">з’їдає ваш тиждень?</span></h2>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed">Розкажіть, що ви сьогодні робите вручну. Я скажу, чи можна це автоматизувати і що для цього треба.</p>
+        <div class="mt-10 max-w-2xl"><ContactForm lang="uk" /></div>
+      </div>
+      <div class="grid gap-3">
+        <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-lime justify-between !py-5 text-base">Написати в Telegram <span class="font-mono normal-case">{LINKS.telegramHandle} ↗</span></a>
+        <a href={LINKS.upwork} target="_blank" rel="noopener" class="btn btn-ghost justify-between !py-5 text-base">Upwork <span>↗</span></a>
+        <a href={LINKS.github} target="_blank" rel="noopener" class="btn btn-ghost justify-between !py-5 text-base">GitHub <span class="font-mono normal-case">Rork96 ↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

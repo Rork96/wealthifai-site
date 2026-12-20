@@ -1,0 +1,47 @@
+---
+// Savings calculator. All numbers come from the visitor; nothing is assumed beyond the defaults they can change.
+interface Props { lang?: 'en' | 'uk'; }
+const { lang = 'en' } = Astro.props;
+const uk = lang === 'uk';
+const T = uk
+  ? { labels: ['Скільки людей це робить', 'Годин на людину за тиждень', 'Вартість однієї години', 'Яку частку візьме автоматизація'], h: 'год', time: 'Час, що повернеться за рік', value: 'Вартість цього часу', weeks: 'Це приблизно 6,5 повних робочих тижня.', send: 'Надіслати мені ці цифри', note: 'Оцінка з ваших цифр, а не кошторис. Нічого не надсилається, поки ви не натиснете «Надіслати» у формі.' }
+  : { labels: ['People doing it', 'Hours per person, per week', 'Cost of one hour', 'Share a workflow could take over'], h: 'h', time: 'Time back per year', value: 'Value of that time', weeks: 'About 6.5 full work weeks.', send: 'Send me these numbers', note: 'An estimate from your numbers, not a quote. Nothing is sent until you press Send in the form.' };
+const FIELDS = [
+  { id: 'people', label: T.labels[0], min: 1, max: 20, step: 1, value: 2, unit: '' },
+  { id: 'hours', label: T.labels[1], min: 1, max: 40, step: 1, value: 5, unit: 'h' },
+  { id: 'rate', label: T.labels[2], min: 15, max: 150, step: 5, value: 25, unit: '$' },
+  { id: 'share', label: T.labels[3], min: 10, max: 90, step: 10, value: 50, unit: '%' },
+];
+---
+<div class="calc panel grid lg:grid-cols-[1.2fr_1fr]" data-calc data-lang={lang}>
+  <div class="grid gap-7 p-6 md:p-8">
+    {FIELDS.map((f) => (
+      <label class="grid gap-3">
+        <span class="flex items-baseline justify-between gap-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-mute">{f.label}</span>
+          <output class="text-xl font-extrabold text-paper" data-out={f.id}>{f.unit === '$' ? `$${f.value}` : `${f.value}${f.unit === 'h' ? ` ${T.h}` : f.unit}`}</output>
+        </span>
+        <input type="range" name={f.id} min={f.min} max={f.max} step={f.step} value={f.value} data-unit={f.unit} />
+      </label>
+    ))}
+  </div>
+  <div class="flex flex-col justify-between gap-8 border-t border-line bg-lime p-6 text-ink md:p-8 lg:border-t-0 lg:border-l">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest">{T.time}</p>
+      <p class="display mt-2 text-6xl" data-res="hours">260 {T.h}</p>
+      <p class="mt-6 font-mono text-xs uppercase tracking-widest">{T.value}</p>
+      <p class="display mt-2 text-5xl" data-res="money">$6,500</p>
+      <p class="mt-4 text-sm leading-relaxed text-ink/75" data-res="weeks">{T.weeks}</p>
+    </div>
+    <div class="grid gap-3">
+      <a href="#contact" class="btn btn-ink justify-between" data-calc-send>{T.send} <span>→</span></a>
+      <p class="font-mono text-[11px] leading-relaxed text-ink/70">{T.note}</p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .calc input[type='range'] { width: 100%; accent-color: var(--color-lime); height: 28px; cursor: pointer; }
+</style>
+
+<script is:inline type="module" src="/js/calc.js"></script>

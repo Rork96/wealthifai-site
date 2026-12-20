@@ -38,7 +38,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Please add your name, a way to reach you and a few words about the task.' });
   }
 
-  const text = ['New message from the website form', `Name: ${name}`, `Contact: ${contact}`, '', message].join('\n');
+  const page = body.lang === 'uk' ? ' (UA page)' : '';
+  const text = [`New message from the website form${page}`, `Name: ${name}`, `Contact: ${contact}`, '', message].join('\n');
   const r = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
