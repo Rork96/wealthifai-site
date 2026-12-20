@@ -1,6 +1,6 @@
 ---
 // Live demos. Logic lives in /public/js/*.js and runs fully in the browser.
-interface Props { only?: 'lead' | 'docs' | 'invoice' | 'voice' | 'reviews' | 'followup' | 'digest' | 'quote'; }
+interface Props { only?: 'lead' | 'docs' | 'invoice' | 'voice' | 'reviews' | 'followup' | 'digest' | 'quote' | 'notes'; }
 const { only } = Astro.props;
 const show = (k: string) => !only || only === k;
 ---
@@ -223,5 +223,27 @@ const show = (k: string) => !only || only === k;
     </div>
     <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Sample prices for a fictional company. Which taxes apply depends on the service, so the business picks its own setting. Runs in your browser.</p>
     <script is:inline type="module" src="/js/quote.js"></script>
+  </div>
+)}
+
+{show('notes') && (
+  <div class="demo" data-demo="notes" id="demo-notes">
+    <div class="panel-head"><b class="text-paper">call-notes.flow</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <div class="grid content-start gap-3">
+        <label for="cn-in" class="mini !mt-0">Call transcript (sample, or paste your own as "Name: text")</label>
+        <textarea id="cn-in" rows="12" spellcheck="false"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn btn-lime w-fit" data-run>Extract next steps →</button>
+          <button type="button" class="chip-btn text-fog" data-reset>Reset sample</button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Runs in your browser. Rules stand in for the LLM that reads real transcripts in production. The recap is a draft: nothing is sent.</p>
+    <script is:inline type="module" src="/js/notes.js"></script>
   </div>
 )}

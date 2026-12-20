@@ -120,7 +120,7 @@ html[lang='uk'] .display { line-height: 1.02; }
 .sources li { display: flex; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--color-line); font: 12px var(--font-mono); }
 .sources .score { color: var(--color-lime); }
 .table-wrap { margin-top: 12px; overflow-x: auto; border: 1px solid var(--color-line); }
-.row { border-collapse: collapse; font: 12px var(--font-mono); white-space: nowrap; }
+.row { min-width: 100%; border-collapse: collapse; font: 12px var(--font-mono); white-space: nowrap; }
 .row th, .row td { padding: 8px 10px; border-right: 1px solid var(--color-line); text-align: left; }
 .row th { color: var(--color-mute); text-transform: uppercase; font-weight: 400; border-bottom: 1px solid var(--color-line); }
 .row td { color: var(--color-paper); }

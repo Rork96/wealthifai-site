@@ -121,6 +121,15 @@ export const PROJECTS: Project[] = [
     result: 'The demo below builds estimates from a sample price list in your browser. It pairs with the follow-up sequence, which checks in if the customer goes quiet.',
   },
   {
+    slug: 'call-notes', cat: 'demo', title: 'Call Notes to Follow-Up',
+    summary: 'Reads a sales or client call transcript, pulls out what was agreed, who does what by when and the open questions, then drafts the recap email.',
+    flow: ['Transcript', 'Decisions', 'Actions', 'Recap'], stack: ['n8n', 'Claude API', 'Whisper / call recorder', 'CRM API'],
+    status: 'Live demo on this site', demo: 'notes',
+    problem: 'After a call everyone remembers it differently. Notes are half written, the recap email goes out a day late, and the promise to send a price list by Friday is forgotten.',
+    solution: ['The call is recorded and transcribed by the tool the business already uses.', 'Decisions, action items with an owner and a date, and open questions are pulled out of the transcript.', 'A recap email is drafted for a person to check and send, and the action items land in the CRM with their dates.'],
+    result: 'The demo below works on a sample transcript, or on your own text written as “Name: words”. Rules stand in for the LLM so it runs with zero API keys.',
+  },
+  {
     slug: 'weekly-task-automator', cat: 'auto', title: 'Weekly Task Automator',
     summary: 'Collects weekly tasks from several Google Sheets tabs and sends each manager a personalised HTML email with their list. Built for a real Tim Hortons restaurant.',
     flow: ['Sheets tabs', 'Apps Script', 'Group', 'Email'], stack: ['Google Apps Script', 'Google Sheets', 'Gmail'],
@@ -283,7 +292,7 @@ export const SERVICE_PAGES: {
     intro: 'Work chats turned into owned tasks on a board, or a full app when a workflow is not enough: API, front end, model, deployed and monitored.',
     signs: ['Requests get lost in busy chats', 'Nobody knows who owns which task', 'Status updates mean asking everyone', 'A spreadsheet has turned into an app it was never meant to be'],
     steps: [['Listen', 'A bot in selected chats receives messages through the official Bot API.'], ['Structure', 'n8n turns messages into structured tasks and assigns an owner.'], ['Store', 'Supabase keeps every task as the source of truth.'], ['Show', 'Your existing Notion board shows live status.']],
-    cases: ['telegram-to-notion', 'jobifai', 'career-copilot'],
+    cases: ['telegram-to-notion', 'call-notes', 'jobifai'],
     faq: [['Why the official Bot API?', 'Automating a personal account gets blocked. A bot through the official API is the stable option.'], ['Can you build a full app?', 'Yes: back end, front end, model calls, payments and deployment, as in the AI product cases.']],
   },
 ];
