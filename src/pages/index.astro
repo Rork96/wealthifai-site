@@ -22,6 +22,7 @@ const faqJsonLd = {
 import BookCall from '../components/BookCall.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Calculator from '../components/Calculator.astro';
+import Industries from '../components/Industries.astro';
 ---
 <Base extraJsonLd={faqJsonLd} hreflang>
   <!-- Hero -->
@@ -95,6 +96,20 @@ import Calculator from '../components/Calculator.astro';
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section id="industries" class="scroll-mt-16">
+    <div class="wrap py-24">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p class="eyebrow text-mute">Who it’s for</p>
+          <h2 class="display h-sec mt-4 text-paper">Typical work <span class="mark">by industry</span></h2>
+        </div>
+        <p class="max-w-md text-lg leading-relaxed text-fog lg:justify-self-end">Examples of processes small teams hand over first. Yours is probably close to one of them.</p>
+      </div>
+      <div class="mt-14"><Industries /></div>
     </div>
   </section>
 

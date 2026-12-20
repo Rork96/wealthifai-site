@@ -19,7 +19,7 @@ const jsonLd = {
   keywords: p.stack.join(', '),
 };
 ---
-<Base title={`${p.title} · Paul Rork`} description={p.summary} extraJsonLd={jsonLd}>
+<Base title={`${p.title} · Paul Rork`} description={p.summary} extraJsonLd={jsonLd} ogImagePath={`/og/${p.slug}.png`}>
   <section class="relative overflow-hidden">
     <div class="grid-bg pointer-events-none absolute inset-0"></div>
     <div class="wrap relative pt-16 pb-16 md:pt-24">

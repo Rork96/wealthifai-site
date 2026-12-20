@@ -194,3 +194,20 @@ export const FAQ: [string, string][] = [
 ];
 
 export const LANGUAGES = ['English', 'Ukrainian', 'Polish', 'Russian'];
+
+// Typical processes by industry. These describe what gets automated, not past clients;
+// `case` links to a real build where one exists.
+export const INDUSTRIES: { en: [string, string[]]; uk: [string, string[]]; case?: string }[] = [
+  { en: ['Clinics & dental', ['Appointment reminders', 'Answer bot for prices, hours, insurance', 'Intake forms into your records']],
+    uk: ['Клініки та стоматології', ['Нагадування про записи', 'Бот про ціни, години, страховку', 'Анкети пацієнтів у ваші записи']], case: 'docs-answer-bot' },
+  { en: ['Trades & home services', ['Instant reply to every new lead', 'Quote follow-ups that do not slip', 'Jobs straight into the calendar']],
+    uk: ['Ремонт і послуги для дому', ['Миттєва відповідь на кожну заявку', 'Нагадування по кошторисах', 'Замовлення одразу в календар']], case: 'lead-qualifier' },
+  { en: ['Restaurants & cafés', ['Weekly tasks sent to each manager', 'Supplier invoices into a sheet', 'Shift and checklist reminders']],
+    uk: ['Ресторани та кафе', ['Задачі на тиждень кожному менеджеру', 'Рахунки постачальників у таблицю', 'Нагадування про зміни і чеклисти']], case: 'weekly-task-automator' },
+  { en: ['Hotels & motels', ['Booking questions answered day and night', 'Calls answered when the desk is busy', 'Housekeeping tasks from one chat']],
+    uk: ['Готелі та мотелі', ['Відповіді на питання про бронювання цілодобово', 'Дзвінки, коли рецепція зайнята', 'Задачі покоївкам з одного чату']], case: 'ai-phone-receptionist' },
+  { en: ['Agencies & small offices', ['Work chats into owned tasks', 'Status reports that write themselves', 'Client requests routed to the right person']],
+    uk: ['Агенції та невеликі офіси', ['Робочі чати в задачі з відповідальними', 'Звіти про статус без ручної роботи', 'Запити клієнтів одразу потрібній людині']], case: 'telegram-to-notion' },
+  { en: ['Bookkeeping & admin', ['Receipts and invoices into clean rows', 'Totals checked before they are saved', 'Monthly folders sorted automatically']],
+    uk: ['Бухгалтерія та адміністрування', ['Чеки й рахунки в чисті рядки', 'Перевірка сум перед записом', 'Щомісячні папки сортуються самі']], case: 'invoice-to-row' },
+];

@@ -5,6 +5,7 @@ import Flow from '../components/Flow.astro';
 import BookCall from '../components/BookCall.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Calculator from '../components/Calculator.astro';
+import Industries from '../components/Industries.astro';
 import { LINKS, PROJECTS } from '../data/site';
 
 const SERVICES = [
@@ -82,6 +83,20 @@ const faqJsonLd = {
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section id="industries" class="scroll-mt-16">
+    <div class="wrap py-24">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p class="eyebrow text-mute">Для кого</p>
+          <h2 class="display h-sec mt-4 text-paper">Типові задачі <span class="mark">за галузями</span></h2>
+        </div>
+        <p class="max-w-md text-lg leading-relaxed text-fog lg:justify-self-end">Приклади процесів, які невеликі команди віддають першими. Ваш, найімовірніше, схожий на один з них.</p>
+      </div>
+      <div class="mt-14"><Industries lang="uk" /></div>
     </div>
   </section>
 

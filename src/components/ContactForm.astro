@@ -3,8 +3,8 @@
 interface Props { lang?: 'en' | 'uk'; }
 const { lang = 'en' } = Astro.props;
 const T = {
-  en: { name: 'Name', contact: 'Email, Telegram or phone', msg: 'What do you do by hand today?', ph: 'We copy website leads into a sheet and reply too late…', send: 'Send to Paul →', note: 'Goes straight to Paul on Telegram. Used only to reply to you.' },
-  uk: { name: 'Ім’я', contact: 'Email, Telegram або телефон', msg: 'Що ви сьогодні робите вручну?', ph: 'Переносимо заявки з сайту в таблицю і відповідаємо надто пізно…', send: 'Надіслати Павлу →', note: 'Йде одразу Павлу в Telegram. Тільки для відповіді вам.' },
+  en: { name: 'Name', contact: 'Email, Telegram or phone', msg: 'What do you do by hand today?', ph: 'We copy website leads into a sheet and reply too late…', send: 'Send to Paul →', note: 'No brief needed: two sentences are enough. Goes straight to Paul on Telegram and is used only to reply to you.' },
+  uk: { name: 'Ім’я', contact: 'Email, Telegram або телефон', msg: 'Що ви сьогодні робите вручну?', ph: 'Переносимо заявки з сайту в таблицю і відповідаємо надто пізно…', send: 'Надіслати Павлу →', note: 'Бриф не потрібен: двох речень достатньо. Йде одразу Павлу в Telegram і тільки для відповіді вам.' },
 }[lang];
 ---
 <form class="contact-form grid gap-3" data-contact data-lang={lang} method="post" action="/api/contact" novalidate>

@@ -1,0 +1,21 @@
+---
+// "Who it's for": typical processes per industry, each linking to a real build where one exists.
+import { INDUSTRIES } from '../data/site';
+interface Props { lang?: 'en' | 'uk'; }
+const { lang = 'en' } = Astro.props;
+const see = lang === 'uk' ? 'Схожий кейс' : 'Related build';
+---
+<div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+  {INDUSTRIES.map((i) => {
+    const [name, items] = i[lang];
+    return (
+      <article class="flex flex-col bg-navy p-7" data-reveal>
+        <h3 class="text-xl font-extrabold uppercase leading-tight text-paper">{name}</h3>
+        <ul class="mt-5 grid flex-1 gap-2.5 text-fog">
+          {items.map((t) => <li class="grid grid-cols-[14px_1fr] gap-3 leading-snug"><span class="mt-[7px] h-[6px] w-[6px] bg-lime" aria-hidden="true"></span><span>{t}</span></li>)}
+        </ul>
+        {i.case && <a href={`/work/${i.case}`} class="mt-6 font-mono text-xs uppercase tracking-widest text-mute hover:text-lime">{see} ↗</a>}
+      </article>
+    );
+  })}
+</div>
