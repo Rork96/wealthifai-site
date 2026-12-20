@@ -40,6 +40,8 @@ import CallDialog from '../components/CallDialog.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Paul Rork notes" href="/rss.xml" />
+    <!-- Vercel Web Analytics: cookieless page views, served same-origin so it passes the CSP -->
+    <script defer src="/_vercel/insights/script.js"></script>
     <meta name="theme-color" content="#1b1c3f" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -102,7 +104,7 @@ import CallDialog from '../components/CallDialog.astro';
       </div>
       <div class="wrap flex flex-col gap-2 border-t border-line py-6 font-mono text-xs text-mute md:flex-row md:justify-between">
         <span>© {new Date().getFullYear()} Paul Rork</span>
-        <span>Astro · Tailwind CSS · zero tracking</span>
+        <span>Astro · Tailwind CSS · cookieless analytics</span>
         <a href="#top" class="hover:text-lime">Back to top ↑</a>
       </div>
     </footer>

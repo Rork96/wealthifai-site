@@ -20,6 +20,7 @@ const faqJsonLd = {
   mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 import BookCall from '../components/BookCall.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 <Base extraJsonLd={faqJsonLd}>
   <!-- Hero -->
@@ -264,6 +265,7 @@ import BookCall from '../components/BookCall.astro';
         <p class="eyebrow">Contact</p>
         <h2 class="display h-giant mt-4">Got a process that <span class="mark">eats your week?</span></h2>
         <p class="mt-8 max-w-xl text-lg leading-relaxed">Tell me what you do by hand today. I will tell you if it can be automated and what it would take.</p>
+        <div class="mt-10 max-w-2xl"><ContactForm /></div>
       </div>
       <div class="grid gap-3">
         <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-lime justify-between !py-5 text-base">Write on Telegram <span class="font-mono normal-case">{LINKS.telegramHandle} ↗</span></a>
