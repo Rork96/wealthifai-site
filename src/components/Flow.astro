@@ -2,6 +2,6 @@
 interface Props { nodes: string[]; class?: string; }
 const { nodes, class: cls = '' } = Astro.props;
 ---
-<div class={`flow ${cls}`} aria-label={nodes.join(' to ')}>
+<div class={`flow ${cls}`} aria-label={nodes.join(', ')}>
   {nodes.map((n, i) => <><span>{n}</span>{i < nodes.length - 1 && <i />}</>)}
 </div>

@@ -34,6 +34,7 @@ body { background: var(--color-navy); color: var(--color-fog); }
 /* Giant display type */
 .display { font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; line-height: .9; }
 .h-giant { font-size: clamp(44px, 8.4vw, 128px); }
+html[lang='uk'] .display { line-height: 1.02; }
 .h-sec { font-size: clamp(40px, 6.4vw, 96px); }
 .mark { background: var(--color-lime); color: var(--color-ink); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .word { display: inline-block; overflow: clip; vertical-align: bottom; padding-bottom: .04em; }
