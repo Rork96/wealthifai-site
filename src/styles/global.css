@@ -129,6 +129,9 @@ html[lang='uk'] .display { line-height: 1.02; }
 /* Process */
 .ptab { font: 12px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; padding: 14px 18px; border: 1px solid var(--color-line); color: var(--color-mute); text-align: left; }
 .ptab[aria-selected="true"] { background: var(--color-lime); color: var(--color-ink); border-color: var(--color-lime); }
+.dtab { font: 12px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 10px 14px; border: 1px solid var(--color-line); color: var(--color-fog); }
+.dtab:hover { border-color: var(--color-lime); }
+.dtab[aria-selected="true"] { background: var(--color-lime); color: var(--color-ink); border-color: var(--color-lime); }
 
 /* FAQ */
 .faq details { border-top: 1px solid rgb(29 29 29 / .2); }
