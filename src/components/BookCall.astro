@@ -1,0 +1,10 @@
+---
+// "Book a call" button. With PUBLIC_ELEVENLABS_AGENT_ID set it opens the voice dialog (CallDialog.astro,
+// rendered once in Base.astro); without it, it is a plain link to #contact like before.
+interface Props { label?: string; class?: string; }
+const { label = 'Book a call ↗', class: cls = 'btn btn-lime' } = Astro.props;
+const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
+---
+{agentId
+  ? <button type="button" class={cls} data-call-open>{label}</button>
+  : <a href="/#contact" class={cls}>{label}</a>}

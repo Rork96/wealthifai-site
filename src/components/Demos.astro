@@ -1,6 +1,6 @@
 ---
 // Three live demos. Logic lives in /public/js/*.js and runs fully in the browser.
-interface Props { only?: 'lead' | 'docs' | 'invoice'; }
+interface Props { only?: 'lead' | 'docs' | 'invoice' | 'voice'; }
 const { only } = Astro.props;
 const show = (k: string) => !only || only === k;
 ---
@@ -76,4 +76,49 @@ const show = (k: string) => !only || only === k;
 <style is:global>
   /* Keep wide tables and code inside the demo on small screens. */
   .demo { min-width: 0; overflow: hidden; }
+</style>
+{show('voice') && (
+  <div class="demo" data-demo="voice" id="demo-voice">
+    <div class="panel-head"><b class="text-paper">phone-receptionist.call · Northside Dental (fictional)</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <div class="grid content-start gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-fog">
+          <button type="button" class="chip-btn" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="chip-btn" data-lang="uk" aria-pressed="false">Українська</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" class="btn btn-lime w-fit" data-start>Call the clinic →</button>
+          <button type="button" class="chip-btn text-fog" data-mic hidden aria-pressed="false">🎙 Mic</button>
+          <span class="font-mono text-[12px] text-mute" data-status aria-live="polite"></span>
+        </div>
+        <ol class="vlog" data-transcript aria-live="polite"></ol>
+        <form class="flex gap-2" hidden>
+          <input type="text" autocomplete="off" aria-label="Your reply" />
+          <button type="submit" class="btn btn-ghost !px-4">Send</button>
+        </form>
+        <div class="flex flex-wrap gap-2 text-fog">
+          <button type="button" class="chip-btn" data-say="I'd like to book a cleaning tomorrow morning" data-say-uk="Хочу записатися на чистку завтра зранку">Sample: book</button>
+          <button type="button" class="chip-btn" data-say="How much is whitening?" data-say-uk="Скільки коштує відбілювання?">Sample: price</button>
+          <button type="button" class="chip-btn" data-say="I need to cancel my appointment" data-say-uk="Мені треба скасувати запис">Sample: cancel</button>
+        </div>
+        <p class="mini" data-novoice hidden>This browser has no voice for that language, so replies show as text only.</p>
+        <p class="mini" data-nosr hidden>Voice input is not supported in this browser. Type your replies instead.</p>
+      </div>
+      <div>
+        <p class="mini !mt-0">Behind the call</p>
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Rule-based dialog stands in for the LLM, so it runs with zero API keys. Speech uses your browser's built-in recognition and voices; in Chrome, recognition is processed by Google.</p>
+    <script is:inline type="module" src="/js/voice.js"></script>
+  </div>
+)}
+
+<style is:global>
+  .vlog { display: grid; gap: 8px; max-height: 280px; overflow-y: auto; font-size: 14px; line-height: 1.5; }
+  .vline { display: grid; grid-template-columns: 34px 1fr; gap: 8px; }
+  .vline .who { font: 11px var(--font-mono); text-transform: uppercase; color: var(--color-mute); padding-top: 3px; }
+  .vline-agent .who { color: var(--color-lime); }
+  .payload { margin-top: 8px; padding: 12px; background: var(--color-navy); border: 1px solid var(--color-line); font: 12px/1.5 var(--font-mono); white-space: pre-wrap; word-break: break-word; }
 </style>

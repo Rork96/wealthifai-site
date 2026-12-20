@@ -4,12 +4,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/copy-voice-worklets.mjs && astro dev",
+    "build": "node scripts/copy-voice-worklets.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@alexanderolsen/libsamplerate-js": "2.1.2",
     "@astrojs/sitemap": "^3.7.8",
+    "@elevenlabs/client": "1.44.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",

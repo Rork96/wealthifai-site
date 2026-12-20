@@ -19,6 +19,7 @@ const faqJsonLd = {
   '@type': 'FAQPage',
   mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
+import BookCall from '../components/BookCall.astro';
 ---
 <Base extraJsonLd={faqJsonLd}>
   <!-- Hero -->
@@ -33,12 +34,12 @@ const faqJsonLd = {
         </h1>
         <p class="mt-8 max-w-xl text-lg leading-relaxed text-fog">I build AI workflows for small service businesses: lead qualification, invoice parsing, answer bots on your own docs, chat-to-task pipelines. n8n, LLMs and real code, tested on sample data before it touches yours.</p>
         <div class="mt-10 flex flex-wrap gap-3">
-          <a href="#contact" class="btn btn-lime">Book an intro call ↗</a>
+          <BookCall label="Book an intro call ↗" />
           <a href="#demos" class="btn btn-ghost">Try a live demo</a>
         </div>
         <dl class="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
           <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Cases</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.length}</dd></div>
-          <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Live demos</dt><dd class="mt-1 text-3xl font-extrabold text-paper">3</dd></div>
+          <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Live demos</dt><dd class="mt-1 text-3xl font-extrabold text-paper">4</dd></div>
           <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Languages</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{LANGUAGES.length}</dd></div>
         </dl>
       </div>
@@ -109,6 +110,7 @@ const faqJsonLd = {
         <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">01 · Lead qualification</h3><Demos only="lead" /></div>
         <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">02 · Answer bot on your docs</h3><Demos only="docs" /></div>
         <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">03 · Invoice to spreadsheet row</h3><Demos only="invoice" /></div>
+        <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">04 · AI phone receptionist</h3><Demos only="voice" /></div>
       </div>
     </div>
   </section>
