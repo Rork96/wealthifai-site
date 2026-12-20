@@ -1,0 +1,179 @@
+// All site copy lives here. Rule: no metric appears unless it was measured or stated by the owner of the project.
+
+export const LINKS = {
+  telegram: 'https://t.me/R_O_R_K',
+  telegramHandle: '@R_O_R_K',
+  upwork: 'https://www.upwork.com/freelancers/~0158bd6223f01bde41',
+  github: 'https://github.com/Rork96',
+};
+
+export const NAV: [string, string][] = [
+  ['/#work', 'Work'],
+  ['/#demos', 'Live demos'],
+  ['/#services', 'Services'],
+  ['/#process', 'Process'],
+  ['/#about', 'About'],
+];
+
+export const STACK_MARQUEE = [
+  'n8n', 'Claude API', 'Gemini', 'FastAPI', 'Supabase', 'Telegram Bot API', 'Notion', 'Google Sheets',
+  'Apps Script', 'Stripe', 'Docker', 'Cloudflare', 'Vercel', 'Next.js', 'Astro', 'React', 'TypeScript', 'Python', 'Tailscale', 'Grafana',
+];
+
+export const SERVICES = [
+  { n: '01', title: 'Lead intake & qualification', text: 'Every form, email or DM becomes a scored lead in your sheet or CRM. Hot ones ping your phone in seconds, spam never reaches you.', flow: ['Form', 'Score', 'Sheets', 'Telegram'], note: 'One-time build. Support plan optional.' },
+  { n: '02', title: 'Documents to data', text: 'Invoices, receipts and PDFs are read by an LLM, checked against simple rules and written as clean rows. Anything odd is flagged for a human.', flow: ['PDF', 'LLM', 'Check', 'Sheets'], note: 'Built in n8n with a model of your choice.' },
+  { n: '03', title: 'Answer bots on your own docs', text: 'A website or Telegram assistant that answers from your price list, policies and FAQ, shows the source, and hands off to you when unsure.', flow: ['Question', 'Search docs', 'Answer', 'Handoff'], note: 'Answers only from your content.' },
+  { n: '04', title: 'Chat to tasks & custom AI apps', text: 'Work chats turned into owned tasks on a board, or a full app when a workflow is not enough: API, front end, model, deployed and monitored.', flow: ['Telegram', 'n8n', 'Supabase', 'Notion'], note: 'Bot API webhooks. Python, TypeScript, Docker.' },
+];
+
+export type Project = {
+  slug: string; cat: 'demo' | 'auto' | 'product' | 'data' | 'infra'; title: string; summary: string;
+  flow: string[]; stack: string[]; status: string; metric?: [string, string];
+  problem: string; solution: string[]; result: string; links?: [string, string][]; demo?: string;
+};
+
+export const CATEGORIES: Record<Project['cat'], string> = {
+  demo: 'Live demo', auto: 'Automation', product: 'AI product', data: 'Data', infra: 'Infrastructure',
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'lead-qualifier', cat: 'demo', title: 'AI Lead Qualifier',
+    summary: 'Reads an incoming enquiry, pulls out contact, budget and timeline, scores it and routes it: hot leads to your phone, spam to the bin.',
+    flow: ['Enquiry', 'Extract', 'Score', 'Route'], stack: ['n8n', 'Claude API', 'Google Sheets', 'Telegram Bot API'],
+    status: 'Live demo on this site', demo: 'lead',
+    problem: 'Small service businesses get leads from forms, email and DMs. Replies go out hours late, good leads cool down, and the owner spends evenings sorting spam from real requests.',
+    solution: ['Every enquiry is parsed into fields: name, email, phone, budget, timeline, service.', 'A scoring step rates fit and urgency against the business’s own rules and flags spam and sales pitches.', 'Hot leads trigger an instant Telegram alert with a drafted reply; warm leads go to a follow-up list; spam is archived.'],
+    result: 'The demo below runs the full pipeline in your browser. Rule-based scoring stands in for the LLM step, so it works with zero API keys, the same way every build starts here.',
+  },
+  {
+    slug: 'docs-answer-bot', cat: 'demo', title: 'Answer Bot on Your Docs',
+    summary: 'A support assistant that answers only from the business’s own FAQ and policies, cites the source, and hands off to a person when it is not sure.',
+    flow: ['Question', 'Retrieve', 'Answer', 'Handoff'], stack: ['Retrieval (BM25)', 'Claude API', 'Supabase pgvector', 'Telegram Bot API'],
+    status: 'Live demo on this site', demo: 'docs',
+    problem: 'The same ten questions arrive every day: prices, hours, cancellations, insurance. Generic chatbots make things up, which is worse than no answer.',
+    solution: ['The business’s documents are split into short passages and indexed.', 'Each question retrieves the best passages; the answer is built only from them and shows where it came from.', 'If nothing matches well enough, the bot says so and passes the question to a person.'],
+    result: 'The demo uses a sample knowledge base for a fictional dental clinic. Retrieval runs in your browser; in production an LLM writes the reply from the same retrieved passages.',
+  },
+  {
+    slug: 'invoice-to-row', cat: 'demo', title: 'Invoice to Spreadsheet Row',
+    summary: 'Turns invoice text into a validated row: vendor, number, dates, subtotal, tax, total. Totals that do not add up are flagged before anything is written.',
+    flow: ['Invoice', 'Extract', 'Validate', 'Row'], stack: ['n8n', 'Gemini', 'Python', 'Google Sheets'],
+    status: 'Live demo on this site', demo: 'invoice',
+    problem: 'Bookkeeping starts with someone typing invoice numbers and totals into a sheet. It is slow, and one typo in a total breaks the month’s numbers.',
+    solution: ['Fields are extracted from the invoice text into a fixed schema.', 'Validation checks that subtotal plus tax equals the total and that dates make sense.', 'Clean rows are appended; anything that fails a check goes to a review list instead.'],
+    result: 'The demo extracts and validates sample invoices in your browser. The production build reads PDFs with an LLM and appends to Google Sheets through n8n.',
+    links: [['Related repo on GitHub', 'https://github.com/Rork96/Invoice-PDF-extraction-workflow']],
+  },
+  {
+    slug: 'weekly-task-automator', cat: 'auto', title: 'Weekly Task Automator',
+    summary: 'Collects weekly tasks from several Google Sheets tabs and sends each manager a personalised HTML email with their list. Built for a real Tim Hortons restaurant.',
+    flow: ['Sheets tabs', 'Apps Script', 'Group', 'Email'], stack: ['Google Apps Script', 'Google Sheets', 'Gmail'],
+    status: 'Used in real operations', metric: ['3–6 h', 'of manual work saved each week'],
+    problem: 'Weekly tasks for managers lived across several spreadsheet tabs. Someone had to compile and send each person their list by hand every week.',
+    solution: ['A Google Apps Script reads the task tabs and groups tasks by manager.', 'Each manager gets a personalised HTML email with only their tasks.', 'Runs on a schedule, so the list arrives without anyone compiling it.'],
+    result: 'In use in day-to-day restaurant operations, saving an estimated 3 to 6 hours a week of manual compiling.',
+    links: [['Code on GitHub', 'https://github.com/Rork96/Tim-Hortons-Weekly-Task-Automator']],
+  },
+  {
+    slug: 'telegram-to-notion', cat: 'auto', title: 'Telegram to Notion Tasks',
+    summary: 'Selected work chats of a marketing agency in Ukraine become tasks routed to each employee’s Notion board, with live status.',
+    flow: ['Telegram', 'n8n', 'Supabase', 'Notion'], stack: ['Telegram Bot API', 'n8n', 'Supabase', 'Notion API'],
+    status: 'Client project, in progress',
+    problem: 'Requests were scattered across several Telegram chats. Tasks got lost and the manager had no single view of who was doing what.',
+    solution: ['A bot in the selected chats receives messages through Bot API webhooks.', 'n8n turns messages into structured tasks and assigns an owner.', 'Supabase is the source of truth; the team’s existing Notion board shows live status.'],
+    result: 'An earlier prototype that read chats through a user account was blocked by Telegram. The rebuild runs on the official Bot API only.',
+  },
+  {
+    slug: 'lead-intake-pipeline', cat: 'auto', title: 'Lead Intake Pipeline',
+    summary: 'A web form that writes every lead to Google Sheets and alerts the owner in Telegram and by email.',
+    flow: ['Form', 'Sheets', 'Telegram', 'Email'], stack: ['n8n', 'Google Sheets', 'Telegram Bot API', 'Email'],
+    status: 'Open source on GitHub',
+    problem: 'Leads from the website form sat in an inbox nobody checked during the day.',
+    solution: ['The form posts to an n8n webhook.', 'n8n appends the lead to Google Sheets.', 'The owner gets a Telegram alert and an email summary at the same moment.'],
+    result: 'A reusable starting point for every lead-handling build.',
+    links: [['Workflow on GitHub', 'https://github.com/Rork96/n8n-lead-intake-workflow']],
+  },
+  {
+    slug: 'jobifai', cat: 'product', title: 'JobifAI',
+    summary: 'An AI resume optimizer. Results stream in live over server-sent events; payments run through Stripe.',
+    flow: ['Resume', 'Gemini', 'SSE', 'Stripe'], stack: ['FastAPI', 'Gemini', 'Supabase', 'Stripe', 'SSE', 'Docker ARM64'],
+    status: 'Shipped',
+    problem: 'Job seekers rewrite the same resume for every posting.',
+    solution: ['FastAPI backend calls Gemini to tailor a resume to a job description.', 'Output streams to the browser as it is generated, over server-sent events.', 'Supabase for accounts and data, Stripe for payments, Docker on ARM64.'],
+    result: 'A complete SaaS loop: sign-up, AI generation, payment.',
+    links: [['Code on GitHub', 'https://github.com/Rork96/JobifAI']],
+  },
+  {
+    slug: 'career-copilot', cat: 'product', title: 'Career Copilot',
+    summary: 'A Telegram Mini App that parses a PDF resume and writes tailored resumes, cover letters and interview prep with Gemini.',
+    flow: ['PDF', 'Parser', 'Gemini', 'Mini App'], stack: ['FastAPI', 'React', 'Gemini', 'Telegram Mini Apps', 'Docker Compose'],
+    status: 'Shipped, self-hosted on Pi 5',
+    problem: 'Applying for jobs means a new cover letter and prep notes for every role.',
+    solution: ['A PDF parser pulls the candidate’s experience out of their resume.', 'Gemini writes a tailored resume, cover letter and interview prep.', 'Everything runs inside Telegram as a Mini App, self-hosted with Docker Compose.'],
+    result: 'Runs on a Raspberry Pi 5 in the homelab.',
+    links: [['Code on GitHub', 'https://github.com/Rork96/career-copilot']],
+  },
+  {
+    slug: 'fitness-mini-app', cat: 'product', title: 'Fitness Mini App',
+    summary: 'A 21-day fitness program inside Telegram: workout logging, rest timer, calorie onboarding. Its successor, BeetFit, is in development.',
+    flow: ['Telegram', 'Next.js', 'API', 'Store'], stack: ['Next.js 15', 'TypeScript', 'Tailwind'],
+    status: 'Shipped. BeetFit in development',
+    problem: 'Fitness apps ask people to install yet another app.',
+    solution: ['Built as a Telegram Mini App, so it opens inside a chat.', 'Workout logging, a rest timer and calorie onboarding for a 21-day course.', 'Next.js 15 and TypeScript, deployed on Vercel.'],
+    result: 'Live and usable; the web version of the course is public.',
+    links: [['Open the course', 'https://fitness-miniapp-mu.vercel.app/course'], ['Code on GitHub', 'https://github.com/Rork96/fitness-miniapp']],
+  },
+  {
+    slug: 'google-trends-analysis', cat: 'data', title: 'Google Trends Snapshot Analysis',
+    summary: 'Separates short-term search spikes from stable long-term demand in Canada, using public Google Trends data.',
+    flow: ['Trends', 'Snapshot', 'Compare', 'Insight'], stack: ['Python', 'Google Trends data'],
+    status: 'Open source on GitHub',
+    problem: 'A trending topic is not the same as lasting demand, and businesses often chase the wrong one.',
+    solution: ['Snapshots of Google Trends data for Canada.', 'Short-term spikes are compared with long-term search interest.', 'The output shows which topics are hype and which are steady.'],
+    result: 'A method to check demand before building content or a product around it.',
+    links: [['Code on GitHub', 'https://github.com/Rork96/google-trends-snapshot-analysis']],
+  },
+  {
+    slug: 'pi5-homelab', cat: 'infra', title: 'Pi 5 Homelab',
+    summary: 'A self-hosted ARM64 server for experiments: containers, a private network, public tunnels and monitoring.',
+    flow: ['Tunnel', 'Docker', 'Services', 'Grafana'], stack: ['Docker Compose', 'Tailscale', 'Cloudflare Tunnel', 'Grafana', 'Portainer', 'Supabase', 'n8n'],
+    status: 'Running. For experiments, not client workloads',
+    problem: 'Testing automations and AI apps on paid cloud servers gets expensive fast.',
+    solution: ['A Raspberry Pi 5 runs everything in Docker Compose.', 'Tailscale for private access, Cloudflare Tunnel for public endpoints.', 'Grafana and Portainer for monitoring and management.'],
+    result: 'Hosts Career Copilot and the n8n test environment.',
+    links: [['Setup on GitHub', 'https://github.com/Rork96/secure-ai-homelab-pi5']],
+  },
+];
+
+export const PROCESS: [string, string, string][] = [
+  ['01', 'Map', 'We walk through the process you want gone. If AI is the wrong tool for it, I say so.'],
+  ['02', 'Build on a copy', 'I build against sample data in mock mode first. Nothing touches your real accounts until it works.'],
+  ['03', 'Launch', 'We switch it on with your accounts and watch the first real runs together.'],
+  ['04', 'Support', 'Optional monthly support: fixes, changes and new steps as your business moves.'],
+];
+
+export const PRINCIPLES: [string, string][] = [
+  ['No AI for the sake of AI.', 'Some problems need a spreadsheet formula. You get the simplest thing that works.'],
+  ['Mock mode first.', 'Every external call has a fake twin, so the whole workflow runs and gets tested with zero keys. The demos on this site work the same way.'],
+  ['Only real numbers.', 'If it was not measured, it is not on this site. No invented stats, no borrowed logos.'],
+];
+
+export const STACK: [string, string[]][] = [
+  ['Automation', ['n8n', 'Telegram Bot API', 'Google Sheets', 'Apps Script', 'Notion']],
+  ['AI', ['Claude API', 'Gemini', 'Retrieval / RAG']],
+  ['Backend', ['Python', 'FastAPI', 'Supabase', 'Stripe']],
+  ['Frontend', ['TypeScript', 'React', 'Next.js', 'Astro', 'Tailwind']],
+  ['Infra', ['Docker', 'Cloudflare', 'Vercel', 'Tailscale', 'Grafana']],
+];
+
+export const FAQ: [string, string][] = [
+  ['What kind of tasks can you automate?', 'Anything repetitive that follows rules: moving data between apps, sorting incoming requests, creating tasks from chats or emails, filling reports, sending reminders. If a person does it the same way every day, it is a good candidate.'],
+  ['How much does it cost?', 'It depends on the scope. After a short conversation you get a fixed quote for the first working version, so you know the price before work starts.'],
+  ['How long does a first version take?', 'Small automations ship as a working first version fast, so you can test them on real data. Bigger systems are split into small steps, each one usable on its own.'],
+  ['Who owns the code and the accounts?', 'You do. Automations run in your own accounts (n8n, Supabase, Notion, Telegram and so on), and you get the code and documentation.'],
+  ['Which languages do you work in?', 'English, Ukrainian, Polish and Russian.'],
+];
+
+export const LANGUAGES = ['English', 'Ukrainian', 'Polish', 'Russian'];

@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import { NAV, LINKS } from '../data/site';
+interface Props { title?: string; description?: string; extraJsonLd?: object; }
+const {
+  title = 'Paul Rork · AI automation for small service businesses',
+  description = 'Paul Rork builds AI automations for small service businesses: lead qualification, documents to data, answer bots on your own docs, chat to tasks. Try the live demos.',
+  extraJsonLd,
+} = Astro.props;
+const ogImage = new URL('/og.png', Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Paul Rork · AI Automation',
+  url: 'https://wealthifai.xyz',
+  description,
+  founder: { '@type': 'Person', name: 'Paul Rork', sameAs: [LINKS.github, LINKS.upwork, LINKS.telegram] },
+  sameAs: [LINKS.github, LINKS.upwork, LINKS.telegram],
+  address: { '@type': 'PostalAddress', addressLocality: 'Winnipeg', addressRegion: 'MB', addressCountry: 'CA' },
+  areaServed: ['US', 'CA'],
+  availableLanguage: ['English', 'Ukrainian', 'Polish', 'Russian'],
+  knowsAbout: ['AI automation', 'n8n', 'Retrieval-augmented generation', 'Telegram bots', 'Google Sheets automation', 'Supabase', 'FastAPI'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Paul Rork notes" href="/rss.xml" />
+    <meta name="theme-color" content="#1b1c3f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {extraJsonLd && <script type="application/ld+json" set:html={JSON.stringify(extraJsonLd)} />}
+    <script is:inline type="module" src="/js/site.js"></script>
+  </head>
+  <body class="min-h-dvh font-sans antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+    <header id="top" class="sticky top-0 z-40 border-b border-line bg-navy/85 backdrop-blur-xl">
+      <nav class="wrap flex items-center justify-between py-4">
+        <a href="/" class="flex items-center gap-3 text-paper" aria-label="Paul Rork, home">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#303BFF"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#E0FD90" stroke-width="4"/><rect x="13" y="13" width="6" height="6" fill="#E0FD90"/></svg>
+          <span class="text-[20px] font-extrabold uppercase leading-none tracking-[-0.06em]">Paul Rork</span>
+        </a>
+        <div class="hidden items-center gap-8 text-[13px] font-semibold uppercase tracking-[.08em] text-mute lg:flex">
+          {NAV.map(([href, label]) => <a href={href} class="transition hover:text-lime">{label}</a>)}
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/#contact" class="btn btn-lime !px-4 !py-2.5 !text-[12px]">Book a call ↗</a>
+          <details class="menu relative lg:hidden">
+            <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center border border-line text-paper [&::-webkit-details-marker]:hidden" aria-label="Open menu">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+            </summary>
+            <div class="absolute right-0 mt-2 flex w-56 flex-col border border-line bg-surface p-2 text-sm uppercase tracking-[.06em] shadow-2xl">
+              {NAV.map(([href, label]) => <a href={href} class="px-3 py-3 text-fog hover:bg-navy hover:text-lime">{label}</a>)}
+              <a href="/notes" class="px-3 py-3 text-fog hover:bg-navy hover:text-lime">Notes</a>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="border-t border-line bg-navy">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-3">
+        <div>
+          <p class="eyebrow text-mute">AI automation · Winnipeg, Canada</p>
+          <p class="mt-4 max-w-xs text-mute">Automations for small service businesses in the US and Canada. Built on sample data first, then switched on with your accounts.</p>
+        </div>
+        <nav class="grid content-start gap-3 text-sm font-semibold uppercase tracking-[.08em]" aria-label="Footer">
+          {NAV.map(([href, label]) => <a href={href} class="text-fog hover:text-lime">{label}</a>)}
+          <a href="/notes" class="text-fog hover:text-lime">Notes</a>
+        </nav>
+        <div class="grid content-start gap-3 text-sm font-semibold uppercase tracking-[.08em]">
+          <a href={LINKS.telegram} target="_blank" rel="noopener" class="text-fog hover:text-lime">Telegram ↗</a>
+          <a href={LINKS.upwork} target="_blank" rel="noopener" class="text-fog hover:text-lime">Upwork ↗</a>
+          <a href={LINKS.github} target="_blank" rel="noopener" class="text-fog hover:text-lime">GitHub ↗</a>
+          <a href="/rss.xml" class="text-fog hover:text-lime">RSS</a>
+        </div>
+      </div>
+      <div class="wrap overflow-hidden" aria-hidden="true">
+        <p class="display select-none whitespace-nowrap text-[clamp(56px,16vw,240px)] text-paper" data-reveal>Paul Rork</p>
+      </div>
+      <div class="wrap flex flex-col gap-2 border-t border-line py-6 font-mono text-xs text-mute md:flex-row md:justify-between">
+        <span>© {new Date().getFullYear()} Paul Rork</span>
+        <span>Astro · Tailwind CSS · zero tracking</span>
+        <a href="#top" class="hover:text-lime">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import Words from '../components/Words.astro';
+import Flow from '../components/Flow.astro';
+import Demos from '../components/Demos.astro';
+import { getCollection } from 'astro:content';
+import { LINKS, SERVICES, PROJECTS, CATEGORIES, PROCESS, PRINCIPLES, STACK, STACK_MARQUEE, FAQ, LANGUAGES } from '../data/site';
+
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const HERO_FLOW: [string, string, string][] = [
+  ['01', 'Web form', 'lead submitted'],
+  ['02', 'AI scoring', 'hot · 92/100'],
+  ['03', 'Google Sheets', 'row appended'],
+  ['04', 'Telegram', 'owner notified'],
+];
+const cats = Object.entries(CATEGORIES).filter(([k]) => PROJECTS.some((p) => p.cat === k));
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base extraJsonLd={faqJsonLd}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="grid-bg pointer-events-none absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-14 pt-20 pb-20 md:pt-28 lg:grid-cols-[1.25fr_1fr]">
+      <div>
+        <p class="eyebrow text-mute"><span class="dot"></span>AI automation · Winnipeg, Canada</p>
+        <h1 class="display h-giant mt-7 text-paper">
+          <Words text="Automations that do the" />
+          <span class="mark"><Words text="boring work." start={4} /></span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-fog">I build AI workflows for small service businesses: lead qualification, invoice parsing, answer bots on your own docs, chat-to-task pipelines. n8n, LLMs and real code, tested on sample data before it touches yours.</p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#contact" class="btn btn-lime">Book an intro call ↗</a>
+          <a href="#demos" class="btn btn-ghost">Try a live demo</a>
+        </div>
+        <dl class="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
+          <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Cases</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.length}</dd></div>
+          <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Live demos</dt><dd class="mt-1 text-3xl font-extrabold text-paper">3</dd></div>
+          <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Languages</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{LANGUAGES.length}</dd></div>
+        </dl>
+      </div>
+      <div class="panel" aria-label="Animated example of a lead workflow">
+        <div class="panel-head"><b class="text-paper">lead-intake.flow</b><span class="flex items-center gap-2"><span class="dot"></span>running</span></div>
+        <div class="p-5">
+          {HERO_FLOW.map(([n, name, sub], i) => (
+            <>
+              <div class="node" style={`--i:${i}`}>
+                <span class="ic">{n}</span>
+                <span><span class="block font-bold text-paper">{name}</span><span class="block font-mono text-xs text-mute">{sub}</span></span>
+                <span class="ok">OK</span>
+              </div>
+              {i < HERO_FLOW.length - 1 && <div class="wire"></div>}
+            </>
+          ))}
+        </div>
+        <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Demo animation with simulated events. Not live data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-label={'Stack: ' + STACK_MARQUEE.join(', ')}>
+    <div class="marquee-track text-paper" aria-hidden="true">{[0, 1].map(() => STACK_MARQUEE.map((t) => <span>{t}</span>))}</div>
+  </div>
+  <div class="marquee outline" aria-hidden="true">
+    <div class="marquee-track">{[0, 1].map(() => STACK_MARQUEE.slice().reverse().map((t) => <span>{t}</span>))}</div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" class="band-blue scroll-mt-16">
+    <div class="wrap py-24">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p class="eyebrow">Services</p>
+          <h2 class="display h-sec mt-4">What I <span class="mark">build</span></h2>
+        </div>
+        <p class="max-w-md text-lg leading-relaxed lg:justify-self-end">Four kinds of work. Each one starts on sample data and ends on your real accounts.</p>
+      </div>
+      <div class="mt-16 border-t border-paper/30">
+        {SERVICES.map((s) => (
+          <article class="grid gap-6 border-b border-paper/30 py-9 lg:grid-cols-[80px_1.1fr_1.4fr_1fr] lg:items-start" data-reveal>
+            <span class="font-mono text-sm opacity-70">{s.n}</span>
+            <h3 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl">{s.title}</h3>
+            <div>
+              <p class="leading-relaxed">{s.text}</p>
+              <p class="mt-3 font-mono text-xs uppercase tracking-widest opacity-70">{s.note}</p>
+            </div>
+            <Flow nodes={s.flow} class="lg:justify-end" />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Live demos -->
+  <section id="demos" class="scroll-mt-16">
+    <div class="wrap py-24">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p class="eyebrow text-mute"><span class="dot"></span>Live demos</p>
+          <h2 class="display h-sec mt-4 text-paper">Don’t take my word. <span class="mark">Try it.</span></h2>
+        </div>
+        <p class="max-w-md text-lg leading-relaxed text-fog lg:justify-self-end">Three of the most requested automations of 2026, running right here in mock mode. Paste your own text or use a sample.</p>
+      </div>
+      <div class="mt-14 grid gap-8">
+        <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">01 · Lead qualification</h3><Demos only="lead" /></div>
+        <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">02 · Answer bot on your docs</h3><Demos only="docs" /></div>
+        <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">03 · Invoice to spreadsheet row</h3><Demos only="invoice" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="band-paper scroll-mt-16">
+    <div class="wrap py-24">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="display h-sec mt-4">Shipped <span class="mark">&amp; running</span></h2>
+        </div>
+        <p class="max-w-md text-lg leading-relaxed lg:justify-self-end">{PROJECTS.length} builds across automation, AI products, data and infrastructure. Each has a page with the problem, the build and the status.</p>
+      </div>
+      <div class="mt-12 flex flex-wrap gap-2" role="group" aria-label="Filter work">
+        <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All · {PROJECTS.length}</button>
+        {cats.map(([k, v]) => <button type="button" class="chip-btn" data-filter={k} aria-pressed="false">{v} · {PROJECTS.filter((p) => p.cat === k).length}</button>)}
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {PROJECTS.map((p) => (
+          <a href={`/work/${p.slug}`} class="card-paper flex flex-col p-6" data-cat={p.cat} data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <span class={`tag ${p.cat === 'demo' ? 'bg-lime text-ink' : 'bg-ink text-paper'}`}>{CATEGORIES[p.cat]}</span>
+              <span class="font-mono text-xs opacity-60">↗</span>
+            </div>
+            <h3 class="mt-6 text-2xl font-extrabold uppercase leading-tight tracking-tight">{p.title}</h3>
+            <p class="mt-3 flex-1 leading-relaxed text-ink/75">{p.summary}</p>
+            {p.metric && <p class="mt-5 border-l-4 border-blue pl-3"><span class="block text-3xl font-extrabold">{p.metric[0]}</span><span class="text-sm text-ink/70">{p.metric[1]}</span></p>}
+            <Flow nodes={p.flow} class="mt-6 text-ink" />
+            <p class="mt-5 border-t border-ink/15 pt-4 font-mono text-xs uppercase tracking-widest text-ink/70">{p.status}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="scroll-mt-16">
+    <div class="wrap py-24">
+      <p class="eyebrow text-mute">Process</p>
+      <h2 class="display h-sec mt-4 text-paper">From your process to a <span class="mark">running workflow</span></h2>
+      <div class="mt-14 grid gap-2 sm:grid-cols-4" role="tablist" aria-label="Process steps">
+        {PROCESS.map(([n, t], i) => <button type="button" class="ptab" role="tab" id={`tab-${n}`} aria-controls={`panel-${n}`} aria-selected={i === 0 ? 'true' : 'false'}><span class="block opacity-70">{n}</span><span class="mt-1 block text-[15px] font-bold normal-case tracking-normal">{t}</span></button>)}
+      </div>
+      {PROCESS.map(([n, t, d], i) => (
+        <div class="card-dark mt-2 grid gap-4 p-8 md:grid-cols-[120px_1fr]" role="tabpanel" id={`panel-${n}`} aria-labelledby={`tab-${n}`} hidden={i !== 0}>
+          <span class="display text-6xl text-lime">{n}</span>
+          <div><h3 class="text-2xl font-extrabold uppercase text-paper">{t}</h3><p class="mt-3 max-w-2xl text-lg leading-relaxed text-fog">{d}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="band-lime">
+    <div class="wrap py-24">
+      <p class="eyebrow">Principles</p>
+      <h2 class="display h-sec mt-4">Three rules I don’t break</h2>
+      <div class="mt-14 grid gap-px border border-ink/20 bg-ink/20 md:grid-cols-3">
+        {PRINCIPLES.map(([t, d], i) => (
+          <article class="bg-lime p-8" data-reveal>
+            <span class="font-mono text-sm">0{i + 1}</span>
+            <h3 class="mt-8 text-2xl font-extrabold uppercase leading-tight">{t}</h3>
+            <p class="mt-4 leading-relaxed text-ink/80">{d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section>
+    <div class="wrap py-24">
+      <p class="eyebrow text-mute">Stack</p>
+      <h2 class="display h-sec mt-4 text-paper">Tools I ship with</h2>
+      <div class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+        {STACK.map(([g, items]) => (
+          <div class="bg-navy p-6">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-lime">{g}</h3>
+            <ul class="mt-4 grid gap-2 text-paper">{items.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="band-paper scroll-mt-16">
+    <div class="wrap grid gap-14 py-24 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p class="eyebrow">About · Paul Rork</p>
+        <h2 class="display h-sec mt-4">Ukrainian engineer, <span class="mark">operator first.</span></h2>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-ink/80">Before I wrote automations, I led shifts on a high-volume customer service floor and tracked NPS and speed of service. That is where I saw how much of a team’s day goes to copying data between screens. Now I build the workflows that do that part.</p>
+      </div>
+      <dl class="grid content-start border-t border-ink/20">
+        {[
+          ['Based in', 'Winnipeg, Canada'],
+          ['From', 'Ukraine'],
+          ['Languages', LANGUAGES.join(', ')],
+          ['Education', 'Diploma in Computer Systems and Networks'],
+          ['Before code', '2+ years leading a high-volume customer service team, tracking NPS and speed of service'],
+          ['Works with', 'Small service businesses of 1 to 10 people in the US and Canada'],
+        ].map(([k, v]) => (
+          <div class="grid grid-cols-[130px_1fr] gap-4 border-b border-ink/20 py-4">
+            <dt class="font-mono text-xs uppercase tracking-widest text-ink/60">{k}</dt>
+            <dd class="font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band-paper scroll-mt-16 border-t border-ink/10">
+    <div class="wrap grid gap-10 pb-24 pt-4 lg:grid-cols-[1fr_1.6fr]">
+      <h2 class="display h-sec">FAQ</h2>
+      <div class="faq">
+        {FAQ.map(([q, a]) => <details><summary>{q}</summary><p class="pb-6 leading-relaxed text-ink/75">{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Notes -->
+  {notes.length > 0 && (
+    <section>
+      <div class="wrap py-24">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow text-mute">Notes</p>
+            <h2 class="display h-sec mt-4 text-paper">Field notes</h2>
+          </div>
+          <a href="/notes" class="btn btn-ghost hidden md:inline-flex">All notes</a>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {notes.map((n) => (
+            <a href={`/notes/${n.id}`} class="card-dark block p-6" data-reveal>
+              <time class="font-mono text-xs text-mute" datetime={n.data.date.toISOString()}>{n.data.date.toISOString().slice(0, 10)}</time>
+              <h3 class="mt-3 text-lg font-bold text-paper">{n.data.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-mute">{n.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Contact -->
+  <section id="contact" class="band-blue scroll-mt-16">
+    <div class="wrap grid gap-12 py-24 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 class="display h-giant mt-4">Got a process that <span class="mark">eats your week?</span></h2>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed">Tell me what you do by hand today. I will tell you if it can be automated and what it would take.</p>
+      </div>
+      <div class="grid gap-3">
+        <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-lime justify-between !py-5 text-base">Write on Telegram <span class="font-mono normal-case">{LINKS.telegramHandle} ↗</span></a>
+        <a href={LINKS.upwork} target="_blank" rel="noopener" class="btn btn-ghost justify-between !py-5 text-base">Hire me on Upwork <span>↗</span></a>
+        <a href={LINKS.github} target="_blank" rel="noopener" class="btn btn-ghost justify-between !py-5 text-base">Code on GitHub <span class="font-mono normal-case">Rork96 ↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

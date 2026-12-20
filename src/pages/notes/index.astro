@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Notes · Paul Rork" description="Short notes on AI automation, tools and lessons from real client builds.">
+  <section class="wrap py-20">
+    <p class="eyebrow text-mute">Notes</p>
+    <h1 class="display h-sec mt-4 text-paper">Field notes</h1>
+    <p class="mt-6 max-w-xl text-lg text-fog">Short notes on AI automation, new tools worth knowing and lessons from real builds.</p>
+    <ul class="mt-12 grid gap-4">
+      {notes.map((n) => (
+        <li>
+          <a href={`/notes/${n.id}`} class="card-dark block p-6">
+            <time class="font-mono text-xs text-mute" datetime={n.data.date.toISOString()}>{n.data.date.toISOString().slice(0, 10)}</time>
+            <h2 class="mt-2 text-xl font-bold text-paper">{n.data.title}</h2>
+            <p class="mt-1 text-mute">{n.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

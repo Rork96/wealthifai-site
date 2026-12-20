@@ -1,0 +1,79 @@
+---
+// Three live demos. Logic lives in /public/js/*.js and runs fully in the browser.
+interface Props { only?: 'lead' | 'docs' | 'invoice'; }
+const { only } = Astro.props;
+const show = (k: string) => !only || only === k;
+---
+{show('lead') && (
+  <div class="demo" data-demo="lead" id="demo-lead">
+    <div class="panel-head"><b class="text-paper">lead-qualifier.flow</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <div class="grid content-start gap-3">
+        <label for="lead-in" class="mini !mt-0">Incoming enquiry</label>
+        <textarea id="lead-in" rows="7" spellcheck="false"></textarea>
+        <div class="flex flex-wrap gap-2 text-fog">
+          <button type="button" class="chip-btn" data-sample="hot">Sample: hot lead</button>
+          <button type="button" class="chip-btn" data-sample="warm">Sample: warm</button>
+          <button type="button" class="chip-btn" data-sample="spam">Sample: spam</button>
+        </div>
+        <button type="button" class="btn btn-lime w-fit" data-run>Run workflow →</button>
+      </div>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Runs in your browser. Rule-based scoring stands in for the LLM step. Nothing is sent anywhere.</p>
+    <script is:inline type="module" src="/js/lead.js"></script>
+  </div>
+)}
+{show('docs') && (
+  <div class="demo" data-demo="docs" id="demo-docs">
+    <div class="panel-head"><b class="text-paper">answer-bot.flow · Northside Dental (fictional)</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <form class="grid content-start gap-3">
+        <label for="docs-in" class="mini !mt-0">Ask the clinic a question</label>
+        <input id="docs-in" type="text" autocomplete="off" placeholder="How much is a cleaning?" />
+        <div class="flex flex-wrap gap-2 text-fog">
+          <button type="button" class="chip-btn" data-q="How much is a cleaning?">Price</button>
+          <button type="button" class="chip-btn" data-q="Are you open on Saturday?">Hours</button>
+          <button type="button" class="chip-btn" data-q="What if I cancel late?">Cancelling</button>
+          <button type="button" class="chip-btn" data-q="Do you do braces?">Not in the docs</button>
+        </div>
+        <button type="submit" class="btn btn-lime w-fit">Ask →</button>
+      </form>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Real BM25 retrieval over 10 sample passages, in your browser. In production an LLM writes the reply from the same passages.</p>
+    <script is:inline type="module" src="/js/docs.js"></script>
+  </div>
+)}
+{show('invoice') && (
+  <div class="demo" data-demo="invoice" id="demo-invoice">
+    <div class="panel-head"><b class="text-paper">invoice-to-row.flow</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <div class="grid content-start gap-3">
+        <label for="inv-in" class="mini !mt-0">Invoice text (paste your own or use a sample)</label>
+        <textarea id="inv-in" rows="9" spellcheck="false"></textarea>
+        <div class="flex flex-wrap gap-2 text-fog">
+          <button type="button" class="chip-btn" data-sample="ok">Sample: clean invoice</button>
+          <button type="button" class="chip-btn" data-sample="bad">Sample: broken totals</button>
+        </div>
+        <button type="button" class="btn btn-lime w-fit" data-run>Extract →</button>
+      </div>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Pattern extraction stands in for the LLM step. Validation rules are the same ones used in production.</p>
+    <script is:inline type="module" src="/js/invoice.js"></script>
+  </div>
+)}
+<style is:global>
+  /* Keep wide tables and code inside the demo on small screens. */
+  .demo { min-width: 0; overflow: hidden; }
+</style>

@@ -1,0 +1,7 @@
+---
+// Splits text into masked words that rise in on load.
+interface Props { text: string; start?: number; }
+const { text, start = 0 } = Astro.props;
+const words = text.split(' ');
+---
+{words.map((w, i) => <><span class="word"><span style={`--i:${start + i}`}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</>)}

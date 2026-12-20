@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Flow from '../../components/Flow.astro';
+import Demos from '../../components/Demos.astro';
+import { PROJECTS, CATEGORIES, LINKS } from '../../data/site';
+import type { Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return PROJECTS.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.title,
+  description: p.summary,
+  author: { '@type': 'Person', name: 'Paul Rork' },
+  keywords: p.stack.join(', '),
+};
+---
+<Base title={`${p.title} · Paul Rork`} description={p.summary} extraJsonLd={jsonLd}>
+  <section class="relative overflow-hidden">
+    <div class="grid-bg pointer-events-none absolute inset-0"></div>
+    <div class="wrap relative pt-16 pb-16 md:pt-24">
+      <a href="/#work" class="font-mono text-xs uppercase tracking-widest text-mute hover:text-lime">← All work</a>
+      <p class="eyebrow mt-10 text-mute"><span class={`tag ${p.cat === 'demo' ? 'bg-lime text-ink' : 'bg-blue text-paper'}`}>{CATEGORIES[p.cat]}</span>{p.status}</p>
+      <h1 class="display h-giant mt-6 max-w-5xl text-paper">{p.title}</h1>
+      <p class="mt-8 max-w-2xl text-xl leading-relaxed text-fog">{p.summary}</p>
+      <Flow nodes={p.flow} class="mt-10 text-lime" />
+    </div>
+  </section>
+
+  <section class="band-paper">
+    <div class="wrap grid gap-14 py-20 lg:grid-cols-[1.5fr_1fr]">
+      <div class="grid gap-12">
+        <div><p class="eyebrow">The problem</p><p class="mt-4 text-xl leading-relaxed">{p.problem}</p></div>
+        <div>
+          <p class="eyebrow">The build</p>
+          <ol class="mt-4 grid gap-4">
+            {p.solution.map((s, i) => <li class="grid grid-cols-[48px_1fr] gap-4 border-t border-ink/15 pt-4 text-lg leading-relaxed"><span class="font-mono text-sm text-blue">0{i + 1}</span><span>{s}</span></li>)}
+          </ol>
+        </div>
+        <div><p class="eyebrow">Where it stands</p><p class="mt-4 text-xl leading-relaxed">{p.result}</p></div>
+      </div>
+      <aside class="grid content-start gap-6">
+        {p.metric && <div class="bg-lime p-6"><span class="display block text-6xl">{p.metric[0]}</span><span class="mt-2 block">{p.metric[1]}</span></div>}
+        <div class="border border-ink/15 bg-paper p-6">
+          <h2 class="font-mono text-xs uppercase tracking-widest text-ink/60">Stack</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">{p.stack.map((t) => <li class="tag border border-ink/25">{t}</li>)}</ul>
+        </div>
+        {p.links && (
+          <div class="grid gap-2">
+            {p.links.map(([label, href]) => <a href={href} target="_blank" rel="noopener" class="btn btn-ink justify-between">{label} <span>↗</span></a>)}
+          </div>
+        )}
+        {p.demo && <a href="#demo" class="btn btn-ink justify-between">Try the live demo <span>↓</span></a>}
+      </aside>
+    </div>
+  </section>
+
+  {p.demo && (
+    <section id="demo" class="scroll-mt-16">
+      <div class="wrap py-20">
+        <p class="eyebrow text-mute"><span class="dot"></span>Live demo</p>
+        <h2 class="display h-sec mt-4 mb-10 text-paper">Run it yourself</h2>
+        <Demos only={p.demo as 'lead' | 'docs' | 'invoice'} />
+      </div>
+    </section>
+  )}
+
+  <section class="band-blue">
+    <div class="wrap flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="eyebrow">Next case</p>
+        <a href={`/work/${next.slug}`} class="display mt-3 block text-[clamp(32px,5vw,64px)] hover:underline">{next.title} →</a>
+      </div>
+      <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-lime">Want this for your business? ↗</a>
+    </div>
+  </section>
+</Base>
