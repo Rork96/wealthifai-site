@@ -19,7 +19,7 @@ const jsonLd = {
   keywords: p.stack.join(', '),
 };
 ---
-<Base title={`${p.title} · Paul Rork`} description={p.summary} extraJsonLd={jsonLd} ogImagePath={`/og/${p.slug}.png`}>
+<Base title={`${p.title} · Paul Rork`} description={p.summary} extraJsonLd={jsonLd} ogImagePath={`/og/${p.slug}.png`} alternates={{ en: `/work/${p.slug}`, uk: `/uk/work/${p.slug}` }}>
   <section class="relative overflow-hidden">
     <div class="grid-bg pointer-events-none absolute inset-0"></div>
     <div class="wrap relative pt-16 pb-16 md:pt-24">
@@ -46,7 +46,7 @@ const jsonLd = {
       <aside class="grid content-start gap-6">
         {p.metric && <div class="bg-lime p-6"><span class="display block text-6xl">{p.metric[0]}</span><span class="mt-2 block">{p.metric[1]}</span></div>}
         <div class="border border-ink/15 bg-paper p-6">
-          <h2 class="font-mono text-xs uppercase tracking-widest text-ink/60">Stack</h2>
+          <h2 class="font-mono text-xs uppercase tracking-widest text-ink/75">Stack</h2>
           <ul class="mt-4 flex flex-wrap gap-2">{p.stack.map((t) => <li class="tag border border-ink/25">{t}</li>)}</ul>
         </div>
         {p.links && (

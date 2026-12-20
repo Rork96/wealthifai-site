@@ -7,6 +7,7 @@ import ContactForm from '../components/ContactForm.astro';
 import Calculator from '../components/Calculator.astro';
 import Industries from '../components/Industries.astro';
 import { LINKS, PROJECTS } from '../data/site';
+import { PROJECTS_UK, CATEGORIES_UK } from '../data/projects-uk';
 
 const SERVICES = [
   { n: '01', title: 'Заявки та їх кваліфікація', text: 'Кожна форма, лист чи повідомлення стає оціненою заявкою у вашій таблиці чи CRM. Гарячі приходять вам на телефон за секунди, спам до вас не доходить.', flow: ['Форма', 'Оцінка', 'Таблиця', 'Telegram'], note: 'Разова розробка. Підтримка за бажанням.' },
@@ -41,7 +42,7 @@ const faqJsonLd = {
 ---
 <Base
   lang="uk"
-  hreflang
+  alternates={{ en: '/', uk: '/uk' }}
   title="Paul Rork · AI-автоматизація для малого бізнесу"
   description="Paul Rork будує AI-автоматизації для малого сервісного бізнесу: заявки, документи в дані, боти на ваших документах, задачі з чатів. Вінніпег, Канада."
   extraJsonLd={faqJsonLd}
@@ -73,11 +74,11 @@ const faqJsonLd = {
       <div class="mt-16 border-t border-paper/30">
         {SERVICES.map((s) => (
           <article class="grid gap-6 border-b border-paper/30 py-9 lg:grid-cols-[80px_1.1fr_1.4fr_1fr] lg:items-start" data-reveal>
-            <span class="font-mono text-sm opacity-70">{s.n}</span>
+            <span class="font-mono text-sm opacity-90">{s.n}</span>
             <h3 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl">{s.title}</h3>
             <div>
               <p class="leading-relaxed">{s.text}</p>
-              <p class="mt-3 font-mono text-xs uppercase tracking-widest opacity-70">{s.note}</p>
+              <p class="mt-3 font-mono text-xs uppercase tracking-widest opacity-90">{s.note}</p>
             </div>
             <Flow nodes={s.flow} class="lg:justify-end" />
           </article>
@@ -109,6 +110,36 @@ const faqJsonLd = {
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-fog">Чотири демо працюють просто в браузері: кваліфікація заявки, бот на документах, рахунок у таблицю і AI-адміністратор, з яким можна поговорити українською. Інтерфейс демо англійською.</p>
       </div>
       <a href="/#demos" lang="en" class="btn btn-lime justify-between !py-5 text-base">Відкрити демо <span>→</span></a>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="band-paper scroll-mt-16">
+    <div class="wrap py-24">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <p class="eyebrow">Кейси</p>
+          <h2 class="display h-sec mt-4">Зроблено <span class="mark">і працює</span></h2>
+        </div>
+        <p class="max-w-md text-lg leading-relaxed lg:justify-self-end">{PROJECTS.length} проєктів: автоматизації, AI-продукти, дані та інфраструктура. У кожного є сторінка з проблемою, рішенням і статусом.</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {PROJECTS.map((p) => {
+          const t = PROJECTS_UK[p.slug];
+          return (
+            <a href={`/uk/work/${p.slug}`} class="card-paper flex flex-col p-6" data-reveal>
+              <div class="flex items-center justify-between gap-3">
+                <span class={`tag ${p.cat === 'demo' ? 'bg-lime text-ink' : 'bg-ink text-paper'}`}>{CATEGORIES_UK[p.cat]}</span>
+                <span class="font-mono text-xs opacity-60" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="mt-6 text-2xl font-extrabold uppercase leading-tight tracking-tight">{p.title}</h3>
+              <p class="mt-3 flex-1 leading-relaxed text-ink/75">{t.summary}</p>
+              {t.metric && <p class="mt-5 border-l-4 border-blue pl-3"><span class="block text-3xl font-extrabold">{t.metric[0]}</span><span class="text-sm text-ink/75">{t.metric[1]}</span></p>}
+              <p class="mt-5 border-t border-ink/15 pt-4 font-mono text-xs uppercase tracking-widest text-ink/75">{t.status}</p>
+            </a>
+          );
+        })}
+      </div>
     </div>
   </section>
 
@@ -178,7 +209,7 @@ const faqJsonLd = {
           ['Для кого', 'Малий сервісний бізнес від 1 до 10 людей у Канаді та США'],
         ].map(([k, v]) => (
           <div class="grid grid-cols-[110px_1fr] gap-4 border-b border-ink/20 py-4">
-            <dt class="font-mono text-xs uppercase tracking-widest text-ink/60">{k}</dt>
+            <dt class="font-mono text-xs uppercase tracking-widest text-ink/75">{k}</dt>
             <dd class="font-semibold">{v}</dd>
           </div>
         ))}

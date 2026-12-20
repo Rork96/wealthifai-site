@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import BookCall from '../../components/BookCall.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
@@ -8,11 +9,20 @@ export async function getStaticPaths() {
 const { note } = Astro.props;
 const { Content } = await render(note);
 ---
-<Base title={`${note.data.title} · Paul Rork`} description={note.data.description}>
+<Base title={`${note.data.title} · Paul Rork`} description={note.data.description} extraJsonLd={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: note.data.title, description: note.data.description, datePublished: note.data.date.toISOString().slice(0, 10), author: { "@type": "Person", name: "Paul Rork" }, inLanguage: "en" }}>
   <article class="wrap max-w-3xl py-20">
     <a href="/notes" class="font-mono text-xs uppercase tracking-widest text-mute hover:text-lime">← All notes</a>
     <time class="mt-10 block font-mono text-xs text-mute" datetime={note.data.date.toISOString()}>{note.data.date.toISOString().slice(0, 10)}</time>
     <h1 class="display mt-3 text-[clamp(34px,5vw,60px)] text-paper">{note.data.title}</h1>
     <div class="prose-note mt-10 text-lg"><Content /></div>
   </article>
+  <section class="band-blue">
+    <div class="wrap flex max-w-3xl flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
+      <p class="text-2xl font-extrabold uppercase leading-tight">Have a process like this?</p>
+      <div class="flex flex-wrap gap-3">
+        <BookCall label="Book a call ↗" />
+        <a href="/#contact" class="btn btn-ghost">Write to me</a>
+      </div>
+    </div>
+  </section>
 </Base>

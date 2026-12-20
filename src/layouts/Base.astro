@@ -2,14 +2,14 @@
 import '../styles/global.css';
 import onestLatin from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
 import { NAV, NAV_UK, LINKS } from '../data/site';
-interface Props { title?: string; description?: string; extraJsonLd?: object; noindex?: boolean; lang?: 'en' | 'uk'; hreflang?: boolean; ogImagePath?: string; }
+interface Props { title?: string; description?: string; extraJsonLd?: object; noindex?: boolean; lang?: 'en' | 'uk'; alternates?: { en: string; uk: string }; ogImagePath?: string; }
 const {
   title = 'Paul Rork · AI automation for small service businesses',
   description = 'Paul Rork builds AI automations for small service businesses: lead qualification, documents to data, answer bots on your own docs, chat to tasks. Try the live demos.',
   extraJsonLd,
   noindex = false,
   lang = 'en',
-  hreflang = false,
+  alternates,
   ogImagePath = '/og.png',
 } = Astro.props;
 const uk = lang === 'uk';
@@ -18,6 +18,7 @@ const L = uk
   ? { skip: 'Перейти до змісту', home: 'Paul Rork, головна', menu: 'Відкрити меню', notes: 'Нотатки', eyebrow: 'AI-автоматизація · Вінніпег, Канада', blurb: 'Автоматизації для малого сервісного бізнесу в Канаді та США. Спочатку на тестових даних, потім на ваших акаунтах.', footer: 'Футер', top: 'Нагору ↑', made: 'Astro · Tailwind CSS · аналітика без cookies', call: 'Дзвінок ↗', sw: ['/', 'EN', 'English version'] }
   : { skip: 'Skip to content', home: 'Paul Rork, home', menu: 'Open menu', notes: 'Notes', eyebrow: 'AI automation · Winnipeg, Canada', blurb: 'Automations for small service businesses in the US and Canada. Built on sample data first, then switched on with your accounts.', footer: 'Footer', top: 'Back to top ↑', made: 'Astro · Tailwind CSS · cookieless analytics', call: 'Book a call ↗', sw: ['/uk', 'UA', 'Українська версія'] };
 const site = 'https://wealthifai.xyz';
+if (alternates) L.sw[0] = uk ? alternates.en : alternates.uk;
 const ogImage = new URL(ogImagePath, Astro.site);
 
 // Vercel serves pages without a trailing slash (vercel.json trailingSlash: false), so point canonical there.
@@ -47,10 +48,10 @@ import CallDialog from '../components/CallDialog.astro';
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {hreflang && <>
-      <link rel="alternate" hreflang="en" href={`${site}/`} />
-      <link rel="alternate" hreflang="uk" href={`${site}/uk`} />
-      <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    {alternates && <>
+      <link rel="alternate" hreflang="en" href={`${site}${alternates.en}`} />
+      <link rel="alternate" hreflang="uk" href={`${site}${alternates.uk}`} />
+      <link rel="alternate" hreflang="x-default" href={`${site}${alternates.en}`} />
     </>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />

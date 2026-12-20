@@ -17,6 +17,7 @@ export const NAV: [string, string][] = [
 
 export const NAV_UK: [string, string][] = [
   ['/uk#services', 'Послуги'],
+  ['/uk#work', 'Кейси'],
   ['/uk#savings', 'Калькулятор'],
   ['/uk#process', 'Як працюю'],
   ['/uk#about', 'Про мене'],
