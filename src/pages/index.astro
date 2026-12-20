@@ -4,7 +4,7 @@ import Words from '../components/Words.astro';
 import Flow from '../components/Flow.astro';
 import Demos from '../components/Demos.astro';
 import { getCollection } from 'astro:content';
-import { LINKS, SERVICES, PROJECTS, CATEGORIES, PROCESS, PRINCIPLES, STACK, STACK_MARQUEE, FAQ, LANGUAGES } from '../data/site';
+import { SERVICE_PAGES, LINKS, SERVICES, PROJECTS, CATEGORIES, PROCESS, PRINCIPLES, STACK, STACK_MARQUEE, FAQ, LANGUAGES } from '../data/site';
 
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const HERO_FLOW: [string, string, string][] = [
@@ -88,7 +88,7 @@ import Industries from '../components/Industries.astro';
         {SERVICES.map((s) => (
           <article class="grid gap-6 border-b border-paper/30 py-9 lg:grid-cols-[80px_1.1fr_1.4fr_1fr] lg:items-start" data-reveal>
             <span class="font-mono text-sm opacity-90">{s.n}</span>
-            <h3 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl">{s.title}</h3>
+            <h3 class="text-2xl font-extrabold uppercase tracking-tight md:text-3xl"><a href={`/services/${SERVICE_PAGES.find((x) => x.n === s.n)?.slug}`} class="underline-offset-4 hover:underline">{s.title} <span aria-hidden="true">→</span></a></h3>
             <div>
               <p class="leading-relaxed">{s.text}</p>
               <p class="mt-3 font-mono text-xs uppercase tracking-widest opacity-90">{s.note}</p>

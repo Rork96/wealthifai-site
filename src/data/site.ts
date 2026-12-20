@@ -212,3 +212,42 @@ export const INDUSTRIES: { en: [string, string[]]; uk: [string, string[]]; case?
   { en: ['Bookkeeping & admin', ['Receipts and invoices into clean rows', 'Totals checked before they are saved', 'Monthly folders sorted automatically']],
     uk: ['Бухгалтерія та адміністрування', ['Чеки й рахунки в чисті рядки', 'Перевірка сум перед записом', 'Щомісячні папки сортуються самі']], case: 'invoice-to-row' },
 ];
+
+// Service pages (/services/<slug>). Same claims as the home page and the cases; no invented numbers.
+export const SERVICE_PAGES: {
+  slug: string; n: string; title: string; seoTitle: string; intro: string;
+  signs: string[]; steps: [string, string][]; cases: string[]; faq: [string, string][];
+}[] = [
+  {
+    slug: 'lead-qualification', n: '01', title: 'Lead intake & qualification', seoTitle: 'AI lead qualification for small service businesses',
+    intro: 'Every form, email or DM becomes a scored lead in your sheet or CRM. Hot leads reach your phone in seconds with a drafted reply, warm ones go to a follow-up list, and spam never reaches you.',
+    signs: ['Leads wait hours for a first reply', 'Someone copies enquiries into a sheet by hand', 'Spam and sales pitches bury real requests', 'Follow-ups depend on someone remembering'],
+    steps: [['Capture', 'Your website form, inbox and chats post into one workflow.'], ['Extract', 'Name, contact, service, budget and timeline are pulled into fields.'], ['Score', 'Each lead is rated against your own rules: fit, urgency, spam.'], ['Route', 'Hot leads ping your phone with a drafted reply; the rest land in the right list.']],
+    cases: ['lead-qualifier', 'lead-intake-pipeline'],
+    faq: [['Which CRM does it work with?', 'A Google Sheet is often enough to start. If you already use a CRM with an API, leads go there instead.'], ['Does it reply to people by itself?', 'Only if you want it to. The safe default is a drafted reply that you send with one tap.']],
+  },
+  {
+    slug: 'documents-to-data', n: '02', title: 'Documents to data', seoTitle: 'Invoice and receipt data extraction into Google Sheets',
+    intro: 'Invoices, receipts and PDFs are read by an LLM, checked against simple rules and written as clean rows. Anything that does not add up is flagged for a person before it is saved.',
+    signs: ['Someone types invoice totals into a sheet every week', 'Typos in totals break the month’s numbers', 'Receipts pile up in an inbox or a folder', 'Month-end means a long evening of copying'],
+    steps: [['Collect', 'Files arrive from an inbox, a shared folder or an upload form.'], ['Read', 'An LLM extracts vendor, number, dates, subtotal, tax and total.'], ['Check', 'Rules verify that the numbers add up and the dates make sense.'], ['Write', 'Clean rows are added to your sheet; failed checks go to a review list.']],
+    cases: ['invoice-to-row'],
+    faq: [['Which model reads the documents?', 'A model of your choice. The workflow is built in n8n, so the model can be swapped later.'], ['What happens with a bad scan?', 'It fails a check and goes to the review list instead of being saved with wrong numbers.']],
+  },
+  {
+    slug: 'answer-bot', n: '03', title: 'Answer bots on your own docs', seoTitle: 'AI answer bot that answers only from your own documents',
+    intro: 'A website or Telegram assistant that answers from your price list, policies and FAQ, shows where each answer came from, and hands the question to you when it is not sure.',
+    signs: ['The same questions arrive every day', 'Answers depend on who is on shift', 'You tried a chatbot and it made things up', 'Customers wait until morning for simple answers'],
+    steps: [['Index', 'Your documents are split into short passages and indexed.'], ['Retrieve', 'Each question finds the passages that match best.'], ['Answer', 'The reply is built only from those passages and shows the source.'], ['Hand off', 'If nothing matches well enough, the question goes to a person.']],
+    cases: ['docs-answer-bot', 'ai-phone-receptionist'],
+    faq: [['Can it invent prices or policies?', 'It is built to answer only from retrieved passages and to say so when it does not know.'], ['Where can it run?', 'On your website, in Telegram, or as a voice agent on the phone.']],
+  },
+  {
+    slug: 'chat-to-tasks', n: '04', title: 'Chat to tasks & custom AI apps', seoTitle: 'Turn Telegram work chats into tasks in Notion',
+    intro: 'Work chats turned into owned tasks on a board, or a full app when a workflow is not enough: API, front end, model, deployed and monitored.',
+    signs: ['Requests get lost in busy chats', 'Nobody knows who owns which task', 'Status updates mean asking everyone', 'A spreadsheet has turned into an app it was never meant to be'],
+    steps: [['Listen', 'A bot in selected chats receives messages through the official Bot API.'], ['Structure', 'n8n turns messages into structured tasks and assigns an owner.'], ['Store', 'Supabase keeps every task as the source of truth.'], ['Show', 'Your existing Notion board shows live status.']],
+    cases: ['telegram-to-notion', 'jobifai', 'career-copilot'],
+    faq: [['Why the official Bot API?', 'Automating a personal account gets blocked. A bot through the official API is the stable option.'], ['Can you build a full app?', 'Yes: back end, front end, model calls, payments and deployment, as in the AI product cases.']],
+  },
+];

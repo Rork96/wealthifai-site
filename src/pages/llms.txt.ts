@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { PROJECTS, SERVICES, LINKS } from '../data/site';
+import { PROJECTS, SERVICE_PAGES, LINKS } from '../data/site';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!.toString().replace(/\/$/, '');
@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
 > Paul Rork builds AI automations for small service businesses (1 to 10 people) in the US and Canada. Based in Winnipeg, Canada. Works in English, Ukrainian, Polish and Russian. Contact: Telegram ${LINKS.telegramHandle}, Upwork, GitHub Rork96.
 
 ## Services
-${SERVICES.map((s) => `- ${s.title}: ${s.text}`).join('\n')}
+${SERVICE_PAGES.map((s) => `- [${s.title}](${base}/services/${s.slug}): ${s.intro}`).join('\n')}
 
 ## Work
 ${PROJECTS.map((p) => `- [${p.title}](${base}/work/${p.slug}): ${p.summary} Status: ${p.status}.`).join('\n')}
