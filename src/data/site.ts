@@ -112,6 +112,15 @@ export const PROJECTS: Project[] = [
     result: 'The demo below builds the digest from a sample week that you can edit. In production it runs on a schedule and sends to email or Telegram.',
   },
   {
+    slug: 'instant-quote', cat: 'demo', title: 'Instant Quote Builder',
+    summary: 'Turns a job request into an itemized estimate from your own price list, with options and tax, plus a message ready to send while the customer is still deciding.',
+    flow: ['Job', 'Price list', 'Tax', 'Message'], stack: ['n8n', 'Google Sheets', 'Claude API', 'Twilio SMS'],
+    status: 'Live demo on this site', demo: 'quote',
+    problem: 'Trades and home services lose jobs because the estimate arrives a day or two later. By then the customer has booked whoever answered first.',
+    solution: ['The job is read from the enquiry and matched to the business’s own price list, kept in a sheet the owner can edit.', 'Options like after-hours work or travel are added as separate lines, and the tax the owner picks is applied.', 'A short message with the total and how long the price holds is drafted for the owner to send with one tap.'],
+    result: 'The demo below builds estimates from a sample price list in your browser. It pairs with the follow-up sequence, which checks in if the customer goes quiet.',
+  },
+  {
     slug: 'weekly-task-automator', cat: 'auto', title: 'Weekly Task Automator',
     summary: 'Collects weekly tasks from several Google Sheets tabs and sends each manager a personalised HTML email with their list. Built for a real Tim Hortons restaurant.',
     flow: ['Sheets tabs', 'Apps Script', 'Group', 'Email'], stack: ['Google Apps Script', 'Google Sheets', 'Gmail'],
@@ -250,7 +259,7 @@ export const SERVICE_PAGES: {
     intro: 'Every form, email or DM becomes a scored lead in your sheet or CRM. Hot leads reach your phone in seconds with a drafted reply, warm ones go to a follow-up list, and spam never reaches you.',
     signs: ['Leads wait hours for a first reply', 'Someone copies enquiries into a sheet by hand', 'Spam and sales pitches bury real requests', 'Follow-ups depend on someone remembering'],
     steps: [['Capture', 'Your website form, inbox and chats post into one workflow.'], ['Extract', 'Name, contact, service, budget and timeline are pulled into fields.'], ['Score', 'Each lead is rated against your own rules: fit, urgency, spam.'], ['Route', 'Hot leads ping your phone with a drafted reply; the rest land in the right list.']],
-    cases: ['lead-qualifier', 'follow-up-sequences', 'lead-intake-pipeline'],
+    cases: ['lead-qualifier', 'follow-up-sequences', 'instant-quote'],
     faq: [['Which CRM does it work with?', 'A Google Sheet is often enough to start. If you already use a CRM with an API, leads go there instead.'], ['Does it reply to people by itself?', 'Only if you want it to. The safe default is a drafted reply that you send with one tap.']],
   },
   {

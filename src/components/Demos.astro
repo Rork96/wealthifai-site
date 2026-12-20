@@ -1,6 +1,6 @@
 ---
 // Live demos. Logic lives in /public/js/*.js and runs fully in the browser.
-interface Props { only?: 'lead' | 'docs' | 'invoice' | 'voice' | 'reviews' | 'followup' | 'digest'; }
+interface Props { only?: 'lead' | 'docs' | 'invoice' | 'voice' | 'reviews' | 'followup' | 'digest' | 'quote'; }
 const { only } = Astro.props;
 const show = (k: string) => !only || only === k;
 ---
@@ -191,5 +191,37 @@ const show = (k: string) => !only || only === k;
     </div>
     <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Runs in your browser on sample data. In production the events come from your form, phone, quotes and reviews, and the digest arrives every Monday.</p>
     <script is:inline type="module" src="/js/digest.js"></script>
+  </div>
+)}
+
+{show('quote') && (
+  <div class="demo" data-demo="quote" id="demo-quote">
+    <div class="panel-head"><b class="text-paper">instant-quote.flow · Chen Plumbing (fictional)</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <form class="grid content-start gap-3">
+        <label for="q-job" class="mini !mt-0">Job from the enquiry</label>
+        <select id="q-job" name="job" class="demo-select">
+          <option value="drain">Drain clearing</option>
+          <option value="faucet">Faucet replacement</option>
+          <option value="toilet">Toilet repair</option>
+          <option value="heater" selected>Water heater install (40 gal)</option>
+        </select>
+        <label class="flex items-center gap-3 text-fog"><input type="checkbox" name="after" class="!w-auto" /> After hours (evening or weekend)</label>
+        <label class="flex items-center gap-3 text-fog"><input type="checkbox" name="outside" class="!w-auto" /> Outside city limits</label>
+        <label for="q-tax" class="mini">Tax</label>
+        <select id="q-tax" name="tax" class="demo-select">
+          <option value="mb">GST 5% + Manitoba RST 7%</option>
+          <option value="gst">GST 5% only</option>
+          <option value="none">No tax</option>
+        </select>
+        <button type="submit" class="btn btn-lime w-fit">Build the estimate →</button>
+      </form>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Sample prices for a fictional company. Which taxes apply depends on the service, so the business picks its own setting. Runs in your browser.</p>
+    <script is:inline type="module" src="/js/quote.js"></script>
   </div>
 )}
