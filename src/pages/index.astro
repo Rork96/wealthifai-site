@@ -43,7 +43,7 @@ import Industries from '../components/Industries.astro';
         <p class="mt-4 font-mono text-xs text-mute">The call button opens a short voice chat with my AI assistant. Prefer text? Use the <a href="#contact" class="underline hover:text-lime">form</a>.</p>
         <dl class="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
           <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Cases</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.length}</dd></div>
-          <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Live demos</dt><dd class="mt-1 text-3xl font-extrabold text-paper">4</dd></div>
+          <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Live demos</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.filter((p) => p.demo).length}</dd></div>
           <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Languages</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{LANGUAGES.length}</dd></div>
         </dl>
       </div>
@@ -122,13 +122,16 @@ import Industries from '../components/Industries.astro';
           <p class="eyebrow text-mute"><span class="dot"></span>Live demos</p>
           <h2 class="display h-sec mt-4 text-paper">Don’t take my word. <span class="mark">Try it.</span></h2>
         </div>
-        <p class="max-w-md text-lg leading-relaxed text-fog lg:justify-self-end">Four of the most requested automations of 2026, running right here in mock mode. Paste your own text or use a sample.</p>
+        <p class="max-w-md text-lg leading-relaxed text-fog lg:justify-self-end">Seven of the most requested automations of 2026, running right here in mock mode. Paste your own text or use a sample.</p>
       </div>
       <div class="mt-14 grid gap-8">
         <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">01 · Lead qualification</h3><Demos only="lead" /></div>
         <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">02 · Answer bot on your docs</h3><Demos only="docs" /></div>
         <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">03 · Invoice to spreadsheet row</h3><Demos only="invoice" /></div>
         <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">04 · AI phone receptionist</h3><Demos only="voice" /></div>
+        <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">05 · Missed-call text-back &amp; follow-ups</h3><Demos only="followup" /></div>
+        <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">06 · Review replies</h3><Demos only="reviews" /></div>
+        <div data-reveal><h3 class="mb-4 text-xl font-extrabold uppercase text-paper">07 · Weekly business digest</h3><Demos only="digest" /></div>
       </div>
     </div>
   </section>

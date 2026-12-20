@@ -1,6 +1,6 @@
 ---
-// Three live demos. Logic lives in /public/js/*.js and runs fully in the browser.
-interface Props { only?: 'lead' | 'docs' | 'invoice' | 'voice'; }
+// Live demos. Logic lives in /public/js/*.js and runs fully in the browser.
+interface Props { only?: 'lead' | 'docs' | 'invoice' | 'voice' | 'reviews' | 'followup' | 'digest'; }
 const { only } = Astro.props;
 const show = (k: string) => !only || only === k;
 ---
@@ -122,3 +122,74 @@ const show = (k: string) => !only || only === k;
   .vline-agent .who { color: var(--color-lime); }
   .payload { margin-top: 8px; padding: 12px; background: var(--color-navy); border: 1px solid var(--color-line); font: 12px/1.5 var(--font-mono); white-space: pre-wrap; word-break: break-word; }
 </style>
+
+{show('reviews') && (
+  <div class="demo" data-demo="reviews" id="demo-reviews">
+    <div class="panel-head"><b class="text-paper">review-replies.flow · Northside Dental (fictional)</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <div class="grid content-start gap-3">
+        <label for="rev-stars" class="mini !mt-0">Rating</label>
+        <select id="rev-stars" class="demo-select"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+        <label for="rev-in" class="mini">New review (paste a real one or use a sample)</label>
+        <textarea id="rev-in" rows="6" spellcheck="false"></textarea>
+        <div class="flex flex-wrap gap-2 text-fog">
+          <button type="button" class="chip-btn" data-sample="good">Sample: 5 stars</button>
+          <button type="button" class="chip-btn" data-sample="mixed">Sample: 3 stars</button>
+          <button type="button" class="chip-btn" data-sample="bad">Sample: 1 star</button>
+        </div>
+        <button type="button" class="btn btn-lime w-fit" data-run>Draft a reply →</button>
+      </div>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Runs in your browser. Rules stand in for the LLM that writes the reply in production. Nothing is posted: the owner approves every reply.</p>
+    <script is:inline type="module" src="/js/reviews.js"></script>
+  </div>
+)}
+{show('followup') && (
+  <div class="demo" data-demo="followup" id="demo-followup">
+    <div class="panel-head"><b class="text-paper">follow-ups.flow · Chen Plumbing (fictional)</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-[1fr_1.6fr]">
+      <div class="grid content-start gap-3">
+        <p class="mini !mt-0">What just happened</p>
+        <div class="flex flex-wrap gap-2 text-fog">
+          <button type="button" class="chip-btn" data-scn="missed" aria-pressed="true">Missed call</button>
+          <button type="button" class="chip-btn" data-scn="quote" aria-pressed="false">Quote sent</button>
+          <button type="button" class="chip-btn" data-scn="review" aria-pressed="false">Job finished</button>
+        </div>
+        <label for="fu-reply" class="mini">Customer replies after</label>
+        <select id="fu-reply" class="demo-select"><option value="0">no reply</option><option value="1">the 1st message</option><option value="2">the 2nd message</option></select>
+        <button type="button" class="btn btn-lime w-fit" data-run>Build the schedule →</button>
+      </div>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Runs in your browser. In production the trigger comes from your phone system, CRM or job app, and texts go out through an SMS provider.</p>
+    <script is:inline type="module" src="/js/followup.js"></script>
+  </div>
+)}
+{show('digest') && (
+  <div class="demo" data-demo="digest" id="demo-digest">
+    <div class="panel-head"><b class="text-paper">weekly-digest.flow</b><span class="flex items-center gap-2"><span class="dot"></span>mock mode</span></div>
+    <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-2">
+      <div class="grid content-start gap-3">
+        <label for="dg-in" class="mini !mt-0">A week of events (CSV, edit it)</label>
+        <textarea id="dg-in" rows="12" spellcheck="false"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn btn-lime w-fit" data-run>Build the digest →</button>
+          <button type="button" class="chip-btn text-fog" data-reset>Reset sample</button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        <ol class="steps" data-steps></ol>
+        <div class="mt-4" data-out></div>
+      </div>
+    </div>
+    <p class="border-t border-line px-5 py-3 font-mono text-[11px] text-mute">Runs in your browser on sample data. In production the events come from your form, phone, quotes and reviews, and the digest arrives every Monday.</p>
+    <script is:inline type="module" src="/js/digest.js"></script>
+  </div>
+)}

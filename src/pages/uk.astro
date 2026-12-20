@@ -61,8 +61,8 @@ const faqJsonLd = {
       <p class="mt-4 font-mono text-xs text-mute">Кнопка дзвінка відкриває коротку голосову розмову з моїм AI-асистентом. Зручніше текстом? Скористайтеся <a href="#contact" class="underline hover:text-lime">формою</a>.</p>
       <dl class="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
         <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Кейсів</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.length}</dd></div>
-        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Живих демо</dt><dd class="mt-1 text-3xl font-extrabold text-paper">4</dd></div>
-        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Мови</dt><dd class="mt-1 text-3xl font-extrabold text-paper">4</dd></div>
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Живих демо</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.filter((p) => p.demo).length}</dd></div>
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Мови</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.filter((p) => p.demo).length}</dd></div>
       </dl>
     </div>
   </section>
@@ -108,7 +108,7 @@ const faqJsonLd = {
       <div>
         <p class="eyebrow text-mute"><span class="dot"></span>Живі демо</p>
         <h2 class="display h-sec mt-4 text-paper">Не вірте на слово. <span class="mark">Спробуйте.</span></h2>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-fog">Чотири демо працюють просто в браузері: кваліфікація заявки, бот на документах, рахунок у таблицю і AI-адміністратор, з яким можна поговорити українською. Інтерфейс демо англійською.</p>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-fog">Сім демо працюють просто в браузері: кваліфікація заявки, бот на документах, рахунок у таблицю, AI-адміністратор, з яким можна поговорити українською, відповідь на пропущений дзвінок, відповіді на відгуки і щотижневий звіт. Інтерфейс демо англійською.</p>
       </div>
       <a href="/#demos" lang="en" class="btn btn-lime justify-between !py-5 text-base">Відкрити демо <span>→</span></a>
     </div>
