@@ -142,6 +142,8 @@ export function fmtSlot(d, lang) {
 
 function parsePhone(s) {
   const words = { zero: 0, oh: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, нуль: 0, один: 1, одна: 1, два: 2, дві: 2, три: 3, чотири: 4, "п'ять": 5, шість: 6, сім: 7, вісім: 8, "дев'ять": 9 };
+  // Drop times first, so "8 AM, 204-555-0100" does not become 8204...
+  s = s.replace(/\b\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?|o'?clock|год(?:ині)?)(?=\W|$)/gi, ' ').replace(/\b\d{1,2}:\d{2}\b/g, ' ');
   const digits = s.replace(/[a-zа-яіїєґ']+/gi, (w) => (w.toLowerCase() in words ? String(words[w.toLowerCase()]) : ' ')).replace(/\D/g, '');
   return digits.length >= 7 && digits.length <= 15 ? digits : null;
 }
