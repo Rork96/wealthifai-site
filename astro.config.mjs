@@ -32,6 +32,7 @@ const voiceWorklets = {
 
 export default defineConfig({
   site: 'https://wealthifai.xyz',
+  trailingSlash: 'never',
   integrations: [sitemap(), voiceWorklets],
   vite: { plugins: [tailwindcss()] },
 });

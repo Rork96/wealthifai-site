@@ -1,14 +1,17 @@
 ---
 import '../styles/global.css';
+import onestLatin from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
 import { NAV, LINKS } from '../data/site';
-interface Props { title?: string; description?: string; extraJsonLd?: object; }
+interface Props { title?: string; description?: string; extraJsonLd?: object; noindex?: boolean; }
 const {
   title = 'Paul Rork · AI automation for small service businesses',
   description = 'Paul Rork builds AI automations for small service businesses: lead qualification, documents to data, answer bots on your own docs, chat to tasks. Try the live demos.',
   extraJsonLd,
+  noindex = false,
 } = Astro.props;
 const ogImage = new URL('/og.png', Astro.site);
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Vercel serves pages without a trailing slash (vercel.json trailingSlash: false), so point canonical there.
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -30,9 +33,10 @@ import CallDialog from '../components/CallDialog.astro';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" href={onestLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Paul Rork notes" href="/rss.xml" />
