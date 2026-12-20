@@ -65,7 +65,11 @@ for (const root of document.querySelectorAll('[data-demo="voice"]')) {
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.voice = v; u.lang = v.lang; u.rate = 1.03;
-    u.onend = u.onerror = () => resolve();
+    // Some browsers never fire onend (no audio device, background tab), so never wait forever.
+    let done = false;
+    const finish = () => { if (!done) { done = true; clearTimeout(t); resolve(); } };
+    const t = setTimeout(finish, Math.min(20000, 1500 + text.length * 75));
+    u.onend = u.onerror = finish;
     synth.speak(u);
   });
 
