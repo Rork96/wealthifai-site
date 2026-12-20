@@ -62,9 +62,9 @@ for (const root of document.querySelectorAll('[data-demo="followup"]')) {
   const out = $(root, '[data-out]');
   const reply = $(root, 'select');
   let key = 'missed';
-  let busy = false;
+  let busy = false, again = false;
   const run = async () => {
-    if (busy) return;
+    if (busy) { again = true; return; }
     busy = true;
     out.replaceChildren();
     await runSteps(steps, [['trigger', 'event from phone, CRM or job app'], ['schedule', 'sequence for this event'], ['quiet', 'no texts 9 PM to 8 AM'], ['listen', 'stop on any reply']]);
@@ -83,6 +83,7 @@ for (const root of document.querySelectorAll('[data-demo="followup"]')) {
     wrap.append(table);
     out.append(wrap);
     busy = false;
+    if (again) { again = false; run(); }
   };
   root.querySelectorAll('[data-scn]').forEach((b) => b.addEventListener('click', () => {
     key = b.dataset.scn;
