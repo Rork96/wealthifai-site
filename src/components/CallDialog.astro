@@ -69,14 +69,18 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
       endBtn.hidden = true; dot.hidden = true;
     };
 
-    document.querySelectorAll('[data-call-open]').forEach((b) => b.addEventListener('click', () => dlg.showModal()));
+    // Start loading the SDK as soon as the dialog opens, so on iPhone the audio setup still runs
+    // close to the tap on "Start talking" (Safari only allows audio started from a tap).
+    let sdk: Promise<typeof import('@elevenlabs/client')> | null = null;
+    const loadSdk = () => (sdk ??= import('@elevenlabs/client'));
+    document.querySelectorAll('[data-call-open]').forEach((b) => b.addEventListener('click', () => { dlg.showModal(); loadSdk().catch(() => { sdk = null; }); }));
 
     startBtn.addEventListener('click', async () => {
       startBtn.disabled = true;
       setState('connecting…');
       try {
         await navigator.mediaDevices.getUserMedia({ audio: true });
-        const { Conversation } = await import('@elevenlabs/client');
+        const { Conversation } = await loadSdk();
         log.replaceChildren();
         convo = await Conversation.startSession({
           agentId: dlg.dataset.agent!,
@@ -94,8 +98,18 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
         });
       } catch (e) {
         console.error(e);
-        setState((e as Error)?.name === 'NotAllowedError' ? 'mic blocked' : 'could not connect');
-        add('ai', 'I could not start the call. Check microphone access, or write to Paul on Telegram.');
+        const name = (e as Error)?.name;
+        const text = String((e as Error)?.message || e);
+        if (name === 'NotAllowedError') {
+          setState('mic blocked');
+          add('ai', 'Your browser blocked the microphone. Allow it for this site and try again, or write to Paul on Telegram.');
+        } else if (/limit/i.test(text)) {
+          setState('busy today');
+          add('ai', 'I have reached today’s call limit. Please write to Paul on Telegram, or try again tomorrow.');
+        } else {
+          setState('could not connect');
+          add('ai', 'I could not start the call. Please try again in a moment, or write to Paul on Telegram.');
+        }
         reset();
       }
     });
