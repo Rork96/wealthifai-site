@@ -24,7 +24,8 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 )}
 
 <style is:global>
-  .call-dlg { width: min(560px, calc(100vw - 24px)); background: #12132e; color: var(--color-paper); border: 1px solid var(--color-line); padding: 0; }
+  .call-dlg { margin: auto; max-height: calc(100dvh - 24px); overflow: auto; width: min(560px, calc(100vw - 24px)); background: #12132e; color: var(--color-paper); border: 1px solid var(--color-line); padding: 0; }
+  .call-dlg .panel-head { padding-right: 2.75rem; }
   .call-dlg::backdrop { background: rgb(5 6 20 / .7); }
   .call-log { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; font-size: 14px; line-height: 1.5; }
   .call-log li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; }
