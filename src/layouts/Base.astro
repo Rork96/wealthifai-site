@@ -5,7 +5,7 @@ import { NAV, NAV_UK, LINKS } from '../data/site';
 interface Props { title?: string; description?: string; extraJsonLd?: object; noindex?: boolean; lang?: 'en' | 'uk'; alternates?: { en: string; uk: string }; ogImagePath?: string; }
 const {
   title = 'Paul Rork · AI automation for small service businesses',
-  description = 'Paul Rork builds AI automations for small service businesses: lead qualification, documents to data, answer bots on your own docs, chat to tasks. Try the live demos.',
+  description = 'Paul Rork builds AI automations for small service businesses in Winnipeg, Canada and the US: lead qualification, documents to data, answer bots on your own docs, chat to tasks. Try the live demos.',
   extraJsonLd,
   noindex = false,
   lang = 'en',
@@ -28,7 +28,7 @@ const jsonLd = {
   '@type': 'ProfessionalService',
   name: 'Paul Rork · AI Automation',
   url: 'https://wealthifai.xyz',
-  description,
+  description: 'AI automation for small service businesses: lead qualification, documents to data, answer bots on your own docs, chat to tasks.',
   founder: { '@type': 'Person', name: 'Paul Rork', sameAs: [LINKS.github, LINKS.upwork, LINKS.telegram] },
   sameAs: [LINKS.github, LINKS.upwork, LINKS.telegram],
   address: { '@type': 'PostalAddress', addressLocality: 'Winnipeg', addressRegion: 'MB', addressCountry: 'CA' },
@@ -54,6 +54,8 @@ import CallDialog from '../components/CallDialog.astro';
       <link rel="alternate" hreflang="x-default" href={`${site}${alternates.en}`} />
     </>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Paul Rork notes" href="/rss.xml" />
     <!-- Vercel Web Analytics: cookieless page views, served same-origin so it passes the CSP -->
