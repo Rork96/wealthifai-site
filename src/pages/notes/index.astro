@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { readingMinutes } from '../../lib/reading';
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Notes · Paul Rork" description="Short notes on AI automation, tools and lessons from real client builds.">
+<Base title="Notes · Paul Rork" description="Notes on AI automation for small service businesses: missed calls, reviews, invoices, follow-ups, costs, and lessons from real client builds.">
   <section class="wrap py-20">
     <p class="eyebrow text-mute">Notes</p>
     <h1 class="display h-sec mt-4 text-paper">Field notes</h1>
@@ -12,7 +13,7 @@ const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.da
       {notes.map((n) => (
         <li>
           <a href={`/notes/${n.id}`} class="card-dark block p-6">
-            <time class="font-mono text-xs text-mute" datetime={n.data.date.toISOString()}>{n.data.date.toISOString().slice(0, 10)}</time>
+            <p class="font-mono text-xs text-mute"><time datetime={n.data.date.toISOString()}>{n.data.date.toISOString().slice(0, 10)}</time> · {readingMinutes(n.body)} min read</p>
             <h2 class="mt-2 text-xl font-bold text-paper">{n.data.title}</h2>
             <p class="mt-1 text-mute">{n.data.description}</p>
           </a>

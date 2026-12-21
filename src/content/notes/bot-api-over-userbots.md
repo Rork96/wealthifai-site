@@ -3,6 +3,8 @@ title: Why I rebuilt a Telegram automation on the official Bot API
 description: A prototype that read chats through a user account got blocked. Here is what replaced it and why it is the safer default.
 date: 2026-12-19
 tags: [telegram, automation, n8n]
+service: chat-to-tasks
+cases: [telegram-to-notion]
 ---
 
 For a client project I needed to turn messages from several Telegram work chats into tasks in Notion.

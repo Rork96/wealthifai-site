@@ -39,7 +39,7 @@ export const SERVICES = [
 export type Project = {
   slug: string; cat: 'demo' | 'auto' | 'product' | 'data' | 'infra'; title: string; summary: string;
   flow: string[]; stack: string[]; status: string; metric?: [string, string];
-  problem: string; solution: string[]; result: string; links?: [string, string][]; demo?: string;
+  problem: string; solution: string[]; result: string; links?: [string, string][]; demo?: string; meta?: string;
 };
 
 export const CATEGORIES: Record<Project['cat'], string> = {
@@ -83,6 +83,7 @@ export const PROJECTS: Project[] = [
     problem: 'Clinics, salons and trades miss calls while they work. A missed call is often a lost booking, and a receptionist for evenings and weekends costs more than most small businesses can carry.',
     solution: ['A voice agent picks up every call, says it is an AI assistant, and talks in the caller’s language.', 'It checks free slots, offers two options, confirms name and phone, and books through a webhook into the calendar.', 'The owner gets a Telegram alert for each booking or cancellation, and callers who ask for a person are transferred.'],
     result: 'The demo below is a full call in your browser: speak or type, and watch the tool calls and booking payload on the right. A rule-based dialog stands in for the LLM so it runs with zero API keys. The “Book a call” button on this site runs the real ElevenLabs agent.',
+    meta: 'A voice agent that answers calls, books appointments, answers price and hours questions and hands off to a person, in English and Ukrainian. Try it live.',
   },
   {
     slug: 'review-replies', cat: 'demo', title: 'Review Reply Assistant',
@@ -162,6 +163,7 @@ export const PROJECTS: Project[] = [
     solution: ['The form posts to an n8n webhook.', 'n8n appends the lead to Google Sheets.', 'The owner gets a Telegram alert and an email summary at the same moment.'],
     result: 'A reusable starting point for every lead-handling build.',
     links: [['Workflow on GitHub', 'https://github.com/Rork96/n8n-lead-intake-workflow']],
+    meta: 'An n8n workflow that writes every web form lead to Google Sheets and alerts the owner in Telegram and by email within seconds. Open source on GitHub.',
   },
   {
     slug: 'jobifai', cat: 'product', title: 'JobifAI',
@@ -172,6 +174,7 @@ export const PROJECTS: Project[] = [
     solution: ['FastAPI backend calls Gemini to tailor a resume to a job description.', 'Output streams to the browser as it is generated, over server-sent events.', 'Supabase for accounts and data, Stripe for payments, Docker on ARM64.'],
     result: 'A complete SaaS loop: sign-up, AI generation, payment.',
     links: [['Code on GitHub', 'https://github.com/Rork96/JobifAI']],
+    meta: 'JobifAI is an AI resume optimizer built with FastAPI, Gemini and Supabase. Results stream in live over server-sent events, and payments run through Stripe.',
   },
   {
     slug: 'career-copilot', cat: 'product', title: 'Career Copilot',
@@ -182,6 +185,7 @@ export const PROJECTS: Project[] = [
     solution: ['A PDF parser pulls the candidate’s experience out of their resume.', 'Gemini writes a tailored resume, cover letter and interview prep.', 'Everything runs inside Telegram as a Mini App, self-hosted with Docker Compose.'],
     result: 'Runs on a Raspberry Pi 5 in the homelab.',
     links: [['Code on GitHub', 'https://github.com/Rork96/career-copilot']],
+    meta: 'Career Copilot: a Telegram Mini App that parses a PDF resume and writes tailored resumes, cover letters and interview prep with Gemini. Self-hosted on a Pi 5.',
   },
   {
     slug: 'fitness-mini-app', cat: 'product', title: 'Fitness Mini App',
@@ -202,6 +206,7 @@ export const PROJECTS: Project[] = [
     solution: ['Snapshots of Google Trends data for Canada.', 'Short-term spikes are compared with long-term search interest.', 'The output shows which topics are hype and which are steady.'],
     result: 'A method to check demand before building content or a product around it.',
     links: [['Code on GitHub', 'https://github.com/Rork96/google-trends-snapshot-analysis']],
+    meta: 'A Python analysis of public Google Trends data that separates short search spikes from stable long-term demand in Canada. Open source, method on GitHub.',
   },
   {
     slug: 'pi5-homelab', cat: 'infra', title: 'Pi 5 Homelab',
@@ -212,6 +217,7 @@ export const PROJECTS: Project[] = [
     solution: ['A Raspberry Pi 5 runs everything in Docker Compose.', 'Tailscale for private access, Cloudflare Tunnel for public endpoints.', 'Grafana and Portainer for monitoring and management.'],
     result: 'Hosts Career Copilot and the n8n test environment.',
     links: [['Setup on GitHub', 'https://github.com/Rork96/secure-ai-homelab-pi5']],
+    meta: 'A self-hosted Raspberry Pi 5 server for AI experiments: Docker containers, a Tailscale private network, Cloudflare tunnels and Grafana monitoring.',
   },
 ];
 
@@ -265,7 +271,7 @@ export const INDUSTRIES: { en: [string, string[]]; uk: [string, string[]]; case?
 
 // Service pages (/services/<slug>). Same claims as the home page and the cases; no invented numbers.
 export const SERVICE_PAGES: {
-  slug: string; n: string; title: string; seoTitle: string; intro: string;
+  slug: string; n: string; title: string; seoTitle: string; intro: string; meta?: string;
   signs: string[]; steps: [string, string][]; cases: string[]; faq: [string, string][];
 }[] = [
   {
@@ -275,6 +281,7 @@ export const SERVICE_PAGES: {
     steps: [['Capture', 'Your website form, inbox and chats post into one workflow.'], ['Extract', 'Name, contact, service, budget and timeline are pulled into fields.'], ['Score', 'Each lead is rated against your own rules: fit, urgency, spam.'], ['Route', 'Hot leads ping your phone with a drafted reply; the rest land in the right list.']],
     cases: ['lead-qualifier', 'follow-up-sequences', 'instant-quote'],
     faq: [['Which CRM does it work with?', 'A Google Sheet is often enough to start. If you already use a CRM with an API, leads go there instead.'], ['Does it reply to people by itself?', 'Only if you want it to. The safe default is a drafted reply that you send with one tap.']],
+    meta: 'Every form, email or DM becomes a scored lead in your sheet or CRM. Hot leads reach your phone in seconds with a drafted reply, and spam never reaches you.',
   },
   {
     slug: 'documents-to-data', n: '02', title: 'Documents to data', seoTitle: 'Invoice and receipt data extraction into Google Sheets',
@@ -283,6 +290,7 @@ export const SERVICE_PAGES: {
     steps: [['Collect', 'Files arrive from an inbox, a shared folder or an upload form.'], ['Read', 'An LLM extracts vendor, number, dates, subtotal, tax and total.'], ['Check', 'Rules verify that the numbers add up and the dates make sense.'], ['Write', 'Clean rows are added to your sheet; failed checks go to a review list.']],
     cases: ['invoice-to-row', 'weekly-digest'],
     faq: [['Which model reads the documents?', 'A model of your choice. The workflow is built in n8n, so the model can be swapped later.'], ['What happens with a bad scan?', 'It fails a check and goes to the review list instead of being saved with wrong numbers.']],
+    meta: 'Invoices, receipts and PDFs read by an LLM, checked against simple rules and saved as clean rows in Google Sheets. Totals that do not add up get flagged.',
   },
   {
     slug: 'answer-bot', n: '03', title: 'Answer bots on your own docs', seoTitle: 'AI answer bot that answers only from your own documents',
@@ -291,6 +299,7 @@ export const SERVICE_PAGES: {
     steps: [['Index', 'Your documents are split into short passages and indexed.'], ['Retrieve', 'Each question finds the passages that match best.'], ['Answer', 'The reply is built only from those passages and shows the source.'], ['Hand off', 'If nothing matches well enough, the question goes to a person.']],
     cases: ['docs-answer-bot', 'review-replies', 'ai-phone-receptionist'],
     faq: [['Can it invent prices or policies?', 'It is built to answer only from retrieved passages and to say so when it does not know.'], ['Where can it run?', 'On your website, in Telegram, or as a voice agent on the phone.']],
+    meta: 'A website or Telegram bot that answers from your price list, policies and FAQ, shows the source of each answer, and hands the question to you when unsure.',
   },
   {
     slug: 'chat-to-tasks', n: '04', title: 'Chat to tasks & custom AI apps', seoTitle: 'Turn Telegram work chats into tasks in Notion',

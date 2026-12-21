@@ -147,6 +147,15 @@ html[lang='uk'] .display { line-height: 1.02; }
 .prose-note ul { margin: 16px 0; padding-left: 22px; list-style: square; color: var(--color-fog); display: grid; gap: 6px; }
 .prose-note a { color: var(--color-lime); text-decoration: underline; text-underline-offset: 4px; }
 .prose-note strong { color: var(--color-paper); }
+.faq-dark details, .faq-dark details:last-child { border-color: var(--color-line); }
+.faq-dark summary { color: var(--color-paper); }
+.prose-note h3 { margin: 28px 0 8px; font-size: 18px; font-weight: 800; color: var(--color-paper); }
+.prose-note ol { margin: 16px 0; padding-left: 22px; list-style: decimal; color: var(--color-fog); display: grid; gap: 6px; }
+.prose-note blockquote { margin: 20px 0; padding: 12px 18px; border-left: 3px solid var(--color-lime); background: var(--color-surface); color: var(--color-paper); font-family: var(--font-mono); font-size: 15px; }
+.prose-note blockquote p { margin: 4px 0; color: var(--color-paper); }
+.prose-note table { margin: 20px 0; width: 100%; border-collapse: collapse; font-size: 15px; }
+.prose-note th, .prose-note td { border: 1px solid var(--color-line); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--color-fog); }
+.prose-note th { color: var(--color-paper); }
 .prose-note code { font-family: var(--font-mono); font-size: 14px; color: var(--color-lime); }
 
 /* Scroll-driven reveal (no JavaScript) */

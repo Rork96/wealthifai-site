@@ -1,4 +1,5 @@
 ---
+import { brandTitle } from '../../lib/seo';
 import BookCall from '../../components/BookCall.astro';
 import Base from '../../layouts/Base.astro';
 import Flow from '../../components/Flow.astro';
@@ -19,7 +20,7 @@ const jsonLd = {
   keywords: p.stack.join(', '),
 };
 ---
-<Base title={`${p.title} · Paul Rork`} description={p.summary} extraJsonLd={jsonLd} ogImagePath={`/og/${p.slug}.png`} alternates={{ en: `/work/${p.slug}`, uk: `/uk/work/${p.slug}` }}>
+<Base title={brandTitle(p.title)} description={p.meta ?? p.summary} extraJsonLd={jsonLd} ogImagePath={`/og/${p.slug}.png`} alternates={{ en: `/work/${p.slug}`, uk: `/uk/work/${p.slug}` }}>
   <section class="relative overflow-hidden">
     <div class="grid-bg pointer-events-none absolute inset-0"></div>
     <div class="wrap relative pt-16 pb-16 md:pt-24">

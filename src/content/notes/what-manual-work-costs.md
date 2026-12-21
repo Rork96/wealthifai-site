@@ -3,6 +3,7 @@ title: What manual work costs, in one line of math
 description: A simple way to put a number on a repetitive task before you pay anyone to automate it, and how to tell if it is worth it.
 date: 2026-12-20
 tags: [automation, planning]
+cases: [weekly-task-automator]
 ---
 
 Before you automate anything, put a number on it. The math fits in one line:

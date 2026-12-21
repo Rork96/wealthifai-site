@@ -5,7 +5,7 @@ export const CATEGORIES_UK: Record<Project['cat'], string> = {
   demo: 'Живе демо', auto: 'Автоматизація', product: 'AI-продукт', data: 'Дані', infra: 'Інфраструктура',
 };
 
-type UK = { summary: string; status: string; flow: string[]; problem: string; solution: string[]; result: string; metric?: [string, string]; links?: string[] };
+type UK = { summary: string; status: string; flow: string[]; problem: string; solution: string[]; result: string; metric?: [string, string]; links?: string[]; meta?: string };
 
 export const PROJECTS_UK: Record<string, UK> = {
   'lead-qualifier': {
@@ -85,6 +85,7 @@ export const PROJECTS_UK: Record<string, UK> = {
     solution: ['Google Apps Script читає вкладки із задачами і групує їх за менеджерами.', 'Кожен менеджер отримує персональний HTML-лист тільки зі своїми задачами.', 'Скрипт працює за розкладом, тож список приходить без участі людини.'],
     result: 'Використовується в щоденній роботі ресторану і економить за оцінкою від 3 до 6 годин ручної роботи на тиждень.',
     links: ['Код на GitHub'],
+    meta: 'Збирає задачі на тиждень з вкладок Google Sheets і надсилає кожному менеджеру персональний лист з його списком. Зроблено для ресторану Tim Hortons.',
   },
   'telegram-to-notion': {
     summary: 'Вибрані робочі чати маркетингової агенції в Україні перетворюються на задачі на дошці Notion кожного працівника, зі статусом у реальному часі.',
@@ -100,6 +101,7 @@ export const PROJECTS_UK: Record<string, UK> = {
     solution: ['Форма надсилає дані на вебхук n8n.', 'n8n додає заявку в Google Sheets.', 'Власник одночасно отримує сповіщення в Telegram і короткий лист.'],
     result: 'Готова основа для кожного проєкту з обробки заявок.',
     links: ['Сценарій на GitHub'],
+    meta: 'Сценарій n8n, який записує кожну заявку з форми сайту в Google Sheets і за секунди сповіщає власника в Telegram та email. Відкритий код на GitHub.',
   },
   jobifai: {
     summary: 'AI-оптимізатор резюме. Результат з’являється наживо через server-sent events, оплата працює через Stripe.',
@@ -108,6 +110,7 @@ export const PROJECTS_UK: Record<string, UK> = {
     solution: ['Бекенд на FastAPI просить Gemini адаптувати резюме під опис вакансії.', 'Результат приходить у браузер по ходу генерації через server-sent events.', 'Supabase для акаунтів і даних, Stripe для оплат, Docker на ARM64.'],
     result: 'Повний цикл SaaS: реєстрація, генерація, оплата.',
     links: ['Код на GitHub'],
+    meta: 'JobifAI: AI-оптимізатор резюме на FastAPI, Gemini і Supabase. Результат з’являється наживо через server-sent events, а оплата йде через Stripe.',
   },
   'career-copilot': {
     summary: 'Telegram Mini App, який розбирає PDF-резюме і пише з Gemini адаптовані резюме, супровідні листи і підготовку до співбесіди.',
@@ -132,6 +135,7 @@ export const PROJECTS_UK: Record<string, UK> = {
     solution: ['Зрізи даних Google Trends по Канаді.', 'Короткі сплески порівнюються з довгостроковим інтересом.', 'Результат показує, які теми хайп, а які стабільні.'],
     result: 'Спосіб перевірити попит до того, як будувати навколо теми контент чи продукт.',
     links: ['Код на GitHub'],
+    meta: 'Аналіз відкритих даних Google Trends на Python: відділяє короткі сплески пошуку від стабільного довгого попиту в Канаді. Код і метод відкриті на GitHub.',
   },
   'pi5-homelab': {
     summary: 'Власний сервер на ARM64 для експериментів: контейнери, приватна мережа, публічні тунелі і моніторинг.',
@@ -140,5 +144,6 @@ export const PROJECTS_UK: Record<string, UK> = {
     solution: ['Raspberry Pi 5 запускає все в Docker Compose.', 'Tailscale для приватного доступу, Cloudflare Tunnel для публічних адрес.', 'Grafana і Portainer для моніторингу та керування.'],
     result: 'Тут працюють Career Copilot і тестове середовище n8n.',
     links: ['Налаштування на GitHub'],
+    meta: 'Власний сервер на Raspberry Pi 5 для AI-експериментів: контейнери Docker, приватна мережа Tailscale, тунелі Cloudflare і моніторинг у Grafana.',
   },
 };

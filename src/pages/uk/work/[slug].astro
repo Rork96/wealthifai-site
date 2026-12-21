@@ -1,4 +1,5 @@
 ---
+import { brandTitle } from '../../../lib/seo';
 // Ukrainian case pages. Text from projects-uk.ts; demos stay on the English pages.
 import BookCall from '../../../components/BookCall.astro';
 import Base from '../../../layouts/Base.astro';
@@ -22,7 +23,7 @@ const jsonLd = {
   keywords: p.stack.join(', '),
 };
 ---
-<Base lang="uk" title={`${p.title} · Paul Rork`} description={t.summary} extraJsonLd={jsonLd} ogImagePath={`/og/${p.slug}.png`} alternates={{ en: `/work/${p.slug}`, uk: `/uk/work/${p.slug}` }}>
+<Base lang="uk" title={brandTitle(p.title)} description={t.meta ?? t.summary} extraJsonLd={jsonLd} ogImagePath={`/og/${p.slug}.png`} alternates={{ en: `/work/${p.slug}`, uk: `/uk/work/${p.slug}` }}>
   <section class="relative overflow-hidden">
     <div class="grid-bg pointer-events-none absolute inset-0"></div>
     <div class="wrap relative pt-16 pb-16 md:pt-24">

@@ -1,27 +1,77 @@
 ---
+import { brandTitle } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import BookCall from '../../components/BookCall.astro';
 import { getCollection, render } from 'astro:content';
+import { SERVICE_PAGES, PROJECTS } from '../../data/site';
+import { readingMinutes } from '../../lib/reading';
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
-  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+  return notes.map((note) => ({ params: { id: note.id }, props: { note, all: notes } }));
 }
-const { note } = Astro.props;
+const { note, all } = Astro.props;
 const { Content } = await render(note);
+const d = note.data;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const url = new URL(`/notes/${note.id}`, Astro.site).toString();
+const minutes = readingMinutes(note.body);
+const service = d.service ? SERVICE_PAGES.find((s) => s.slug === d.service) : undefined;
+const cases = d.cases.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(Boolean) as (typeof PROJECTS)[number][];
+// Neighbouring notes: shared tags first, then newest.
+const others = all
+  .filter((n) => n.id !== note.id)
+  .map((n) => ({ n, score: n.data.tags.filter((t) => d.tags.includes(t)).length }))
+  .sort((a, b) => b.score - a.score || +b.n.data.date - +a.n.data.date)
+  .slice(0, 3)
+  .map((x) => x.n);
+const ld: object[] = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
+  datePublished: iso(d.date), dateModified: iso(d.updated ?? d.date), url, mainEntityOfPage: url,
+  image: new URL(`/og/notes/${note.id}.png`, Astro.site).toString(),
+  author: { '@type': 'Person', name: 'Paul Rork', url: 'https://wealthifai.xyz/#about' }, inLanguage: 'en', keywords: d.tags.join(', '),
+}];
+if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
-<Base title={`${note.data.title} · Paul Rork`} description={note.data.description} extraJsonLd={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: note.data.title, description: note.data.description, datePublished: note.data.date.toISOString().slice(0, 10), author: { "@type": "Person", name: "Paul Rork" }, inLanguage: "en" }}>
+<Base title={brandTitle(d.title)} description={d.description} ogImagePath={`/og/notes/${note.id}.png`} extraJsonLd={ld}>
   <article class="wrap max-w-3xl py-20">
     <a href="/notes" class="font-mono text-xs uppercase tracking-widest text-mute hover:text-lime">← All notes</a>
-    <time class="mt-10 block font-mono text-xs text-mute" datetime={note.data.date.toISOString()}>{note.data.date.toISOString().slice(0, 10)}</time>
-    <h1 class="display mt-3 text-[clamp(34px,5vw,60px)] text-paper">{note.data.title}</h1>
+    <p class="mt-10 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-mute">
+      <time datetime={d.date.toISOString()}>{iso(d.date)}</time>
+      {d.updated && <span>Updated <time datetime={d.updated.toISOString()}>{iso(d.updated)}</time></span>}
+      <span>{minutes} min read</span>
+    </p>
+    <h1 class="display mt-3 text-[clamp(34px,5vw,60px)] text-paper">{d.title}</h1>
     <div class="prose-note mt-10 text-lg"><Content /></div>
+    {d.faq.length > 0 && (
+      <section class="mt-16" aria-labelledby="note-faq">
+        <h2 id="note-faq" class="text-2xl font-extrabold uppercase text-paper">Questions</h2>
+        <div class="faq faq-dark mt-4">
+          {d.faq.map((f) => <details><summary>{f.q}</summary><p class="pb-6 leading-relaxed text-fog">{f.a}</p></details>)}
+        </div>
+      </section>
+    )}
+    {(service || cases.length > 0) && (
+      <section class="mt-16 grid gap-3" aria-label="Related">
+        <p class="mini !mt-0">Related</p>
+        {service && <a href={`/services/${service.slug}`} class="card-dark block p-5"><span class="font-mono text-xs uppercase tracking-widest text-lime">Service</span><span class="mt-1 block text-lg font-bold text-paper">{service.title} →</span></a>}
+        {cases.map((c) => <a href={`/work/${c.slug}`} class="card-dark block p-5"><span class="font-mono text-xs uppercase tracking-widest text-mute">{c.demo ? 'Case · live demo' : 'Case'}</span><span class="mt-1 block text-lg font-bold text-paper">{c.title} →</span></a>)}
+      </section>
+    )}
+    {others.length > 0 && (
+      <section class="mt-16" aria-labelledby="more-notes">
+        <h2 id="more-notes" class="mini !mt-0">More notes</h2>
+        <ul class="mt-3 grid gap-2">
+          {others.map((n) => <li><a href={`/notes/${n.id}`} class="text-fog underline-offset-4 hover:text-lime hover:underline">{n.data.title}</a></li>)}
+        </ul>
+      </section>
+    )}
   </article>
   <section class="band-blue">
     <div class="wrap flex max-w-3xl flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
       <p class="text-2xl font-extrabold uppercase leading-tight">Have a process like this?</p>
       <div class="flex flex-wrap gap-3">
         <BookCall label="Book a call ↗" />
-        <a href="/#contact" class="btn btn-ghost">Write to me</a>
+        <a href="/#review" class="btn btn-ghost">Free process review</a>
       </div>
     </div>
   </section>
