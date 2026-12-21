@@ -33,7 +33,7 @@ const ld: object[] = [{
 if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
 <Base title={brandTitle(d.title)} description={d.description} ogImagePath={`/og/notes/${note.id}.png`} extraJsonLd={ld}>
-  <article class="wrap max-w-3xl py-20">
+  <article class="wrap py-20"><div class="max-w-3xl">
     <a href="/notes" class="font-mono text-xs uppercase tracking-widest text-mute hover:text-lime">← All notes</a>
     <p class="mt-10 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-mute">
       <time datetime={d.date.toISOString()}>{iso(d.date)}</time>
@@ -65,9 +65,9 @@ if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage'
         </ul>
       </section>
     )}
-  </article>
+  </div></article>
   <section class="band-blue">
-    <div class="wrap flex max-w-3xl flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
+    <div class="wrap flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
       <p class="text-2xl font-extrabold uppercase leading-tight">Have a process like this?</p>
       <div class="flex flex-wrap gap-3">
         <BookCall label="Book a call ↗" />
