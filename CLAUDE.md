@@ -20,6 +20,11 @@ The topic map is `seo/map.csv`: one row per search intent, one page per intent. 
 6. Link to the matching service (`service:`) and cases (`cases:`) in frontmatter, plus 1 to 2 neighbouring notes in the text.
 7. Plain words, short sentences, no hype, no emoji.
 
+## Weekly draft (scheduled run)
+- Take the next `planned` row of `seo/map.csv` whose notes do not say it needs the owner's yes.
+- Write the draft to `seo/drafts/<slug>.md` in the same frontmatter format as a note. Files there are not built into the site.
+- Set the row to `draft`, commit to `main`, and report the title and the main query. Nothing moves to `src/content/notes/` until the owner says yes.
+
 ## Before publishing
 - `npx astro build && node scripts/seo-audit.mjs` must print "All indexable pages pass."
 - Check the note page, its share image `/og/notes/<id>.png`, RSS and `sitemap-0.xml`.
