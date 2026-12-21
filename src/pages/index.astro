@@ -24,6 +24,7 @@ import BookCall from '../components/BookCall.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Calculator from '../components/Calculator.astro';
 import Industries from '../components/Industries.astro';
+import Offer from '../components/Offer.astro';
 ---
 <Base extraJsonLd={faqJsonLd} alternates={{ en: '/', uk: '/uk' }}>
   <!-- Hero -->
@@ -296,6 +297,8 @@ import Industries from '../components/Industries.astro';
       </div>
     </section>
   )}
+
+  <Offer />
 
   <!-- Contact -->
   <section id="contact" class="band-blue scroll-mt-16">

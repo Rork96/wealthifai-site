@@ -1,0 +1,56 @@
+---
+// Free first process review: a short call or the contact form. No prices, no promised results.
+import BookCall from './BookCall.astro';
+interface Props { lang?: 'en' | 'uk'; }
+const { lang = 'en' } = Astro.props;
+const T = lang === 'uk'
+  ? {
+      eyebrow: 'Безкоштовно',
+      title: 'Перший розбір процесу',
+      lead: 'Оберіть один процес, який ви робите вручну. За 20–30 хвилин розберемо його разом.',
+      items: [
+        'Чи має сенс його автоматизувати, чи краще лишити як є',
+        'Як це могло б працювати з вашими інструментами',
+        'Що для цього треба від вас і з чого почати',
+      ],
+      note: 'Без оплати і без зобов’язань. Якщо автоматизація тут не допоможе, я так і скажу.',
+      call: 'Подзвонити зараз ↗',
+      form: 'Залишити заявку',
+    }
+  : {
+      eyebrow: 'Free',
+      title: 'First process review',
+      lead: 'Pick one process you do by hand. In 20–30 minutes we go through it together.',
+      items: [
+        'Whether it is worth automating, or better left as it is',
+        'How it could work with the tools you already use',
+        'What it would need from you and where to start',
+      ],
+      note: 'No cost and no obligation. If automation will not help here, I will tell you.',
+      call: 'Book a call ↗',
+      form: 'Request by form',
+    };
+---
+<section id="review" class="band-lime scroll-mt-16">
+  <div class="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest">{T.eyebrow}</p>
+      <h2 class="display h-sec mt-3">{T.title}</h2>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed">{T.lead}</p>
+    </div>
+    <div>
+      <ul class="grid gap-3">
+        {T.items.map((t, i) => (
+          <li class="grid grid-cols-[34px_1fr] items-baseline gap-3 border-t border-ink/20 pt-3 text-lg leading-snug">
+            <span class="font-mono text-sm">0{i + 1}</span><span>{t}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 leading-relaxed text-ink/80">{T.note}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <BookCall label={T.call} class="btn btn-ink" />
+        <a href="#contact" class="btn">{T.form}</a>
+      </div>
+    </div>
+  </div>
+</section>

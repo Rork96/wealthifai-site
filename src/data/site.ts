@@ -211,7 +211,7 @@ export const PROJECTS: Project[] = [
 ];
 
 export const PROCESS: [string, string, string][] = [
-  ['01', 'Map', 'We walk through the process you want gone. If AI is the wrong tool for it, I say so.'],
+  ['01', 'Map', 'A free 20–30 minute review of the process you want gone. If AI is the wrong tool for it, I say so.'],
   ['02', 'Build on a copy', 'I build against sample data in mock mode first. Nothing touches your real accounts until it works.'],
   ['03', 'Launch', 'We switch it on with your accounts and watch the first real runs together.'],
   ['04', 'Support', 'Optional monthly support: fixes, changes and new steps as your business moves.'],
@@ -233,7 +233,7 @@ export const STACK: [string, string[]][] = [
 
 export const FAQ: [string, string][] = [
   ['What kind of tasks can you automate?', 'Anything repetitive that follows rules: moving data between apps, sorting incoming requests, creating tasks from chats or emails, filling reports, sending reminders. If a person does it the same way every day, it is a good candidate.'],
-  ['How much does it cost?', 'It depends on the scope. After a short conversation you get a fixed quote for the first working version, so you know the price before work starts.'],
+  ['How much does it cost?', 'It depends on the scope. The first process review is free. After it you get a fixed quote for the first working version, so you know the price before work starts.'],
   ['How long does a first version take?', 'Small automations ship as a working first version fast, so you can test them on real data. Bigger systems are split into small steps, each one usable on its own.'],
   ['Who owns the code and the accounts?', 'You do. Automations run in your own accounts (n8n, Supabase, Notion, Telegram and so on), and you get the code and documentation.'],
   ['Which languages do you work in?', 'English, Ukrainian, Polish and Russian.'],
