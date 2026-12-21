@@ -92,6 +92,7 @@ export const PROJECTS: Project[] = [
     problem: 'Reviews decide which local business people call, and unanswered ones look like nobody cares. Owners mean to reply, then a week passes, and the angry review sits there alone.',
     solution: ['Each new review is read for rating, tone and topics: waiting, staff, price, quality, booking.', 'A reply is drafted in the owner’s voice that answers what the person actually wrote.', 'Good reviews get a one-tap draft. Mixed and bad ones go to the owner for approval, and urgent ones, like a billing complaint, ping the owner right away.'],
     result: 'The demo below drafts replies in your browser. Rules stand in for the LLM so it runs with zero API keys. Nothing is ever posted without the owner’s approval.',
+    links: [['Demo code on GitHub', 'https://github.com/Rork96/small-business-automation-demos']],
   },
   {
     slug: 'follow-up-sequences', cat: 'demo', title: 'Missed-Call Text-Back & Follow-Ups',
@@ -101,6 +102,7 @@ export const PROJECTS: Project[] = [
     problem: 'A missed call usually means the customer calls the next business on the list. Quotes go quiet because nobody follows up, and happy customers are never asked for a review.',
     solution: ['A missed call, a sent quote or a finished job starts its own short sequence of texts and emails.', 'Nothing goes out between 9 PM and 8 AM; messages in that window move to the morning.', 'Any reply from the customer stops the sequence, so nobody gets chased after they answered.'],
     result: 'The demo below builds the real schedule for three events in your browser. In production the trigger comes from your phone system or CRM and texts go through an SMS provider.',
+    links: [['Demo code on GitHub', 'https://github.com/Rork96/small-business-automation-demos']],
   },
   {
     slug: 'weekly-digest', cat: 'demo', title: 'Weekly Business Digest',
@@ -110,6 +112,7 @@ export const PROJECTS: Project[] = [
     problem: 'Owners feel busy but cannot say how many leads came in, how long people waited for a reply or how much is sitting in open quotes.',
     solution: ['Leads, calls, quotes and reviews are collected from the tools the business already uses.', 'The week is counted: leads per source, median first-reply time, missed calls, quotes won and open, average rating.', 'Anything that needs a person, like slow replies or open quotes, is listed first, and the digest arrives every Monday.'],
     result: 'The demo below builds the digest from a sample week that you can edit. In production it runs on a schedule and sends to email or Telegram.',
+    links: [['Demo code on GitHub', 'https://github.com/Rork96/small-business-automation-demos']],
   },
   {
     slug: 'instant-quote', cat: 'demo', title: 'Instant Quote Builder',
@@ -119,6 +122,7 @@ export const PROJECTS: Project[] = [
     problem: 'Trades and home services lose jobs because the estimate arrives a day or two later. By then the customer has booked whoever answered first.',
     solution: ['The job is read from the enquiry and matched to the business’s own price list, kept in a sheet the owner can edit.', 'Options like after-hours work or travel are added as separate lines, and the tax the owner picks is applied.', 'A short message with the total and how long the price holds is drafted for the owner to send with one tap.'],
     result: 'The demo below builds estimates from a sample price list in your browser. It pairs with the follow-up sequence, which checks in if the customer goes quiet.',
+    links: [['Demo code on GitHub', 'https://github.com/Rork96/small-business-automation-demos']],
   },
   {
     slug: 'call-notes', cat: 'demo', title: 'Call Notes to Follow-Up',
@@ -128,6 +132,7 @@ export const PROJECTS: Project[] = [
     problem: 'After a call everyone remembers it differently. Notes are half written, the recap email goes out a day late, and the promise to send a price list by Friday is forgotten.',
     solution: ['The call is recorded and transcribed by the tool the business already uses.', 'Decisions, action items with an owner and a date, and open questions are pulled out of the transcript.', 'A recap email is drafted for a person to check and send, and the action items land in the CRM with their dates.'],
     result: 'The demo below works on a sample transcript, or on your own text written as “Name: words”. Rules stand in for the LLM so it runs with zero API keys.',
+    links: [['Demo code on GitHub', 'https://github.com/Rork96/small-business-automation-demos']],
   },
   {
     slug: 'weekly-task-automator', cat: 'auto', title: 'Weekly Task Automator',
