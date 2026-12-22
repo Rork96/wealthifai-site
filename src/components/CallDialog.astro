@@ -11,7 +11,8 @@ const T = {
     rt: { ready: 'ready', connecting: 'connecting…', live: 'live', ended: 'call ended', speaking: 'AI speaking', listening: 'listening', error: 'error', again: 'Start again', you: 'You',
       micState: 'mic blocked', mic: 'Your browser blocked the microphone. Allow it for this site and try again, or write to Paul on Telegram.',
       limitState: 'busy today', limit: 'I have reached today’s call limit. Please write to Paul on Telegram, or try again tomorrow.',
-      failState: 'could not connect', fail: 'I could not start the call. Please try again in a moment, or write to Paul on Telegram.' },
+      failState: 'could not connect', fail: 'I could not start the call. Please try again in a moment, or write to Paul on Telegram.',
+      notSent: 'The call ended before your details were sent to Paul. Start again, or write to him on Telegram or through the form on this page.' },
   },
   uk: {
     intro: 'Поговоріть з моїм AI-асистентом. Розкажіть, що забирає ваш тиждень, і він запише вас на дзвінок зі мною. Почніть говорити українською, і він перейде на українську.',
@@ -19,7 +20,8 @@ const T = {
     rt: { ready: 'готово', connecting: 'з’єднання…', live: 'на зв’язку', ended: 'дзвінок завершено', speaking: 'говорить AI', listening: 'слухає', error: 'помилка', again: 'Почати знову', you: 'Ви',
       micState: 'мікрофон заблоковано', mic: 'Браузер заблокував мікрофон. Дозвольте його для цього сайту і спробуйте ще раз або напишіть Павлу в Telegram.',
       limitState: 'зайнято сьогодні', limit: 'На сьогодні ліміт дзвінків вичерпано. Напишіть Павлу в Telegram або спробуйте завтра.',
-      failState: 'не вдалося з’єднатися', fail: 'Не вдалося почати дзвінок. Спробуйте ще раз за хвилину або напишіть Павлу в Telegram.' },
+      failState: 'не вдалося з’єднатися', fail: 'Не вдалося почати дзвінок. Спробуйте ще раз за хвилину або напишіть Павлу в Telegram.',
+      notSent: 'Дзвінок завершився до того, як ваші дані пішли Павлу. Почніть знову або напишіть йому в Telegram чи через форму на цій сторінці.' },
   },
 }[lang];
 ---
@@ -68,6 +70,9 @@ const T = {
     const log = $<HTMLOListElement>('[data-call-log]');
     const level = $<HTMLElement>('[data-call-level]');
     let convo: any = null;
+    // Whether this call sent the lead to Paul, and whether the visitor said anything at all.
+    let booked = false;
+    let spoke = false;
     let raf = 0;
 
     const setState = (t: string) => { stateEl.textContent = t; };
@@ -103,6 +108,7 @@ const T = {
         await navigator.mediaDevices.getUserMedia({ audio: true });
         const { Conversation } = await loadSdk();
         log.replaceChildren();
+        booked = false; spoke = false;
         convo = await Conversation.startSession({
           agentId: dlg.dataset.agent!,
           connectionType: 'websocket',
@@ -112,9 +118,10 @@ const T = {
           },
           libsampleratePath: '/vendor/elevenlabs/libsamplerate.worklet.js',
           onConnect: () => { setState(R.live); dot.hidden = false; startBtn.hidden = true; endBtn.hidden = false; meter(); },
-          onDisconnect: () => { setState(R.ended); reset(); },
+          onDisconnect: () => { setState(R.ended); reset(); if (spoke && !booked) add('ai', R.notSent); },
+          onAgentToolResponse: (r: { tool_name?: string; is_error?: boolean }) => { if (r?.tool_name === 'book_call' && !r.is_error) booked = true; },
           onModeChange: ({ mode }: { mode: string }) => setState(mode === 'speaking' ? R.speaking : R.listening),
-          onMessage: ({ message, role }: { message: string; role: string }) => add(role === 'agent' ? 'ai' : 'you', message),
+          onMessage: ({ message, role }: { message: string; role: string }) => { if (role !== 'agent') spoke = true; add(role === 'agent' ? 'ai' : 'you', message); },
           onError: (m: unknown) => { console.error(m); setState(R.error); },
         });
       } catch (e) {
