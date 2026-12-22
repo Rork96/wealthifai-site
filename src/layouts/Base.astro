@@ -15,8 +15,8 @@ const {
 const uk = lang === 'uk';
 const nav = uk ? NAV_UK : NAV;
 const L = uk
-  ? { skip: 'Перейти до змісту', home: 'Paul Rork, головна', menu: 'Відкрити меню', notes: 'Нотатки', eyebrow: 'AI-автоматизація · Вінніпег, Канада', blurb: 'Автоматизації для малого сервісного бізнесу в Канаді та США. Спочатку на тестових даних, потім на ваших акаунтах.', footer: 'Футер', top: 'Нагору ↑', made: 'Astro · Tailwind CSS · аналітика без cookies', call: 'Дзвінок ↗', sw: ['/', 'EN', 'English version'] }
-  : { skip: 'Skip to content', home: 'Paul Rork, home', menu: 'Open menu', notes: 'Notes', eyebrow: 'AI automation · Winnipeg, Canada', blurb: 'Automations for small service businesses in the US and Canada. Built on sample data first, then switched on with your accounts.', footer: 'Footer', top: 'Back to top ↑', made: 'Astro · Tailwind CSS · cookieless analytics', call: 'Book a call ↗', sw: ['/uk', 'UA', 'Українська версія'] };
+  ? { skip: 'Перейти до змісту', home: 'Paul Rork, головна', menu: 'Відкрити меню', notes: 'Нотатки', eyebrow: 'AI-автоматизація · Вінніпег, Канада', blurb: 'Автоматизації для малого сервісного бізнесу в Канаді та США. Спочатку на тестових даних, потім на ваших акаунтах.', footer: 'Футер', top: 'Нагору', topAria: 'Повернутися нагору', site: 'Сайт', elsewhere: 'Де мене знайти', langs: 'Мова', write: 'Написати в Telegram', loc: 'Вінніпег, Канада', made: 'Astro · Tailwind CSS · аналітика без cookies', call: 'Дзвінок ↗', sw: ['/', 'EN', 'English version'] }
+  : { skip: 'Skip to content', home: 'Paul Rork, home', menu: 'Open menu', notes: 'Notes', eyebrow: 'AI automation · Winnipeg, Canada', blurb: 'Automations for small service businesses in the US and Canada. Built on sample data first, then switched on with your accounts.', footer: 'Footer', top: 'Back to top', topAria: 'Back to top', site: 'Site', elsewhere: 'Elsewhere', langs: 'Language', write: 'Write on Telegram', loc: 'Winnipeg, Canada', made: 'Astro · Tailwind CSS · cookieless analytics', call: 'Book a call ↗', sw: ['/uk', 'UA', 'Українська версія'] };
 const site = 'https://wealthifai.xyz';
 if (alternates) L.sw[0] = uk ? alternates.en : alternates.uk;
 const ogImage = new URL(ogImagePath, Astro.site);
@@ -75,9 +75,9 @@ import CallDialog from '../components/CallDialog.astro';
     {extraJsonLd && <script type="application/ld+json" set:html={JSON.stringify(extraJsonLd)} />}
     <script is:inline type="module" src="/js/site.js"></script>
   </head>
-  <body class="min-h-dvh font-sans antialiased">
+  <body id="top" class="min-h-dvh font-sans antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">{L.skip}</a>
-    <header id="top" class="sticky top-0 z-40 border-b border-line bg-navy/85 backdrop-blur-xl">
+    <header class="sticky top-0 z-40 border-b border-line bg-navy/85 backdrop-blur-xl">
       <nav class="wrap flex items-center justify-between py-4">
         <a href={uk ? '/uk' : '/'} class="flex items-center gap-3 text-paper" aria-label={L.home}>
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#303BFF"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#E0FD90" stroke-width="4"/><rect x="13" y="13" width="6" height="6" fill="#E0FD90"/></svg>
@@ -103,32 +103,59 @@ import CallDialog from '../components/CallDialog.astro';
     </header>
     <main id="main"><slot /></main>
     <footer class="border-t border-line bg-navy">
-      <div class="wrap grid gap-10 py-14 md:grid-cols-3">
-        <div>
-          <p class="eyebrow text-mute">{L.eyebrow}</p>
-          <p class="mt-4 max-w-xs text-mute">{L.blurb}</p>
+      <div class="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <a href={uk ? '/uk' : '/'} class="inline-flex items-center gap-3 text-paper" aria-label={L.home}>
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#303BFF"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#E0FD90" stroke-width="4"/><rect x="13" y="13" width="6" height="6" fill="#E0FD90"/></svg>
+            <span class="text-lg font-extrabold uppercase leading-none tracking-[-0.06em]">Paul Rork</span>
+          </a>
+          <p class="mt-5 max-w-sm leading-relaxed text-mute">{L.blurb}</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <BookCall class="btn btn-lime !px-4 !py-3 !text-[12px]" label={L.call} />
+            <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-ghost !px-4 !py-3 !text-[12px]">{LINKS.telegramHandle} ↗</a>
+          </div>
         </div>
-        <nav class="grid content-start gap-3 text-sm font-semibold uppercase tracking-[.08em]" aria-label={L.footer}>
-          {nav.map(([href, label]) => <a href={href} class="text-fog hover:text-lime">{label}</a>)}
-          <a href="/notes" class="text-fog hover:text-lime">{L.notes}</a>
-          <a href={L.sw[0]} class="text-fog hover:text-lime">{L.sw[2]}</a>
+        <nav class="lg:col-span-3" aria-label={L.footer}>
+          <h2 class="font-mono text-xs uppercase tracking-[.14em] text-mute">{L.site}</h2>
+          <ul class="mt-5 grid gap-3 text-sm font-semibold uppercase tracking-[.08em]">
+            {nav.map(([href, label]) => <li><a href={href} class="text-fog hover:text-lime">{label}</a></li>)}
+            <li><a href="/notes" class="text-fog hover:text-lime">{L.notes}</a></li>
+          </ul>
         </nav>
-        <div class="grid content-start gap-3 text-sm font-semibold uppercase tracking-[.08em]">
-          <a href={LINKS.telegram} target="_blank" rel="noopener" class="text-fog hover:text-lime">Telegram ↗</a>
-          <a href={LINKS.upwork} target="_blank" rel="noopener" class="text-fog hover:text-lime">Upwork ↗</a>
-          <a href={LINKS.github} target="_blank" rel="noopener" class="text-fog hover:text-lime">GitHub ↗</a>
-          <a href="/rss.xml" class="text-fog hover:text-lime">RSS</a>
+        <div class="lg:col-span-2">
+          <h2 class="font-mono text-xs uppercase tracking-[.14em] text-mute">{L.elsewhere}</h2>
+          <ul class="mt-5 grid gap-3 text-sm font-semibold uppercase tracking-[.08em]">
+            <li><a href={LINKS.telegram} target="_blank" rel="noopener" class="text-fog hover:text-lime">Telegram ↗</a></li>
+            <li><a href={LINKS.upwork} target="_blank" rel="noopener" class="text-fog hover:text-lime">Upwork ↗</a></li>
+            <li><a href={LINKS.github} target="_blank" rel="noopener" class="text-fog hover:text-lime">GitHub ↗</a></li>
+            <li><a href="/rss.xml" class="text-fog hover:text-lime">RSS</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h2 class="font-mono text-xs uppercase tracking-[.14em] text-mute">{L.langs}</h2>
+          <ul class="mt-5 grid gap-3 text-sm font-semibold uppercase tracking-[.08em]">
+            <li>{uk ? <a href={L.sw[0]} lang="en" class="text-fog hover:text-lime">English</a> : <span class="text-lime" aria-current="true">English</span>}</li>
+            <li>{uk ? <span class="text-lime" aria-current="true">Українська</span> : <a href={L.sw[0]} lang="uk" class="text-fog hover:text-lime">Українська</a>}</li>
+          </ul>
+          <p class="mt-6 font-mono text-xs text-mute">{L.loc}</p>
         </div>
       </div>
-      <div class="wrap overflow-hidden" aria-hidden="true">
-        <p class="display select-none whitespace-nowrap text-[clamp(56px,16vw,240px)] text-paper" data-reveal>Paul Rork</p>
+      <div class="wrap" aria-hidden="true">
+        <svg class="block w-full select-none text-paper" viewBox="0 0 1000 152" role="presentation" data-reveal>
+          <text x="0" y="140" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-size="190" font-weight="800" letter-spacing="-6" style="font-family: var(--font-sans)">PAUL RORK</text>
+        </svg>
       </div>
-      <div class="wrap flex flex-col gap-2 border-t border-line py-6 font-mono text-xs text-mute md:flex-row md:justify-between">
-        <span>© {new Date().getFullYear()} Paul Rork</span>
-        <span>{L.made}</span>
-        <a href="#top" class="hover:text-lime">{L.top}</a>
+      <div class="wrap">
+        <div class="flex flex-col gap-3 border-t border-line py-6 font-mono text-xs text-mute md:flex-row md:items-center md:justify-between">
+          <span>© {new Date().getFullYear()} Paul Rork</span>
+          <span>{L.made}</span>
+          <a href="#top" class="inline-flex items-center gap-2 hover:text-lime" data-to-top>{L.top} <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
     </footer>
+    <a href="#top" class="to-top" data-to-top data-to-top-float aria-label={L.topAria} hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </a>
     <CallDialog lang={lang} />
   </body>
 </html>
