@@ -3,6 +3,7 @@ import { brandTitle } from '../../../lib/seo';
 // Ukrainian case pages. Text from projects-uk.ts; demos stay on the English pages.
 import BookCall from '../../../components/BookCall.astro';
 import Base from '../../../layouts/Base.astro';
+import CaseShot from '../../../components/CaseShot.astro';
 import Flow from '../../../components/Flow.astro';
 import { PROJECTS } from '../../../data/site';
 import type { Project } from '../../../data/site';
@@ -48,6 +49,7 @@ const jsonLd = {
         <div><p class="eyebrow">Де зараз</p><p class="mt-4 text-xl leading-relaxed">{t.result}</p></div>
       </div>
       <aside class="grid content-start gap-6">
+        <figure class="border border-ink/15"><CaseShot slug={p.slug} flow={p.flow} label={`Приклад результату: ${p.title}, тестові дані`} /></figure>
         {t.metric && <div class="bg-lime p-6"><span class="display block text-6xl">{t.metric[0]}</span><span class="mt-2 block">{t.metric[1]}</span></div>}
         <div class="border border-ink/15 bg-paper p-6">
           <h2 class="font-mono text-xs uppercase tracking-widest text-ink/75">Стек</h2>

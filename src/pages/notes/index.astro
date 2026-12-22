@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { readingMinutes } from '../../lib/reading';
+import CaseShot from '../../components/CaseShot.astro';
+import { PROJECTS } from '../../data/site';
+const caseOf = (slugs: string[]) => PROJECTS.find((p) => p.slug === slugs[0]);
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
 ---
 <Base title="Notes · Paul Rork" description="Notes on AI automation for small service businesses: missed calls, reviews, invoices, follow-ups, costs, and lessons from real client builds.">
@@ -12,10 +15,11 @@ const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.da
     <ul class="mt-12 grid gap-4">
       {notes.map((n) => (
         <li>
-          <a href={`/notes/${n.id}`} class="card-dark block p-6">
-            <p class="font-mono text-xs text-mute"><time datetime={n.data.date.toISOString()}>{n.data.date.toISOString().slice(0, 10)}</time> · {readingMinutes(n.body)} min read</p>
+          <a href={`/notes/${n.id}`} class="card-dark grid gap-6 p-6 md:grid-cols-[240px_1fr] md:items-center">
+            {caseOf(n.data.cases) ? <div class="border border-line"><CaseShot slug={caseOf(n.data.cases)!.slug} flow={caseOf(n.data.cases)!.flow} /></div> : <div class="hidden md:block" />}
+            <div><p class="font-mono text-xs text-mute"><time datetime={n.data.date.toISOString()}>{n.data.date.toISOString().slice(0, 10)}</time> · {readingMinutes(n.body)} min read</p>
             <h2 class="mt-2 text-xl font-bold text-paper">{n.data.title}</h2>
-            <p class="mt-1 text-mute">{n.data.description}</p>
+            <p class="mt-1 text-mute">{n.data.description}</p></div>
           </a>
         </li>
       ))}

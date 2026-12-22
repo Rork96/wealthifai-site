@@ -2,6 +2,7 @@
 import { brandTitle } from '../../lib/seo';
 import BookCall from '../../components/BookCall.astro';
 import Base from '../../layouts/Base.astro';
+import CaseShot from '../../components/CaseShot.astro';
 import Flow from '../../components/Flow.astro';
 import Demos from '../../components/Demos.astro';
 import { PROJECTS, CATEGORIES } from '../../data/site';
@@ -45,6 +46,7 @@ const jsonLd = {
         <div><p class="eyebrow">Where it stands</p><p class="mt-4 text-xl leading-relaxed">{p.result}</p></div>
       </div>
       <aside class="grid content-start gap-6">
+        <figure class="border border-ink/15"><CaseShot slug={p.slug} flow={p.flow} label={`Example output of ${p.title}, with sample data`} /></figure>
         {p.metric && <div class="bg-lime p-6"><span class="display block text-6xl">{p.metric[0]}</span><span class="mt-2 block">{p.metric[1]}</span></div>}
         <div class="border border-ink/15 bg-paper p-6">
           <h2 class="font-mono text-xs uppercase tracking-widest text-ink/75">Stack</h2>

@@ -1,6 +1,7 @@
 ---
 // Ukrainian version of the home page. Same facts as the English page, written for Ukrainian-speaking owners.
 import Base from '../layouts/Base.astro';
+import CaseShot from '../components/CaseShot.astro';
 import Flow from '../components/Flow.astro';
 import BookCall from '../components/BookCall.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -130,6 +131,7 @@ const faqJsonLd = {
           const t = PROJECTS_UK[p.slug];
           return (
             <a href={`/uk/work/${p.slug}`} class="card-paper flex flex-col p-6" data-reveal>
+            <div class="shot-frame"><CaseShot slug={p.slug} flow={p.flow} /></div>
               <div class="flex items-center justify-between gap-3">
                 <span class={`tag ${p.cat === 'demo' ? 'bg-lime text-ink' : 'bg-ink text-paper'}`}>{CATEGORIES_UK[p.cat]}</span>
                 <span class="font-mono text-xs opacity-60" aria-hidden="true">↗</span>

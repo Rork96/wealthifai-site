@@ -168,3 +168,10 @@ html[lang='uk'] .display { line-height: 1.02; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Code-drawn case shots (CaseShot.astro) */
+.shot { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.shot .m { font-family: var(--font-mono); }
+.shot-frame { margin: -1.5rem -1.5rem 1.5rem; border-bottom: 1px solid rgb(29 29 29 / .12); overflow: hidden; }
+.shot-frame .shot { transition: transform .5s var(--ease-brand); }
+a:hover > .shot-frame .shot { transform: scale(1.03); }

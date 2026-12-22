@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CaseShot from '../components/CaseShot.astro';
 import Words from '../components/Words.astro';
 import Flow from '../components/Flow.astro';
 import Demos from '../components/Demos.astro';
@@ -160,6 +161,7 @@ import { readingMinutes } from '../lib/reading';
       <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((p) => (
           <a href={`/work/${p.slug}`} class="card-paper flex flex-col p-6" data-cat={p.cat} data-reveal>
+            <div class="shot-frame"><CaseShot slug={p.slug} flow={p.flow} /></div>
             <div class="flex items-center justify-between gap-3">
               <span class={`tag ${p.cat === 'demo' ? 'bg-lime text-ink' : 'bg-ink text-paper'}`}>{CATEGORIES[p.cat]}</span>
               <span class="font-mono text-xs opacity-60">↗</span>
