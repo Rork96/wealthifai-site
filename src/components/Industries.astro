@@ -3,13 +3,23 @@
 import { INDUSTRIES } from '../data/site';
 interface Props { lang?: 'en' | 'uk'; }
 const { lang = 'en' } = Astro.props;
+// Line icons, one per industry in INDUSTRIES order (24px grid, stroke = currentColor).
+const ICONS = [
+  'M12 3v18M3 12h18',
+  'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z',
+  'M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2',
+  'M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M6.5 11.5a1.5 1.5 0 1 0 0-.01',
+  'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
+  'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
+];
 const see = lang === 'uk' ? 'Схожий кейс' : 'Related build';
 ---
 <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-  {INDUSTRIES.map((i) => {
+  {INDUSTRIES.map((i, k) => {
     const [name, items] = i[lang];
     return (
       <article class="flex flex-col bg-navy p-7" data-reveal>
+        <svg viewBox="0 0 24 24" width="40" height="40" class="mb-5 bg-lime p-2 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d={ICONS[k]} /></svg>
         <h3 class="text-xl font-extrabold uppercase leading-tight text-paper">{name}</h3>
         <ul class="mt-5 grid flex-1 gap-2.5 text-fog">
           {items.map((t) => <li class="grid grid-cols-[14px_1fr] gap-3 leading-snug"><span class="mt-[7px] h-[6px] w-[6px] bg-lime" aria-hidden="true"></span><span>{t}</span></li>)}

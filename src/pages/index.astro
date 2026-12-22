@@ -291,6 +291,7 @@ import { readingMinutes } from '../lib/reading';
         <div class="mt-12 grid gap-5 md:grid-cols-3">
           {notes.map((n) => (
             <a href={`/notes/${n.id}`} class="card-dark block p-6" data-reveal>
+              {PROJECTS.find((c) => c.slug === n.data.cases[0]) && <div class="mb-5 border border-line"><CaseShot slug={n.data.cases[0]} flow={PROJECTS.find((c) => c.slug === n.data.cases[0])!.flow} /></div>}
               <p class="font-mono text-xs text-mute"><time datetime={n.data.date.toISOString()}>{n.data.date.toISOString().slice(0, 10)}</time> · {readingMinutes(n.body)} min read</p>
               <h3 class="mt-3 text-lg font-bold text-paper">{n.data.title}</h3>
               <p class="mt-2 text-sm leading-relaxed text-mute">{n.data.description}</p>

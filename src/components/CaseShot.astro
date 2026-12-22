@@ -4,10 +4,12 @@
 interface Props { slug: string; flow: string[]; label?: string; class?: string; }
 const { slug, flow, label, class: cls = '' } = Astro.props;
 const KIND: Record<string, string> = {
-  'lead-qualifier': 'lead', 'lead-intake-pipeline': 'lead',
-  'invoice-to-row': 'invoice',
-  'review-replies': 'reviews',
-  'follow-up-sequences': 'followup',
+  'lead-qualifier': 'lead', 'lead-intake-pipeline': 'intake', 'invoice-to-row': 'invoice',
+  'review-replies': 'reviews', 'follow-up-sequences': 'followup', 'docs-answer-bot': 'docs',
+  'ai-phone-receptionist': 'voice', 'weekly-digest': 'digest', 'instant-quote': 'quote',
+  'call-notes': 'notes', 'weekly-task-automator': 'tasks', 'telegram-to-notion': 'board',
+  jobifai: 'resume', 'career-copilot': 'copilot', 'fitness-mini-app': 'fitness',
+  'google-trends-analysis': 'trends', 'pi5-homelab': 'homelab',
 };
 const kind = KIND[slug] ?? 'flow';
 const pid = `cs-${slug}`;
@@ -135,6 +137,330 @@ const nodes = flow.slice(0, 4);
         <text x="470" y="150">quiet hours</text><text x="470" y="168" fill="#cfd9fc">9 PM – 8 AM</text>
         <text x="470" y="240">stop rule</text><text x="470" y="258" fill="#e0fd90">any reply</text>
       </g>
+    </g>
+  )}
+
+  {kind === 'docs' && (
+    <g>
+      <g transform="translate(110 28)">
+        <rect width="420" height="344" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+        <rect width="420" height="40" fill="#232552" />
+        <text x="18" y="26" font-size="13" font-weight="700" fill="#fcfcfc">Northside Dental · assistant</text>
+        <rect x="394" y="16" width="9" height="9" fill="#e0fd90" />
+        <g transform="translate(176 62)"><rect width="226" height="34" fill="#303bff" /><text x="14" y="22" font-size="13" fill="#fcfcfc">Do you take my insurance?</text></g>
+        <g transform="translate(18 112)">
+          <rect width="300" height="112" fill="#232552" stroke="#cfd9fc" stroke-opacity=".25" />
+          <text x="14" y="26" font-size="13" fill="#fcfcfc">Yes, we bill most major plans</text>
+          <text x="14" y="46" font-size="13" fill="#fcfcfc">directly. Bring your card to</text>
+          <text x="14" y="66" font-size="13" fill="#fcfcfc">the first visit.</text>
+          <g transform="translate(14 80)"><rect width="176" height="20" fill="#e0fd90" /><text x="8" y="14" class="m" font-size="10" fill="#1d1d1d">SOURCE · insurance policy §2</text></g>
+        </g>
+        <g transform="translate(176 242)"><rect width="226" height="34" fill="#303bff" /><text x="14" y="22" font-size="13" fill="#fcfcfc">Can I pay in 3 parts?</text></g>
+        <g transform="translate(18 292)"><rect width="384" height="34" fill="none" stroke="#e0fd90" stroke-dasharray="4 4" /><text x="14" y="22" class="m" font-size="11" fill="#e0fd90">no match in docs → handed to front desk</text></g>
+      </g>
+    </g>
+  )}
+
+  {kind === 'voice' && (
+    <g>
+      <g transform="translate(40 40)">
+        <rect width="300" height="320" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+        <circle cx="150" cy="70" r="34" fill="#232552" stroke="#e0fd90" stroke-width="2" />
+        <path d="M138 58c0 14 10 26 24 26l6-7-8-6-5 4c-5-2-9-6-11-11l4-5-6-8z" fill="#e0fd90" />
+        <text x="150" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#fcfcfc">Incoming call · 01:24</text>
+        <g fill="#e0fd90">{[8, 18, 30, 14, 40, 26, 12, 34, 22, 10, 28, 16, 36, 20, 8].map((h, i) => <rect x={52 + i * 13} y={170 - h / 2} width="7" height={h} />)}</g>
+        <g class="m" font-size="11">
+          <text x="20" y="220" fill="#a3acdb">CALLER</text><text x="86" y="220" fill="#cfd9fc">I need a cleaning this week</text>
+          <text x="20" y="248" fill="#a3acdb">AGENT</text><text x="86" y="248" fill="#cfd9fc">Thu 10:30 or Fri 2:00?</text>
+          <text x="20" y="276" fill="#a3acdb">CALLER</text><text x="86" y="276" fill="#cfd9fc">Thursday works</text>
+        </g>
+      </g>
+      <g stroke="#e0fd90" stroke-width="2" fill="none"><path d="M352 200h30" /><path d="M374 192l8 8-8 8" /></g>
+      <g transform="translate(396 80)">
+        <rect width="206" height="104" fill="#232552" stroke="#e0fd90" stroke-width="1.5" />
+        <text x="16" y="28" class="m" font-size="11" fill="#e0fd90" letter-spacing="1">TOOL CALL</text>
+        <text x="16" y="56" class="m" font-size="13" fill="#fcfcfc">book_slot(</text>
+        <text x="28" y="76" class="m" font-size="13" fill="#fcfcfc">"Thu 10:30")</text>
+        <text x="190" y="28" text-anchor="end" class="m" font-size="11" fill="#cfd9fc">ok</text>
+      </g>
+      <g transform="translate(396 204)">
+        <rect width="206" height="116" fill="#303bff" />
+        <text x="16" y="28" class="m" font-size="11" fill="#fcfcfc" letter-spacing="1">SMS TO CALLER</text>
+        <text x="16" y="56" font-size="13" fill="#fcfcfc">Cleaning, Thu 10:30.</text>
+        <text x="16" y="76" font-size="13" fill="#fcfcfc">Reply C to cancel.</text>
+        <text x="16" y="102" class="m" font-size="10" fill="#cfd9fc">+ owner alert in Telegram</text>
+      </g>
+    </g>
+  )}
+
+  {kind === 'digest' && (
+    <g>
+      <g transform="translate(60 30)">
+        <rect width="520" height="340" fill="#fcfcfc" />
+        <rect width="520" height="52" fill="#1d1d1d" />
+        <text x="22" y="33" font-size="16" font-weight="800" fill="#fcfcfc">MONDAY DIGEST</text>
+        <text x="498" y="33" text-anchor="end" class="m" font-size="11" fill="#e0fd90">sample week</text>
+        {[['LEADS', '23'], ['MISSED CALLS', '4'], ['OPEN QUOTES', '6'], ['AVG RATING', '4.6']].map(([k, v], i) => (
+          <g transform={`translate(${22 + i * 122} 72)`}>
+            <rect width="110" height="78" fill={i === 1 ? '#e0fd90' : '#f1f1ec'} />
+            <text x="12" y="24" class="m" font-size="9" fill="#1d1d1d" letter-spacing=".5">{k}</text>
+            <text x="12" y="62" font-size="30" font-weight="800" fill="#1d1d1d">{v}</text>
+          </g>
+        ))}
+        <text x="22" y="182" class="m" font-size="10" fill="#1d1d1d" fill-opacity=".7" letter-spacing="1">LEADS BY DAY</text>
+        {[5, 3, 6, 4, 2, 1, 2].map((v, i) => <rect x={22 + i * 38} y={272 - v * 13} width="26" height={v * 13} fill={i === 2 ? '#303bff' : '#1d1d1d'} fill-opacity={i === 2 ? 1 : .8} />)}
+        {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <text x={35 + i * 38} y="290" text-anchor="middle" class="m" font-size="10" fill="#1d1d1d">{d}</text>)}
+        <g transform="translate(300 176)">
+          <text class="m" font-size="10" fill="#1d1d1d" fill-opacity=".7" letter-spacing="1">NEEDS YOU</text>
+          {['Call back 4 missed callers', 'Chase 2 quotes over 7 days', 'Reply to 1 three-star review'].map((t, i) => (
+            <g transform={`translate(0 ${20 + i * 34})`}><rect width="10" height="10" y="-9" fill="#ff8a7a" /><text x="18" font-size="12" fill="#1d1d1d">{t}</text></g>
+          ))}
+        </g>
+      </g>
+    </g>
+  )}
+
+  {kind === 'quote' && (
+    <g>
+      <g transform="translate(48 30)">
+        <rect width="300" height="340" fill="#fcfcfc" />
+        <text x="20" y="38" font-size="18" font-weight="800" fill="#1d1d1d">ESTIMATE</text>
+        <text x="280" y="38" text-anchor="end" class="m" font-size="10" fill="#1d1d1d" fill-opacity=".6">sample prices</text>
+        {[['Water heater install', '1,450.00'], ['After-hours visit', '120.00'], ['Travel', '45.00']].map(([k, v], i) => (
+          <g transform={`translate(20 ${80 + i * 34})`}><text font-size="13" fill="#1d1d1d">{k}</text><text x="260" text-anchor="end" class="m" font-size="12" fill="#1d1d1d">{v}</text><rect y="12" width="260" height="1" fill="#1d1d1d" fill-opacity=".15" /></g>
+        ))}
+        {[['GST 5%', '80.75'], ['RST 7%', '113.05']].map(([k, v], i) => (
+          <g transform={`translate(20 ${196 + i * 26})`}><text class="m" font-size="11" fill="#1d1d1d" fill-opacity=".7">{k}</text><text x="260" text-anchor="end" class="m" font-size="11" fill="#1d1d1d" fill-opacity=".7">{v}</text></g>
+        ))}
+        <rect x="20" y="254" width="260" height="44" fill="#e0fd90" />
+        <text x="34" y="282" font-size="14" font-weight="800" fill="#1d1d1d">TOTAL</text>
+        <text x="266" y="282" text-anchor="end" font-size="17" font-weight="800" fill="#1d1d1d">$1,808.80</text>
+        <text x="20" y="322" class="m" font-size="10" fill="#1d1d1d" fill-opacity=".6">price holds 14 days</text>
+      </g>
+      <g stroke="#e0fd90" stroke-width="2" fill="none"><path d="M360 200h30" /><path d="M382 192l8 8-8 8" /></g>
+      <g transform="translate(404 112)">
+        <rect width="196" height="150" fill="#303bff" />
+        <text x="16" y="28" class="m" font-size="10" fill="#cfd9fc" letter-spacing="1">READY TO SEND</text>
+        <text x="16" y="56" font-size="13" fill="#fcfcfc">Hi Anna, your estimate</text>
+        <text x="16" y="76" font-size="13" fill="#fcfcfc">is $1,808.80 incl. tax,</text>
+        <text x="16" y="96" font-size="13" fill="#fcfcfc">valid 14 days. Reply</text>
+        <text x="16" y="116" font-size="13" fill="#fcfcfc">YES to book.</text>
+      </g>
+      <g transform="translate(404 276)"><rect width="196" height="30" fill="#e0fd90" /><text x="98" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1d1d1d">SEND · 1 TAP</text></g>
+    </g>
+  )}
+
+  {kind === 'notes' && (
+    <g>
+      <g transform="translate(36 44)">
+        <rect width="250" height="312" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+        <text x="16" y="28" class="m" font-size="11" fill="#a3acdb">call-transcript.txt</text>
+        {[['Paul', 190], ['Maria', 150], ['Paul', 200], ['Maria', 120], ['Paul', 176], ['Maria', 160]].map(([n, w], i) => (
+          <g transform={`translate(16 ${54 + i * 42})`}>
+            <text class="m" font-size="10" fill={n === 'Paul' ? '#e0fd90' : '#cfd9fc'}>{n}:</text>
+            <rect y="10" width={w} height="7" fill="#cfd9fc" fill-opacity=".25" /><rect y="22" width={(w as number) * .6} height="7" fill="#cfd9fc" fill-opacity=".15" />
+          </g>
+        ))}
+      </g>
+      <g stroke="#e0fd90" stroke-width="2" fill="none"><path d="M298 200h30" /><path d="M320 192l8 8-8 8" /></g>
+      <g transform="translate(342 44)">
+        <rect width="262" height="312" fill="#fcfcfc" />
+        <text x="18" y="32" font-size="15" font-weight="800" fill="#1d1d1d">CALL RECAP</text>
+        {[['DECIDED', 'Leads go to one sheet'], ['ACTION', 'Paul · first version · Tue'], ['ACTION', 'Maria · send form access'], ['OPEN', 'Which CRM to keep?']].map(([k, v], i) => (
+          <g transform={`translate(18 ${62 + i * 58})`}>
+            <rect width="62" height="18" fill={k === 'OPEN' ? '#ff8a7a' : k === 'DECIDED' ? '#e0fd90' : '#303bff'} />
+            <text x="31" y="13" text-anchor="middle" class="m" font-size="9" fill={k === 'ACTION' ? '#fcfcfc' : '#1d1d1d'}>{k}</text>
+            <text y="40" font-size="13" font-weight="600" fill="#1d1d1d">{v}</text>
+          </g>
+        ))}
+        <rect x="18" y="288" width="226" height="1" fill="#1d1d1d" fill-opacity=".2" />
+        <text x="18" y="304" class="m" font-size="9" fill="#1d1d1d" fill-opacity=".6">recap email drafted for review</text>
+      </g>
+    </g>
+  )}
+
+  {kind === 'tasks' && (
+    <g>
+      <g transform="translate(36 60)">
+        {['Mon', 'Tue', 'Wed'].map((t, i) => <g transform={`translate(${i * 70} 0)`}><rect width="64" height="26" fill={i === 0 ? '#e0fd90' : '#232552'} stroke="#cfd9fc" stroke-opacity=".25" /><text x="32" y="17" text-anchor="middle" class="m" font-size="11" fill={i === 0 ? '#1d1d1d' : '#cfd9fc'}>{t}</text></g>)}
+        <rect y="26" width="204" height="220" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+        {[0, 1, 2, 3, 4, 5].map((r) => <g transform={`translate(0 ${26 + r * 36})`}><rect x="12" y="14" width="80" height="8" fill="#cfd9fc" fill-opacity=".3" /><rect x="110" y="14" width="80" height="8" fill={r % 2 ? '#7d70f6' : '#e0fd90'} fill-opacity=".7" /><rect y="35" width="204" height="1" fill="#cfd9fc" fill-opacity=".1" /></g>)}
+        <text y="270" class="m" font-size="10" fill="#a3acdb">sheet tabs → grouped by manager</text>
+      </g>
+      <g stroke="#e0fd90" stroke-width="2" fill="none"><path d="M252 190h30" /><path d="M274 182l8 8-8 8" /></g>
+      <g transform="translate(296 36)">
+        <rect width="304" height="328" fill="#fcfcfc" />
+        <rect width="304" height="44" fill="#303bff" />
+        <text x="18" y="28" font-size="14" font-weight="800" fill="#fcfcfc">YOUR TASKS THIS WEEK</text>
+        <text x="18" y="70" font-size="13" fill="#1d1d1d">Hi Dana, here is your list:</text>
+        {['Deep clean the back line', 'Check the walk-in temps log', 'Update the schedule board', 'Count paper stock', 'Coach new hire on drive-thru'].map((t, i) => (
+          <g transform={`translate(18 ${92 + i * 40})`}>
+            <rect width="18" height="18" fill="none" stroke="#1d1d1d" stroke-width="1.5" />
+            {i < 2 && <path d="M4 9l4 4 7-8" stroke="#1d1d1d" stroke-width="2" fill="none" />}
+            <text x="30" y="14" font-size="13" fill="#1d1d1d">{t}</text>
+          </g>
+        ))}
+        <text x="18" y="312" class="m" font-size="9" fill="#1d1d1d" fill-opacity=".6">sent every Monday · one email per manager</text>
+      </g>
+    </g>
+  )}
+
+  {kind === 'board' && (
+    <g>
+      <g transform="translate(36 56)">
+        <rect width="196" height="150" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+        <text x="14" y="26" class="m" font-size="11" fill="#a3acdb"># client-chat</text>
+        <g transform="translate(14 40)"><rect width="168" height="92" fill="#303bff" />
+          <text x="12" y="24" font-size="12" fill="#fcfcfc">@anna can you swap</text>
+          <text x="12" y="42" font-size="12" fill="#fcfcfc">the homepage banner</text>
+          <text x="12" y="60" font-size="12" fill="#fcfcfc">by Friday?</text>
+          <text x="156" y="82" text-anchor="end" class="m" font-size="9" fill="#cfd9fc">10:42</text></g>
+        <g transform="translate(0 168)"><rect width="196" height="40" fill="none" stroke="#e0fd90" stroke-dasharray="4 4" /><text x="98" y="17" text-anchor="middle" class="m" font-size="10" fill="#e0fd90">task: owner Anna</text><text x="98" y="31" text-anchor="middle" class="m" font-size="10" fill="#e0fd90">due Friday</text></g>
+      </g>
+      <g stroke="#e0fd90" stroke-width="2" fill="none"><path d="M240 130h26" /><path d="M258 122l8 8-8 8" /></g>
+      <g transform="translate(278 40)">
+        {['TO DO', 'DOING', 'DONE'].map((c, ci) => (
+          <g transform={`translate(${ci * 110} 0)`}>
+            <rect width="102" height="320" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+            <text x="10" y="22" class="m" font-size="10" fill="#a3acdb" letter-spacing="1">{c}</text>
+            {[0, 1, 2].slice(0, ci === 1 ? 2 : 3).map((r) => {
+              const hot = ci === 0 && r === 0;
+              return <g transform={`translate(8 ${36 + r * 70})`}><rect width="86" height="60" fill={hot ? '#e0fd90' : '#232552'} stroke="#cfd9fc" stroke-opacity={hot ? 0 : .2} />
+                {hot ? <g><text x="8" y="20" font-size="11" font-weight="700" fill="#1d1d1d">Swap banner</text><text x="8" y="36" class="m" font-size="9" fill="#1d1d1d">Anna · Fri</text><text x="8" y="50" class="m" font-size="9" fill="#1d1d1d">from chat</text></g>
+                  : <g><rect x="8" y="14" width="60" height="6" fill="#cfd9fc" fill-opacity=".35" /><rect x="8" y="28" width="44" height="6" fill="#cfd9fc" fill-opacity=".2" /><circle cx="74" cy="46" r="6" fill={['#7d70f6', '#303bff', '#ff8a7a'][(ci + r) % 3]} /></g>}
+              </g>;
+            })}
+          </g>
+        ))}
+      </g>
+    </g>
+  )}
+
+  {kind === 'intake' && (
+    <g>
+      <g transform="translate(40 50)">
+        <rect width="240" height="300" fill="#fcfcfc" />
+        <text x="20" y="36" font-size="16" font-weight="800" fill="#1d1d1d">GET A QUOTE</text>
+        {['Name', 'Email', 'What do you need?'].map((l, i) => (
+          <g transform={`translate(20 ${58 + i * 58})`}><text class="m" font-size="10" fill="#1d1d1d" fill-opacity=".6">{l}</text><rect y="8" width="200" height={i === 2 ? 56 : 30} fill="none" stroke="#1d1d1d" stroke-opacity=".3" /></g>
+        ))}
+        <rect x="20" y="254" width="200" height="30" fill="#1d1d1d" /><text x="120" y="274" text-anchor="middle" font-size="12" font-weight="800" fill="#fcfcfc">SEND</text>
+      </g>
+      <g stroke="#e0fd90" stroke-width="2" fill="none"><path d="M292 200h28" /><path d="M320 100v200" /><path d="M320 100h36M320 200h36M320 300h36" /><path d="M348 92l8 8-8 8M348 192l8 8-8 8M348 292l8 8-8 8" /></g>
+      {[['GOOGLE SHEETS', 'row 214 appended', '#e0fd90'], ['TELEGRAM', 'owner alerted', '#303bff'], ['EMAIL', 'summary sent', '#7d70f6']].map(([t, s, c], i) => (
+        <g transform={`translate(370 ${66 + i * 100})`}>
+          <rect width="230" height="68" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+          <rect width="8" height="68" fill={c} />
+          <text x="24" y="30" font-size="14" font-weight="800" fill="#fcfcfc">{t}</text>
+          <text x="24" y="50" class="m" font-size="11" fill="#a3acdb">{s}</text>
+          <text x="214" y="30" text-anchor="end" class="m" font-size="10" fill="#e0fd90">OK</text>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {kind === 'resume' && (
+    <g>
+      <g transform="translate(46 40) rotate(-3)">
+        <rect width="210" height="290" fill="#fcfcfc" fill-opacity=".85" />
+        <rect x="18" y="22" width="110" height="12" fill="#1d1d1d" fill-opacity=".5" />
+        {[52, 66, 92, 106, 120, 146, 160, 174, 200, 214, 228, 254].map((y, i) => <rect x="18" y={y} width={[160, 120, 170, 150, 110, 165, 140, 120, 170, 130, 150, 100][i]} height="6" fill="#1d1d1d" fill-opacity=".2" />)}
+      </g>
+      <g stroke="#e0fd90" stroke-width="2" fill="none"><path d="M270 196h30" /><path d="M292 188l8 8-8 8" /></g>
+      <g transform="translate(314 30)">
+        <rect width="290" height="330" fill="#fcfcfc" />
+        <rect x="20" y="24" width="130" height="14" fill="#1d1d1d" />
+        <g transform="translate(196 20)"><rect width="76" height="22" fill="#303bff" /><text x="38" y="15" text-anchor="middle" class="m" font-size="10" fill="#fcfcfc">tailored</text></g>
+        {[64, 80, 108, 124, 140, 168, 184, 200].map((y, i) => <rect x="20" y={y} width={[220, 180, 240, 200, 160, 230, 190, 150][i]} height="7" fill={[2, 3, 5].includes(i) ? '#e0fd90' : '#1d1d1d'} fill-opacity={[2, 3, 5].includes(i) ? 1 : .2} />)}
+        <rect x="20" y="228" width="110" height="7" fill="#1d1d1d" fill-opacity=".2" /><rect x="134" y="225" width="3" height="13" fill="#303bff" />
+        <g transform="translate(20 268)"><rect width="250" height="40" fill="#12132e" /><text x="14" y="25" class="m" font-size="11" fill="#e0fd90">streaming · server-sent events</text></g>
+      </g>
+    </g>
+  )}
+
+  {kind === 'copilot' && (
+    <g>
+      <g transform="translate(200 20)">
+        <rect width="240" height="360" rx="26" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".25" />
+        <rect x="90" y="14" width="60" height="6" rx="3" fill="#cfd9fc" fill-opacity=".25" />
+        <text x="120" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#fcfcfc">CAREER COPILOT</text>
+        <g transform="translate(20 72)"><rect width="200" height="56" fill="#232552" stroke="#cfd9fc" stroke-opacity=".25" />
+          <rect x="12" y="12" width="26" height="32" fill="#ff8a7a" /><text x="25" y="33" text-anchor="middle" class="m" font-size="8" font-weight="700" fill="#1d1d1d">PDF</text>
+          <text x="50" y="26" font-size="12" font-weight="700" fill="#fcfcfc">resume.pdf</text><text x="50" y="42" class="m" font-size="10" fill="#a3acdb">parsed</text></g>
+        {[['Tailored resume', true], ['Cover letter', true], ['Interview prep', false]].map(([t, done], i) => (
+          <g transform={`translate(20 ${148 + i * 52})`}>
+            <rect width="200" height="42" fill={done ? '#232552' : 'none'} stroke={done ? '#cfd9fc' : '#e0fd90'} stroke-opacity={done ? .25 : 1} stroke-dasharray={done ? '' : '4 4'} />
+            <text x="14" y="26" font-size="13" fill="#fcfcfc">{t}</text>
+            {done ? <g transform="translate(170 12)"><rect width="18" height="18" fill="#e0fd90" /><path d="M4 9l4 4 7-8" stroke="#1d1d1d" stroke-width="2" fill="none" /></g> : <text x="186" y="26" text-anchor="end" class="m" font-size="10" fill="#e0fd90">writing…</text>}
+          </g>
+        ))}
+        <rect x="20" y="314" width="200" height="30" fill="#e0fd90" /><text x="120" y="334" text-anchor="middle" font-size="12" font-weight="800" fill="#1d1d1d">OPEN IN TELEGRAM</text>
+      </g>
+      <g class="m" font-size="11" fill="#a3acdb"><text x="40" y="170">Telegram</text><text x="40" y="188" fill="#e0fd90">Mini App</text><text x="470" y="170">model</text><text x="470" y="188" fill="#e0fd90">Gemini</text></g>
+    </g>
+  )}
+
+  {kind === 'fitness' && (
+    <g>
+      <g transform="translate(200 20)">
+        <rect width="240" height="360" rx="26" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".25" />
+        <rect x="90" y="14" width="60" height="6" rx="3" fill="#cfd9fc" fill-opacity=".25" />
+        <text x="24" y="54" class="m" font-size="11" fill="#a3acdb">21-DAY PROGRAM</text>
+        <text x="24" y="84" font-size="26" font-weight="800" fill="#fcfcfc">DAY 7</text>
+        <g transform="translate(24 96)">{Array.from({ length: 21 }, (_, i) => <rect x={i * 9.4} width="7" height="10" fill={i < 7 ? '#e0fd90' : '#232552'} />)}</g>
+        <circle cx="120" cy="190" r="52" fill="none" stroke="#232552" stroke-width="10" />
+        <circle cx="120" cy="190" r="52" fill="none" stroke="#e0fd90" stroke-width="10" stroke-dasharray="210 330" transform="rotate(-90 120 190)" />
+        <text x="120" y="186" text-anchor="middle" class="m" font-size="10" fill="#a3acdb">REST</text>
+        <text x="120" y="208" text-anchor="middle" font-size="22" font-weight="800" fill="#fcfcfc">00:45</text>
+        {[['Squats', '3 × 12', true], ['Push-ups', '3 × 10', true], ['Plank', '3 × 40 s', false]].map(([n, s, d], i) => (
+          <g transform={`translate(24 ${264 + i * 30})`}><text font-size="12" fill={d ? '#a3acdb' : '#fcfcfc'} text-decoration={d ? 'line-through' : ''}>{n}</text><text x="192" text-anchor="end" class="m" font-size="11" fill={d ? '#a3acdb' : '#e0fd90'}>{s}</text></g>
+        ))}
+      </g>
+    </g>
+  )}
+
+  {kind === 'trends' && (
+    <g>
+      <g transform="translate(40 40)">
+        <rect width="560" height="320" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+        <text x="20" y="32" font-size="14" font-weight="800" fill="#fcfcfc">SEARCH INTEREST · CANADA</text>
+        <text x="540" y="32" text-anchor="end" class="m" font-size="10" fill="#a3acdb">illustration</text>
+        {[80, 140, 200, 260].map((y) => <rect x="20" y={y} width="520" height="1" fill="#cfd9fc" fill-opacity=".1" />)}
+        <path d="M20 250 L60 248 L100 246 L130 240 L150 110 L170 236 L210 238 L260 244 L300 240 L330 120 L350 160 L370 236 L420 240 L470 238 L540 242" fill="none" stroke="#ff8a7a" stroke-width="2.5" />
+        <path d="M20 220 L80 214 L140 206 L200 198 L260 188 L320 180 L380 170 L440 160 L540 146" fill="none" stroke="#e0fd90" stroke-width="3" />
+        <g class="m" font-size="11">
+          <rect x="20" y="284" width="12" height="12" fill="#ff8a7a" /><text x="40" y="294" fill="#cfd9fc">short spike</text>
+          <rect x="160" y="284" width="12" height="12" fill="#e0fd90" /><text x="180" y="294" fill="#cfd9fc">stable demand</text>
+        </g>
+        <g transform="translate(150 84)"><rect width="76" height="20" fill="#ff8a7a" /><text x="38" y="14" text-anchor="middle" class="m" font-size="9" fill="#1d1d1d">ignore</text></g>
+        <g transform="translate(456 120)"><rect width="76" height="20" fill="#e0fd90" /><text x="38" y="14" text-anchor="middle" class="m" font-size="9" fill="#1d1d1d">build for</text></g>
+      </g>
+    </g>
+  )}
+
+  {kind === 'homelab' && (
+    <g>
+      <g transform="translate(36 40)">
+        <rect width="356" height="320" fill="#0d0e22" stroke="#cfd9fc" stroke-opacity=".2" />
+        <rect width="356" height="30" fill="#232552" />
+        {[0, 1, 2].map((i) => <circle cx={18 + i * 16} cy="15" r="5" fill={['#ff8a7a', '#e0fd90', '#7d70f6'][i]} />)}
+        <text x="178" y="20" text-anchor="middle" class="m" font-size="10" fill="#a3acdb">pi@homelab</text>
+        <g class="m" font-size="12">
+          <text x="16" y="62" fill="#e0fd90">$ docker ps --format …</text>
+          {[['n8n', 'Up'], ['grafana', 'Up'], ['cloudflared', 'Up'], ['career-copilot', 'Up'], ['tailscale', 'Up']].map(([n, s], i) => (
+            <g><text x="16" y={92 + i * 26} fill="#cfd9fc">{n}</text><text x="250" y={92 + i * 26} fill="#e0fd90">{s}</text><text x="290" y={92 + i * 26} fill="#a3acdb">arm64</text></g>
+          ))}
+          <text x="16" y="244" fill="#e0fd90">$ <tspan fill="#cfd9fc">_</tspan></text>
+        </g>
+      </g>
+      {[['CPU', [12, 18, 14, 22, 16, 20, 15, 24, 18, 14]], ['MEMORY', [30, 32, 31, 34, 33, 35, 34, 36, 35, 35]]].map(([t, pts], k) => (
+        <g transform={`translate(408 ${40 + k * 166})`}>
+          <rect width="196" height="154" fill="#12132e" stroke="#cfd9fc" stroke-opacity=".2" />
+          <text x="14" y="26" class="m" font-size="10" fill="#a3acdb" letter-spacing="1">{t}</text>
+          <path d={(pts as number[]).map((v, i) => `${i ? 'L' : 'M'}${14 + i * 18.6} ${130 - v * 2.4}`).join(' ')} fill="none" stroke={k ? '#7d70f6' : '#e0fd90'} stroke-width="2.5" />
+          <rect x="14" y="134" width="168" height="1" fill="#cfd9fc" fill-opacity=".15" />
+        </g>
+      ))}
     </g>
   )}
 
