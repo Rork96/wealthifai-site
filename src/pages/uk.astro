@@ -8,7 +8,7 @@ import ContactForm from '../components/ContactForm.astro';
 import Calculator from '../components/Calculator.astro';
 import Industries from '../components/Industries.astro';
 import Offer from '../components/Offer.astro';
-import { LINKS, PROJECTS } from '../data/site';
+import { LINKS, PROJECTS, LANGUAGES } from '../data/site';
 import { PROJECTS_UK, CATEGORIES_UK } from '../data/projects-uk';
 
 const SERVICES = [
@@ -64,7 +64,7 @@ const faqJsonLd = {
       <dl class="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
         <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Кейсів</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.length}</dd></div>
         <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Живих демо</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.filter((p) => p.demo).length}</dd></div>
-        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Мови</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{PROJECTS.filter((p) => p.demo).length}</dd></div>
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-mute">Мови</dt><dd class="mt-1 text-3xl font-extrabold text-paper">{LANGUAGES.length}</dd></div>
       </dl>
     </div>
   </section>
