@@ -9,7 +9,7 @@ This site is a static site built with **Astro** and **Tailwind CSS**. It loads f
 
 ## What is included
 
-- Three live demos: lead qualification, an answer bot on business documents and invoice extraction. They run fully in your browser in mock mode, the same way every client build starts.
+- Live demos that run fully in your browser in mock mode, the same way every client build starts. The site launched with three (lead qualification, an answer bot on business documents and invoice extraction); there are now nine, including a phone receptionist, missed-call text-back, instant quotes, review replies, a weekly digest and call notes.
 - A page for every case: the problem, the build and where it stands.
 - Structured data, a sitemap, an RSS feed and an `llms.txt` file, so search engines and AI assistants can read the site easily.
 
