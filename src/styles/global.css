@@ -220,8 +220,11 @@ html[lang='uk'] .exh-h { line-height: 1; letter-spacing: -.035em; }
 .rail-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 6px; color: rgb(29 29 29 / .7); }
 .rail-reset { font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--color-ink); border-radius: 99px; padding: 7px 14px; }
 .rail-reset:hover { background: var(--color-ink); color: #fff; }
-.rail { position: relative; display: flex; justify-content: center; gap: clamp(8px, 2vw, 26px); padding: 26px 4px 30px; overflow-x: auto; scrollbar-width: none; }
+.rail { position: relative; display: flex; justify-content: flex-start; gap: clamp(8px, 2vw, 26px); padding: 26px 4px 30px; overflow-x: auto; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
+.rail > .slip:first-of-type { margin-left: auto; } .rail > .slip:last-child { margin-right: auto; }
+.ribbon span { white-space: pre; }
+@media (max-width: 640px) { .exh-head { grid-template-columns: 1fr; gap: 6px; margin-top: 28px; } .exh-num { font-size: 76px; } }
 .rail-bar { position: absolute; left: 2%; right: 2%; top: 22px; height: 5px; border-radius: 3px; background: linear-gradient(#5b5753, #2a2826); box-shadow: 0 3px 6px rgb(0 0 0 / .25); }
 .rail-bar::before, .rail-bar::after { content: ''; position: absolute; top: -9px; width: 10px; height: 22px; border-radius: 3px; background: linear-gradient(90deg, #3a3733, #6b665f, #3a3733); }
 .rail-bar::before { left: -2px; } .rail-bar::after { right: -2px; }

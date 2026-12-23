@@ -10,6 +10,7 @@ const T = uk ? {
   built: 'Зроблено на', fits: 'Кому', sample: 'тестові дані',
   e1k: 'Заявки сортуються самі', e1a: 'Кожна заявка', e1b: 'знає своє місце.',
   e1p: 'Наведи на заявки, вони гойдаються. Натисни, і заявка перевертається, показує оцінку і падає в потрібний лоток: гарячі на телефон, теплі в таблицю, спам у кошик.',
+  ribbon: 'ЗАЯВКИ / СОРТУЮТЬСЯ ЗА СЕКУНДИ • ГАРЯЧІ НА ТЕЛЕФОН • СПАМ У КОШИК • ',
   e1fit: 'Ремонти та сервіс', reset: 'Повісити назад', hint: 'натисни на заявку',
   trays: ['Телефон', 'Таблиця', 'Кошик'],
   e2k: 'Рахунок у рядок таблиці', e2a: 'Папір читає', e2b: 'себе сам.',
@@ -26,6 +27,7 @@ const T = uk ? {
   built: 'Built with', fits: 'Fits', sample: 'sample data',
   e1k: 'Leads that sort themselves', e1a: 'Every lead', e1b: 'knows its place.',
   e1p: 'Brush over the leads and they swing. Click one: it turns around, shows its score and drops into the right tray. Hot to your phone, warm to the sheet, spam to the bin.',
+  ribbon: 'LEAD INTAKE / SORTED IN SECONDS • HOT TO PHONE • SPAM TO BIN • ',
   e1fit: 'Trades & home services', reset: 'Hang them back', hint: 'click a lead',
   trays: ['Phone', 'Sheet', 'Bin'],
   e2k: 'Invoice to spreadsheet row', e2a: 'Paper that', e2b: 'reads itself.',
@@ -83,7 +85,7 @@ const DAYS = uk ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'] : ['M
         </div>
       </div>
       <div class="exh-stage stage-rail">
-        <div class="ribbon" aria-hidden="true"><div>{[0, 1, 2, 3].map(() => <span>LEAD INTAKE / SORTED IN SECONDS • HOT TO PHONE • SPAM TO BIN •&nbsp;</span>)}</div></div>
+        <div class="ribbon" aria-hidden="true"><div>{[0, 1, 2, 3].map(() => <span>{T.ribbon}</span>)}</div></div>
         <div class="rail-top"><span class="exh-mono">{T.hint}</span><button type="button" class="rail-reset" data-rail-reset>{T.reset}</button></div>
         <div class="rail" data-rail>
           <div class="rail-bar" aria-hidden="true"></div>
