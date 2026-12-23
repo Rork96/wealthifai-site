@@ -1,0 +1,186 @@
+---
+// Three interactive "exhibits" in an editorial frame. All data is sample data and says so.
+interface Props { lang?: 'en' | 'uk' }
+const { lang = 'en' } = Astro.props;
+const uk = lang === 'uk';
+
+const T = uk ? {
+  eyebrow: 'Вітрина', title: 'Автоматизації,', title2: 'які можна помацати.',
+  lead: 'Три робочі процеси, зроблені як речі: їх можна смикнути, перевернути і подивитися, що всередині. Дані тестові.',
+  built: 'Зроблено на', fits: 'Кому', sample: 'тестові дані',
+  e1k: 'Заявки сортуються самі', e1a: 'Кожна заявка', e1b: 'знає своє місце.',
+  e1p: 'Наведи на заявки, вони гойдаються. Натисни, і заявка перевертається, показує оцінку і падає в потрібний лоток: гарячі на телефон, теплі в таблицю, спам у кошик.',
+  e1fit: 'Ремонти та сервіс', reset: 'Повісити назад', hint: 'натисни на заявку',
+  trays: ['Телефон', 'Таблиця', 'Кошик'],
+  e2k: 'Рахунок у рядок таблиці', e2a: 'Папір читає', e2b: 'себе сам.',
+  e2p: 'Натисни «Прочитати»: модель проходить рахунком, переносить поля в рядок і звіряє суму. Якщо цифри не сходяться, рахунок іде на перевірку людині.',
+  e2fit: 'Бухгалтерія та офіс', read: 'Прочитати', next: 'Наступний рахунок',
+  cols: ['Постачальник', '№', 'Дата', 'Сума'], ok: 'суми сходяться', bad: 'перевірити суму',
+  e3k: 'Тиждень на одному постері', e3a: 'Понеділок,', e3b: 'одним поглядом.',
+  e3p: 'Щопонеділка власник отримує один постер замість десяти звітів: скільки прийшло заявок, як швидко відповіли і що чекає на нього.',
+  e3fit: 'Будь-який малий бізнес',
+  tabs: [['Заявки', 'заявок за тиждень'], ['Відповіді', 'відповідей до 5 хв'], ['Пропущені', 'пропущені дзвінки']],
+} : {
+  eyebrow: 'Showcase', title: 'Automations', title2: 'you can touch.',
+  lead: 'Three workflows built as objects: nudge them, flip them and see what happens inside. Sample data only.',
+  built: 'Built with', fits: 'Fits', sample: 'sample data',
+  e1k: 'Leads that sort themselves', e1a: 'Every lead', e1b: 'knows its place.',
+  e1p: 'Brush over the leads and they swing. Click one: it turns around, shows its score and drops into the right tray. Hot to your phone, warm to the sheet, spam to the bin.',
+  e1fit: 'Trades & home services', reset: 'Hang them back', hint: 'click a lead',
+  trays: ['Phone', 'Sheet', 'Bin'],
+  e2k: 'Invoice to spreadsheet row', e2a: 'Paper that', e2b: 'reads itself.',
+  e2p: 'Press Read: the model runs down the invoice, lifts each field into a row and checks the math. When the totals do not add up, the invoice goes to a person instead.',
+  e2fit: 'Bookkeeping & admin', read: 'Read it', next: 'Next invoice',
+  cols: ['Vendor', 'No.', 'Date', 'Total'], ok: 'totals add up', bad: 'check total',
+  e3k: 'The week on one poster', e3a: 'Monday,', e3b: 'at a glance.',
+  e3p: 'Every Monday the owner gets one poster instead of ten reports: how many leads came in, how fast they got a reply and what is waiting on them.',
+  e3fit: 'Any small business',
+  tabs: [['Leads', 'leads this week'], ['Replies', 'replied in under 5 min'], ['Missed', 'missed calls']],
+};
+
+const LEADS = uk ? [
+  { who: 'Марк Ч.', what: 'Бойлер, наступного тижня', note: 'бюджет ~$1 500', score: 92, tier: 'hot', tray: 0 },
+  { who: 'Northside Dental', what: 'Анкети нових пацієнтів', note: 'старт у січні', score: 64, tier: 'warm', tray: 1 },
+  { who: 'seo-king99', what: 'ГАРАНТОВАНИЙ ТОП-1!!!', note: 'дешеві посилання', score: 3, tier: 'spam', tray: 2 },
+  { who: 'Анна', what: 'Тече під мийкою', note: 'сьогодні, Osborne', score: 88, tier: 'hot', tray: 0 },
+  { who: 'Даян', what: 'Просто ціни на рік', note: 'без дати', score: 41, tier: 'warm', tray: 1 },
+] : [
+  { who: 'Mark C.', what: 'Water heater, next week', note: 'budget ~$1,500', score: 92, tier: 'hot', tray: 0 },
+  { who: 'Northside Dental', what: 'New-patient intake forms', note: 'start in January', score: 64, tier: 'warm', tray: 1 },
+  { who: 'seo-king99', what: 'GUARANTEED #1 RANK!!!', note: 'cheap backlinks', score: 3, tier: 'spam', tray: 2 },
+  { who: 'Anna', what: 'Leak under the sink', note: 'today, Osborne', score: 88, tier: 'hot', tray: 0 },
+  { who: 'Diane', what: 'Just prices for next year', note: 'no date', score: 41, tier: 'warm', tray: 1 },
+];
+const TIER: Record<string, string> = uk ? { hot: 'гаряча', warm: 'тепла', spam: 'спам' } : { hot: 'hot', warm: 'warm', spam: 'spam' };
+
+const INVOICES = [
+  { vendor: 'Northline Supply', no: '2041', date: '2026-12-04', lines: [['Copper pipe 3/4"', '640.00'], ['Fittings, assorted', '312.00'], ['Delivery', '48.00']], sub: '1,000.00', tax: '120.00', total: '1,120.00', ok: true },
+  { vendor: 'Kiln Coffee Roasters', no: '1177', date: '2026-12-09', lines: [['House blend, 5 kg', '84.00'], ['Filters, case', '12.15']], sub: '96.15', tax: '11.54', total: '117.69', ok: false },
+];
+const WEEK = [[3, 5, 4, 6, 2, 2, 1], [3, 4, 3, 5, 2, 1, 1], [1, 0, 1, 1, 0, 1, 0]];
+const TOTALS = WEEK.map((w) => w.reduce((a, b) => a + b, 0));
+const DAYS = uk ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+---
+<section id="showcase" class="exh scroll-mt-16" aria-labelledby="exh-title">
+  <div class="wrap py-24">
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+      <div>
+        <p class="exh-mono text-rust">— {T.eyebrow}</p>
+        <h2 id="exh-title" class="exh-h mt-5 text-ink">{T.title}<br />{T.title2}</h2>
+      </div>
+      <p class="max-w-md text-lg leading-relaxed text-ink/70 lg:justify-self-end">{T.lead}</p>
+    </div>
+
+    <!-- 01: leads on a rail -->
+    <article class="exh-item" data-exh="rail">
+      <header class="exh-top"><span class="exh-bar"></span><span class="exh-mono text-rust">01 / 03</span></header>
+      <div class="exh-head">
+        <span class="exh-num" aria-hidden="true">01</span>
+        <div>
+          <p class="exh-kick"><span class="exh-star" aria-hidden="true"></span>{T.e1k}</p>
+          <h3 class="exh-h">{T.e1a}<br />{T.e1b}</h3>
+          <p class="exh-p">{T.e1p}</p>
+        </div>
+      </div>
+      <div class="exh-stage stage-rail">
+        <div class="ribbon" aria-hidden="true"><div>{[0, 1, 2, 3].map(() => <span>LEAD INTAKE / SORTED IN SECONDS • HOT TO PHONE • SPAM TO BIN •&nbsp;</span>)}</div></div>
+        <div class="rail-top"><span class="exh-mono">{T.hint}</span><button type="button" class="rail-reset" data-rail-reset>{T.reset}</button></div>
+        <div class="rail" data-rail>
+          <div class="rail-bar" aria-hidden="true"></div>
+          {LEADS.map((l, i) => (
+            <button type="button" class={`slip t-${l.tier}`} data-slip data-tray={l.tray} style={`--i:${i}`} aria-label={`${l.who}: ${l.what}. ${TIER[l.tier]} ${l.score}/100`}>
+              <span class="clip" aria-hidden="true"></span>
+              <span class="slip-in">
+                <span class="face front">
+                  <span class="exh-mono op">#{String(201 + i)}</span>
+                  <b>{l.who}</b>
+                  <span class="what">{l.what}</span>
+                  <span class="exh-mono op">{l.note}</span>
+                </span>
+                <span class="face back">
+                  <span class="exh-mono">{TIER[l.tier]}</span>
+                  <b class="score">{l.score}</b>
+                  <span class="exh-mono">/100 → {T.trays[l.tray]}</span>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <div class="trays">
+          {T.trays.map((t, i) => <div class={`tray tr-${i}`} data-tray-box={i}><span class="exh-mono">{t}</span><b data-tray-count>0</b></div>)}
+        </div>
+        <p class="exh-note">{T.sample}</p>
+      </div>
+      <div class="exh-chips"><span><i>{T.built}</i> n8n · Claude API</span><span><i>{T.fits}</i> {T.e1fit}</span></div>
+    </article>
+
+    <!-- 02: invoice reads itself -->
+    <article class="exh-item" data-exh="invoice">
+      <header class="exh-top"><span class="exh-bar"></span><span class="exh-mono text-rust">02 / 03</span></header>
+      <div class="exh-head">
+        <span class="exh-num" aria-hidden="true">02</span>
+        <div>
+          <p class="exh-kick"><span class="exh-star" aria-hidden="true"></span>{T.e2k}</p>
+          <h3 class="exh-h">{T.e2a}<br />{T.e2b}</h3>
+          <p class="exh-p">{T.e2p}</p>
+        </div>
+      </div>
+      <div class="exh-stage stage-inv" data-inv-stage>
+        <div class="desk" data-tilt>
+          {INVOICES.map((v, k) => (
+            <div class="paper" data-paper={k} hidden={k !== 0} data-ok={v.ok ? '1' : '0'}>
+              <div class="scan" aria-hidden="true"></div>
+              <div class="p-row"><b class="p-title">INVOICE</b><span class="fld" data-f="1">#{v.no}</span></div>
+              <span class="fld p-vendor" data-f="0">{v.vendor}</span>
+              <span class="exh-mono p-dim">Date <span class="fld" data-f="2">{v.date}</span></span>
+              <div class="p-lines">{v.lines.map(([a, b]) => <div><span>{a}</span><span>{b}</span></div>)}</div>
+              <div class="p-sum"><div><span>Subtotal</span><span>{v.sub}</span></div><div><span>Tax</span><span>{v.tax}</span></div><div class="p-total"><span>Total</span><span class="fld" data-f="3">${v.total}</span></div></div>
+              <span class="stamp" aria-hidden="true">{v.ok ? T.ok : T.bad}</span>
+            </div>
+          ))}
+        </div>
+        <div class="sheet">
+          <div class="sheet-head">{T.cols.map((c) => <span>{c}</span>)}</div>
+          <div class="sheet-row" data-row aria-live="polite">{[0, 1, 2, 3].map((i) => <span data-cell={i}></span>)}</div>
+          {[0, 1, 2].map(() => <div class="sheet-row ghost">{[0, 1, 2, 3].map(() => <span></span>)}</div>)}
+          <div class="sheet-ctl">
+            <button type="button" class="ex-btn" data-inv-read>{T.read} →</button>
+            <button type="button" class="ex-btn ghost" data-inv-next>{T.next}</button>
+            <span class="exh-mono" data-inv-idx>01 / 02</span>
+          </div>
+        </div>
+        <p class="exh-note">{T.sample}</p>
+      </div>
+      <div class="exh-chips"><span><i>{T.built}</i> n8n · LLM · Google Sheets</span><span><i>{T.fits}</i> {T.e2fit}</span></div>
+    </article>
+
+    <!-- 03: week poster -->
+    <article class="exh-item" data-exh="poster">
+      <header class="exh-top"><span class="exh-bar"></span><span class="exh-mono text-rust">03 / 03</span></header>
+      <div class="exh-head">
+        <span class="exh-num" aria-hidden="true">03</span>
+        <div>
+          <p class="exh-kick"><span class="exh-star" aria-hidden="true"></span>{T.e3k}</p>
+          <h3 class="exh-h">{T.e3a}<br />{T.e3b}</h3>
+          <p class="exh-p">{T.e3p}</p>
+        </div>
+      </div>
+      <div class="exh-stage stage-poster" data-poster data-week={JSON.stringify(WEEK)} data-tot={JSON.stringify(TOTALS)} data-subs={JSON.stringify(T.tabs.map(([, s]) => s))}>
+        <div class="poster-tabs" role="tablist" aria-label={T.e3k}>
+          {T.tabs.map(([t], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-ptab={i}>{t}</button>)}
+        </div>
+        <div class="poster">
+          <div class="halftone" aria-hidden="true"></div>
+          <div class="big" aria-live="polite"><span class="odo" data-odo>{TOTALS[0]}</span></div>
+          <p class="big-sub" data-psub>{T.tabs.map(([, s]) => s)[0]}</p>
+          <div class="days" aria-hidden="true">
+            {DAYS.map((d, i) => <div class="day"><div class="pips" data-pips={i}></div><span>{d}</span></div>)}
+          </div>
+          <span class="poster-tag exh-mono">MONDAY DIGEST · {T.sample}</span>
+        </div>
+      </div>
+      <div class="exh-chips"><span><i>{T.built}</i> n8n · Google Sheets · Telegram</span><span><i>{T.fits}</i> {T.e3fit}</span></div>
+    </article>
+  </div>
+  <script is:inline type="module" src="/js/exhibits.js"></script>
+</section>

@@ -15,6 +15,7 @@
     "@elevenlabs/client": "1.44.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@vercel/og": "^1.4.0",
     "astro": "^7.5.2",

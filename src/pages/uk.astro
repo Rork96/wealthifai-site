@@ -7,6 +7,7 @@ import BookCall from '../components/BookCall.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Calculator from '../components/Calculator.astro';
 import Industries from '../components/Industries.astro';
+import Exhibits from '../components/Exhibits.astro';
 import Offer from '../components/Offer.astro';
 import { LINKS, PROJECTS, LANGUAGES } from '../data/site';
 import { PROJECTS_UK, CATEGORIES_UK } from '../data/projects-uk';
@@ -103,6 +104,9 @@ const faqJsonLd = {
       <div class="mt-14"><Industries lang="uk" /></div>
     </div>
   </section>
+
+  <!-- Showcase -->
+  <Exhibits lang="uk" />
 
   <!-- Demos pointer -->
   <section class="border-b border-line">
