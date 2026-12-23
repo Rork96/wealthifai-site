@@ -1,0 +1,100 @@
+---
+// Starting prices. The exact price is fixed after the free review, before work starts.
+interface Props { lang?: 'en' | 'uk'; }
+const { lang = 'en' } = Astro.props;
+const T = lang === 'uk'
+  ? {
+      eyebrow: 'Ціни',
+      title: 'Три способи почати',
+      lead: 'Точну ціну я фіксую після безкоштовного розбору, ще до початку роботи. Ціни в канадських доларах.',
+      from: 'від',
+      popular: 'Найчастіше',
+      plans: [
+        {
+          name: 'Старт', price: '$450', per: '', time: 'приблизно 1 тиждень',
+          text: 'Одна автоматизація для одного процесу.',
+          examples: 'Наприклад: SMS на пропущений дзвінок, відповіді на Google-відгуки, рахунки в Google Sheets.',
+          items: ['Налаштування на ваших акаунтах', 'Тест на ваших реальних даних', 'Коротка інструкція, як цим користуватися', '14 днів правок'],
+        },
+        {
+          name: 'Система', price: '$1,200', per: '', time: '2–3 тижні', featured: true,
+          text: '2–3 повʼязані автоматизації або AI-асистент.',
+          examples: 'Наприклад: голосовий агент для запису на сайті, графік і замовлення постачальникам у таблиці, заявки в CRM з повідомленням у Telegram.',
+          items: ['Усе, що в «Старті»', 'Звʼязка ваших сервісів між собою', 'Дзвінок-передача: показую, як усе працює', '30 днів правок'],
+        },
+        {
+          name: 'Супровід', price: '$150', per: '/міс', time: 'щомісяця, скасувати можна будь-коли',
+          text: 'Щоб автоматизації не ламались тихо.',
+          examples: 'Для того, що вже працює: моє або чуже.',
+          items: ['Перевірка, що все працює', 'Ремонт, коли сервіс щось змінив', 'Дрібні зміни до 2 годин на місяць', 'Короткий звіт раз на місяць'],
+        },
+      ],
+      note: 'Підписки на сервіси (Zapier, n8n, ElevenLabs, SMS) оформлюються на ваш акаунт, і ви платите за них напряму.',
+      cta: 'Безкоштовний розбір',
+    }
+  : {
+      eyebrow: 'Pricing',
+      title: 'Three ways to start',
+      lead: 'I fix the exact price after the free review, before any work starts. Prices are in Canadian dollars.',
+      from: 'from',
+      popular: 'Most common',
+      plans: [
+        {
+          name: 'Start', price: '$450', per: '', time: 'about 1 week',
+          text: 'One automation for one process.',
+          examples: 'For example: a text back on missed calls, Google review replies, invoices into Google Sheets.',
+          items: ['Set up on your own accounts', 'Tested on your real data', 'A short guide on how to use it', '14 days of fixes'],
+        },
+        {
+          name: 'System', price: '$1,200', per: '', time: '2–3 weeks', featured: true,
+          text: '2–3 connected automations or an AI assistant.',
+          examples: 'For example: a voice agent that books calls on your site, schedule and supplier orders in a sheet, leads into your CRM with a Telegram alert.',
+          items: ['Everything in Start', 'Your tools connected to each other', 'A handover call where I show how it all works', '30 days of fixes'],
+        },
+        {
+          name: 'Care', price: '$150', per: '/mo', time: 'monthly, cancel any time',
+          text: 'So your automations do not break quietly.',
+          examples: 'For what already runs, built by me or by someone else.',
+          items: ['Checks that everything still works', 'Repairs when a service changes something', 'Small changes, up to 2 hours a month', 'A short report every month'],
+        },
+      ],
+      note: 'Tool subscriptions (Zapier, n8n, ElevenLabs, SMS) go on your own account, and you pay them directly.',
+      cta: 'Free review',
+    };
+---
+<section id="pricing" class="band-paper scroll-mt-16 border-t border-ink/10">
+  <div class="wrap py-24">
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+      <div>
+        <p class="eyebrow">{T.eyebrow}</p>
+        <h2 class="display h-sec mt-4">{T.title}</h2>
+      </div>
+      <p class="max-w-md text-lg leading-relaxed lg:justify-self-end">{T.lead}</p>
+    </div>
+    <div class="mt-14 grid gap-5 lg:grid-cols-3">
+      {T.plans.map((p) => (
+        <article class:list={['card-paper flex flex-col p-8', p.featured && '!border-ink !border-2']} data-reveal>
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-2xl font-extrabold uppercase tracking-tight">{p.name}</h3>
+            {p.featured && <span class="mark font-mono text-xs uppercase tracking-widest">{T.popular}</span>}
+          </div>
+          <p class="mt-6 flex items-baseline gap-2">
+            <span class="font-mono text-sm uppercase">{T.from}</span>
+            <span class="text-5xl font-extrabold tracking-tight">{p.price}</span>
+            <span class="font-mono text-sm">{p.per}</span>
+          </p>
+          <p class="mt-2 font-mono text-xs uppercase tracking-widest opacity-80">{p.time}</p>
+          <p class="mt-6 text-lg font-bold leading-snug">{p.text}</p>
+          <p class="mt-2 leading-relaxed opacity-80">{p.examples}</p>
+          <ul class="mt-6 grid gap-2 border-t border-ink/15 pt-5">
+            {p.items.map((t) => <li class="grid grid-cols-[18px_1fr] gap-2 leading-snug"><span aria-hidden="true">+</span><span>{t}</span></li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-6">
+      <p class="max-w-2xl leading-relaxed opacity-80">{T.note}</p>
+      <a href="#review" class="btn btn-ink">{T.cta}</a>
+    </div>
+  </div>
+</section>

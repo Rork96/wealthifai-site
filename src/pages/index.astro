@@ -27,6 +27,7 @@ import Calculator from '../components/Calculator.astro';
 import Industries from '../components/Industries.astro';
 import Exhibits from '../components/Exhibits.astro';
 import Offer from '../components/Offer.astro';
+import Pricing from '../components/Pricing.astro';
 import { readingMinutes } from '../lib/reading';
 ---
 <Base extraJsonLd={faqJsonLd} alternates={{ en: '/', uk: '/uk' }}>
@@ -305,6 +306,8 @@ import { readingMinutes } from '../lib/reading';
       </div>
     </section>
   )}
+
+  <Pricing />
 
   <Offer />
 
