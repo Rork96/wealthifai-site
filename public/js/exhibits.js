@@ -14,6 +14,7 @@ function onView(el, fn, once = true) {
 /* ---------- 01: leads on a rail ---------- */
 function rail(root) {
   const railEl = root.querySelector('[data-rail]');
+  const stageEl = root.querySelector('.exh-stage');
   const slips = [...root.querySelectorAll('[data-slip]')];
   const trays = [...root.querySelectorAll('[data-tray-box]')];
   const st = slips.map((el, i) => ({ el, a: 0, v: 0, ph: i * 1.3, busy: false }));
@@ -57,8 +58,9 @@ function rail(root) {
     const tIdx = Number(s.el.dataset.tray);
     const tray = trays[tIdx];
     const rr = railEl.getBoundingClientRect();
-    const left = rr.left + s.el.offsetLeft - railEl.scrollLeft;
-    const top = rr.top + s.el.offsetTop;
+    const sr = stageEl.getBoundingClientRect();
+    const left = rr.left - sr.left + s.el.offsetLeft - railEl.scrollLeft;
+    const top = rr.top - sr.top + s.el.offsetTop;
     const w = s.el.offsetWidth;
     const h = s.el.offsetHeight;
     const clone = s.el.cloneNode(true);
@@ -67,11 +69,11 @@ function rail(root) {
     clone.tabIndex = -1;
     clone.classList.add('fall');
     Object.assign(clone.style, { left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px', rotate: '0deg' });
-    document.body.append(clone);
+    stageEl.append(clone);
     s.el.classList.add('gone');
     const tr = tray.getBoundingClientRect();
-    const dx = tr.left + tr.width / 2 - (left + w / 2);
-    const dy = tr.top + tr.height / 2 - (top + h / 2);
+    const dx = tr.left - sr.left + tr.width / 2 - (left + w / 2);
+    const dy = tr.top - sr.top + tr.height / 2 - (top + h / 2);
     const spin = (Math.random() - 0.5) * 50;
     const anim = clone.animate([
       { transform: `translate(0,0) rotate(${s.a}deg)` },
@@ -139,13 +141,14 @@ function invoice(root) {
     fld.classList.add('hit');
     const text = fld.textContent.replace(/^#/, '').replace(/^\$/, '');
     if (reduce) { type(cell, text); return; }
+    const s0 = stage.getBoundingClientRect();
     const a = fld.getBoundingClientRect();
     const b = cell.getBoundingClientRect();
     const chip = document.createElement('span');
     chip.className = 'chipfly';
     chip.textContent = text;
-    Object.assign(chip.style, { left: a.left + 'px', top: a.top + 'px' });
-    document.body.append(chip);
+    Object.assign(chip.style, { left: a.left - s0.left + 'px', top: a.top - s0.top + 'px' });
+    stage.append(chip);
     const an = chip.animate([
       { transform: 'translate(0,0) scale(1)' },
       { transform: `translate(${(b.left - a.left) * 0.5}px, ${(b.top - a.top) * 0.5 - 60}px) scale(1.15)`, offset: 0.5 },
@@ -211,7 +214,7 @@ function poster(root) {
     const t0 = performance.now();
     const dur = 900;
     const step = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
+      const p = Math.max(0, Math.min(1, (t - t0) / dur));
       const e = 1 - Math.pow(1 - p, 4);
       odo.textContent = String(Math.round(from + (to - from) * e));
       if (p < 1) requestAnimationFrame(step);
