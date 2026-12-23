@@ -191,7 +191,9 @@ function invoice(root) {
     idxEl.textContent = `0${k + 1} / 0${papers.length}`;
     read();
   });
-  onView(root, (vis) => { if (vis) setTimeout(read, 500); });
+  let auto = false;
+  readBtn.addEventListener('click', () => { auto = true; }, { capture: true });
+  onView(root, (vis) => { if (vis && !auto) { auto = true; setTimeout(read, 500); } });
 }
 
 /* ---------- 03: week poster ---------- */
@@ -206,6 +208,7 @@ function poster(root) {
   const cols = [...root.querySelectorAll('[data-pips]')];
   let shown = 0;
   let timers = [];
+  let started = false;
 
   function count(to) {
     const from = shown;
@@ -223,6 +226,7 @@ function poster(root) {
   }
 
   function show(i) {
+    started = true;
     timers.forEach(clearTimeout);
     timers = [];
     stage.dataset.tab = String(i);
@@ -251,7 +255,7 @@ function poster(root) {
     });
   });
   odo.textContent = '0';
-  onView(root, (vis) => { if (vis) show(0); });
+  onView(root, (vis) => { if (vis && !started) show(0); });
 }
 
 const map = { rail, invoice, poster };
